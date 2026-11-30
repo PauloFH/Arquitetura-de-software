@@ -1,0 +1,276 @@
+\documentclass[12pt,a4paper,oneside,brazil]{abntex2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\setlist{nosep}
+\setlist[itemize]{topsep=0pt}
+\setlist[enumerate]{topsep=0pt}
+
+% Titulos como no relatorio: negrito, sem caixa alta, sem quebra de pagina.
+\renewcommand{\thesection}{\arabic{section}}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.4em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.4em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.5ex plus 1ex}{0.5ex}
+
+\setlength{\emergencystretch}{3em}
+\uchyph=0 % nao hifenizar identificadores PascalCase no texto
+\setlength{\parindent}{1.25cm}
+\hypersetup{hidelinks}
+\usepackage{caption}
+\captionsetup{justification=centering}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+
+% Identificadores do modelo: fonte normal, quebra permitida antes de maiuscula
+% e depois de ponto (colunas estreitas das tabelas).
+\ExplSyntaxOn
+\NewDocumentCommand{\id}{m}{
+  \tl_set:Nn \l_tmpa_tl {#1}
+  \regex_replace_all:nnN { ([a-z0-9])([A-Z]) } { \1\c{allowbreak}\2 } \l_tmpa_tl
+  \regex_replace_all:nnN { \. } { .\c{allowbreak} } \l_tmpa_tl
+  \tl_use:N \l_tmpa_tl
+}
+\ExplSyntaxOff
+
+% Etiquetas de versao: o verificar.py confere cada identificador contra o
+% modelo da versao (a = Entrega 1, b = Entrega 2, f = versao final).
+\newcommand{\ida}[1]{\id{#1}}
+\newcommand{\idb}[1]{\id{#1}}
+\newcommand{\idf}[1]{\id{#1}}
+\newcommand{\rqa}[1]{#1}
+\newcommand{\rqb}[1]{#1}
+\newcommand{\rqf}[1]{#1}
+\newcommand{\fato}[1]{\csname fato@#1\endcsname}
+\newcommand{\commit}[1]{\texttt{\fato{#1}}}
+
+\newcommand{\seta}{\ensuremath{\rightarrow}}
+\newcommand{\cab}[1]{\textbf{#1}}
+\newcommand{\grp}[2]{\multicolumn{#1}{|l|}{\cellcolor{black!8}\textbf{#2}}}
+\newcommand{\cabtab}{\rowcolor{black!18}}
+\newenvironment{tabelaabnt}{\begingroup\SingleSpacing\small}{\endgroup}
+
+\input{tabelas/fatos}
+
+\titulo{Documento de mudanças}
+\autor{Luis Eduardo Fernandes Cândido \and Paulo Roberto Fernandes Holanda}
+\local{Natal - RN}
+\data{Novembro - 2026}
+
+\begin{document}
+
+\frenchspacing
+
+\thispagestyle{empty}
+\begingroup
+  \centering
+  \vspace*{1cm}
+  {\ABNTEXchapterfont\large UNIVERSIDADE FEDERAL DO RIO GRANDE DO NORTE\par}
+  \vspace{0.3cm}
+  {\ABNTEXchapterfont\large BACHARELADO EM ENGENHARIA DE SOFTWARE\par}
+  \vspace{6cm}
+  {\ABNTEXchapterfont\Large\textbf{Documento de mudanças}\par}
+  \vspace{0.5cm}
+  {\large Sistema de gestão e controle de estacionamento (SysADL)\par}
+  {\large Da Entrega 1 até a versão final\par}
+  \vspace{3.5cm}
+  {\large Luis Eduardo Fernandes Cândido\par}
+  {\large Paulo Roberto Fernandes Holanda\par}
+  \vfill
+  {\large Natal - RN\par}
+  {\large Novembro - 2026\par}
+  \vspace*{1cm}
+\endgroup
+\clearpage
+
+\pagestyle{simple}
+\pagenumbering{arabic}
+\setcounter{page}{2}
+
+{\SingleSpacing\tableofcontents*}
+\clearpage
+
+% ===================================================================== 1
+\section{Resumo}\label{sec:resumo}
+
+Este documento registra o que mudou no projeto do sistema de estacionamento entre a Entrega 1, a Entrega 2 (nota 9,0) e a versão final, e por quê. A \textbf{Entrega 2} foi a grande mudança: a Entrega 1 tinha um único IBD plano, sem módulos e sem delegações; a Entrega 2 passou a ter cinco módulos compostos, dez componentes \textit{boundary}, portas proxy, delegações e um banco de dados caixa-preta, em resposta ao feedback da Entrega 1 (``IBD com decisões fracas, sem módulos/hierarquia''), e os requisitos foram enxugados de \fato{req_e1} para \fato{req_e2} e passaram a ter \textit{satisfied by}. A \textbf{versão final} não mexe na estrutura (ignorando comentários e as cláusulas \textit{satisfied by}, o trecho estrutural do modelo é idêntico ao da Entrega 2); ela acrescenta a visão comportamental (5 atividades, 13 ações, 16 restrições e 5 alocações), completa a rastreabilidade (\fato{sat_f} dos \fato{req_f} requisitos com \textit{satisfied by}), refaz os layouts dos diagramas e migra o relatório para LaTeX (abnTeX2), com as tabelas geradas do modelo.
+
+\input{tabelas/resumo}
+
+\subsection{Método e convenções}
+
+As comparações dos modelos foram feitas por script (\texttt{gerar-tabelas.py}) sobre os arquivos \texttt{.sysadl} de cada versão, e as tabelas saem desse script. Um segundo script (\texttt{verificar.py}) confere que todo identificador citado existe no modelo da versão a que se refere. Quando uma correspondência entre elementos foi inferida e não é evidente, o texto diz ``provável''.
+
+\textbf{Entrega 1}: \texttt{Estacionamentosystem.sysadl} e o PDF entregue (o PDF disponível é o \texttt{\_organized}, de 12 páginas). \textbf{Entrega 2}: commit \texttt{2f6e032} (modelo e \texttt{aq\_software\_2026\_2.pdf}). \textbf{Final}: a árvore de trabalho atual do repositório (\texttt{EstacionamentoSystem.sysadl} e \texttt{relatorio/}). Existe ainda uma versão intermediária do modelo (pasta \texttt{projeto\_u1}), que não foi entregue; ela entra aqui só como contexto, pelo checklist \texttt{CORRECOES.md}.
+
+% ===================================================================== 2
+\section{Entrega 1 para Entrega 2}\label{sec:e1e2}
+
+\subsection{Ponto de partida}
+
+O feedback da Entrega 1 foi: ``requisitos bons; IBD com decisões fracas, sem módulos/hierarquia; relatório bom; forte referência ao Midway''. A partir dele, a dupla fez o checklist \texttt{CORRECOES.md} (arquivo de 23/09/2026), com cinco blocos: modelo $\times$ relatório (seção 0), IBD (1), fluxos (2), requisitos (3) e relatório (4). A seção \ref{sec:checklist} confere cada item contra o modelo da Entrega 2.
+
+O modelo da Entrega 1 era um único componente composto, \ida{SistemaDeEstacionamento}, com 11 instâncias, 22 conectores, nenhuma delegação e \fato{dup_nomes_e1} nomes de porta repetidos entre instâncias. Nenhuma das 12 definições de componente era \textit{boundary}, e nenhum requisito tinha \textit{satisfied by}. O relatório da Entrega 1 (12 páginas) citava 33 identificadores que não existiam no modelo.
+
+\subsection{Pacotes e componentes}
+
+A hierarquia pedida no feedback aparece no pacote novo \idb{EstacionamentoModulos}, que guarda os módulos e o sistema raiz. Os pacotes de portas, conectores e componentes só perderam o prefixo \texttt{System} (renomeação provável).
+
+\input{tabelas/pacotes}
+
+\input{tabelas/componentes}
+
+Quatro pontos mudaram de papel. Os dispositivos (câmera, cancela, sensores, impressora, leitor, totem, painéis) viraram \textit{boundary}: só captam ou executam. A decisão passou para um controlador por módulo, como \idb{ControladorEntradaCP}. O banco de dados entrou como \idb{BancoDadosCP}, caixa-preta. E câmera e cancela, que tinham uma definição para a entrada e outra para a saída, passaram a ter uma só, usada nos dois lados.
+
+\subsection{Portas, conectores e tipos}
+
+\input{tabelas/portas-conectores}
+
+As portas e os conectores novos vêm de três necessidades: separar comando de cancela (\idb{ComandoCancela}) de comando de emergência (\idb{ComandoEmergencia}), tratar configuração e detecção de veículo como tipos próprios, e modelar a consulta ao banco. Essa consulta usa as portas compostas \idb{ConsultaSessaoO2I} e \idb{ConsultaSessaoI2O} e o conector composto \idb{ConsultaSessaoCN}, que reúne ida (\idb{ConsultaSessaoReqCN}) e volta (\idb{SessaoEstacionamentoCN}).
+
+\input{tabelas/tipos}
+
+\subsection{IBD: módulos, delegações e nomes únicos}
+
+O IBD plano da Entrega 1 virou dois níveis. Na raiz, \idb{SistemaEstacionamentoCP} não tem portas e liga os cinco módulos e o banco. Cada módulo expõe três portas proxy e as liga aos componentes internos por delegações (15 no total). Com isso, os nomes de porta repetidos e os \textit{bindings} ambíguos da Entrega 1 (\fato{dup_nomes_e1} nomes e \fato{dup_bind_e1} pares repetidos) deixaram de existir.
+
+\input{tabelas/ibd}
+
+\subsection{Requisitos}\label{sec:req}
+
+\input{tabelas/requisitos-e1-e2}
+
+Dos \fato{req_e1} requisitos da Entrega 1, \fato{req_mantidos} seguem com o mesmo nome (4 deles renumerados). A Entrega 2 tem \fato{req_e2}. Nenhum requisito tinha \textit{satisfied by} na Entrega 1; na Entrega 2, \fato{sat_e2} têm. O \textit{derive} de \idb{ExibirVagasFR} para \idb{AtualizarVagasFR} já existia; foi acrescentado o de \idb{CobrarExcedenteToleranciaFR} para \idb{LiberarSaidaFR}.
+
+\subsection{Relatório}
+
+O relatório da Entrega 2 (23 páginas) foi reescrito sobre o modelo novo: introdução, sistema e requisitos, pacotes, componentes e hierarquia, banco de dados como caixa-preta, IBD do sistema e de cada módulo, fluxos e tolerância. Todos os identificadores camelCase do texto existem no modelo da Entrega 2 (na Entrega 1, 33 não existiam). As tabelas de conexões e delegações listam os conectores do modelo. Duas falhas ficaram: o sumário listava uma seção 8 de decisões que não existia no corpo, e a tabela de rastreabilidade omitia o requisito \rqb{1.2} e os requisitos \rqb{2.1} a \rqb{2.4} (ver seção \ref{sec:final}).
+
+\subsection{Checklist do feedback conferido contra a Entrega 2}\label{sec:checklist}
+
+A tabela confere cada item de \texttt{CORRECOES.md} contra o modelo e o relatório da Entrega 2. Dos \fato{chk_total} itens: \fato{chk_ok} atendidos, \fato{chk_parte} atendidos em parte, \fato{chk_outra} atendidos de outra forma (nome ou estrutura diferente do previsto), \fato{chk_nao} não atendidos e \fato{chk_nd} que as fontes não permitem determinar. Os itens do checklist não estavam todos marcados; o que vale aqui é o que está no modelo, não a marcação. Como a estrutura da versão final é idêntica à da Entrega 2, a situação vale para a versão final, com duas exceções (alocações e \textit{satisfied by} de \rqf{1.2} e \rqf{2.1} a \rqf{2.4}, resolvidas na seção \ref{sec:final}).
+
+\input{tabelas/checklist}
+
+% ===================================================================== 3
+\section{Entrega 2 para a versão final}\label{sec:final}
+
+A estrutura (portas, conectores, componentes, tipos e IBDs) não mudou. O que mudou: o pacote \idf{EstacionamentoComportamento}, as alocações, cinco cláusulas \textit{satisfied by}, os diagramas e o relatório. O feedback da Entrega 2 foi: ``Bom relatório, muito claro e didático, arquitetura com boa modelagem em camadas, uso bem explicado de portas compostas/conectores compostos e discussão objetiva de tolerância e decisões de projeto; ajustes pontuais de legibilidade nos diagramas e alinhamento de rastreabilidade/nomes.'' Cada subseção abaixo diz a qual ponto responde.
+
+\subsection{Visão comportamental nova}
+
+O feedback não menciona a visão comportamental, e as fontes não dizem se o enunciado a exigia. Cada controlador recebe uma atividade, cujos pinos têm o mesmo nome das portas do controlador alocado (a porta composta de consulta aparece como seus dois pinos, \idf{consultaSessaoEnv} e \idf{sessaoRec}). Os dispositivos \textit{boundary} e o banco não têm atividade. São 5 atividades, 13 ações, 16 restrições e 5 alocações.
+
+\input{tabelas/atividades}
+
+Cada ação é regida por restrições, usadas como pós-condição (uma por ação, 13) ou como pré-condição (3 restrições, uma delas, \idf{CancelaAbertaEQ}, compartilhada por entrada e saída). As equações de cada restrição estão na seção 6.7 do relatório final.
+
+\input{tabelas/acoes}
+
+\subsection{Rastreabilidade completa}\label{sec:rastr}
+
+Resposta ao ponto ``alinhamento de rastreabilidade''. Na Entrega 2, o modelo não tinha \textit{satisfied by} para \rqb{1.2} nem para \rqb{2.1} a \rqb{2.4}, e a tabela do relatório (Tabela 1) refletia isso: omitia esses requisitos e agrupava \rqb{1.3.5} a \rqb{1.3.7} em uma linha. Na versão final, \fato{sat_f} dos \fato{req_f} requisitos têm \textit{satisfied by}; só \rqf{2.0} (\idf{QualidadeNFR}) não tem, por ser apenas o grupo dos não funcionais. O requisito \rqf{2.3} é satisfeito por \idf{ControladorSaidaCP} e também por \idf{VerificarLiberacaoSaidaEQ}, a restrição que revalida o pagamento na saída. O diagrama de requisitos foi atualizado com essas ligações.
+
+\input{tabelas/rastreabilidade}
+
+\subsection{Legibilidade dos diagramas}\label{sec:legib}
+
+Resposta ao ponto ``ajustes pontuais de legibilidade nos diagramas''. O commit \commit{hashlayout} descreve o trabalho: diagramas de atividade e paramétricos com o layout refeito (``pinos nas bordas com nomes inteiros, acoes em linhas pelo fluxo, constraints largas com a equacao completa''), diagrama de requisitos e de pacotes atualizados, SVGs reexportados do SysADL Studio. No relatório, os diagramas largos (requisitos, \idf{PagamentoAC} e \idf{SaidaAC}) ficam em página em paisagem (\fato{paisagem} páginas). A pasta \texttt{relatorio/figuras} tem \fato{figuras} figuras, convertidas dos SVGs pelo \texttt{Makefile}.
+
+\input{tabelas/diagramas}
+
+Os diagramas de atividade e paramétricos aparecem como novos porque a visão comportamental não existia na Entrega 2; eles foram criados no commit \commit{hashcomport} e tiveram o layout refeito no commit \commit{hashlayout}. Os \fato{svg_alt} arquivos alterados são os diagramas estruturais que já existiam; o commit informa só que os SVGs foram reexportados do SysADL Studio.
+
+\subsection{Relatório em LaTeX}\label{sec:relfinal}
+
+Resposta aos pontos ``bom relatório, claro e didático'', ``discussão objetiva de tolerância e decisões de projeto'' e ``alinhamento de \ldots{} nomes''. A estrutura de seções 1 a 5 foi mantida; as demais mudaram como segue.
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.18\textwidth}|>{\raggedright\arraybackslash}p{0.32\textwidth}|>{\raggedright\arraybackslash}p{0.32\textwidth}|}
+\caption{Relatório: Entrega 2 e versão final}\label{tab:relatorio}\\
+\hline
+\cabtab \cab{Aspecto} & \cab{Entrega 2} & \cab{Final} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Aspecto} & \cab{Entrega 2} & \cab{Final} \\ \hline
+\endhead
+\hline
+\endfoot
+Formato & PDF (\texttt{aq\_software\_2026\_2.pdf}); o arquivo-fonte não está no repositório & LaTeX com abnTeX2 (\texttt{relatorio/main.tex}) \\ \hline
+Páginas & 23 & \fato{paginasfinal} \\ \hline
+Tabelas & Sem script no repositório; arquivo-fonte indisponível & \fato{tabs_modelo} tabelas geradas do modelo por \texttt{gerar-tabelas.py} (ações, restrições, alocação e rastreabilidade) \\ \hline
+Seção 6 & Fluxos: entrada, pagamento, saída e emergência & Visão Comportamental: os mesmos fluxos, cada um com diagrama de atividade, tabela de ações e as restrições (diagramas paramétricos na 6.7) \\ \hline
+Seção 7 (tolerância) & Três estados de pagamento em lista & Os mesmos estados, mais quatro pontos que ligam a regra às restrições do modelo, inclusive a ausência de porta de relógio no controlador de saída \\ \hline
+Seção 8 (decisões) & Listada no sumário, ausente no corpo & Nova: \fato{decisoes} decisões com contexto, decisão e alternativa considerada \\ \hline
+Sumário & Listava 9 seções com a 8 inexistente; o corpo numerava ``8. Considerações Finais'' & Sumário e corpo conferem (verificado por script) \\ \hline
+Rastreabilidade (2.3) & Tabela 1 sem \rqb{1.2} e \rqb{2.1} a \rqb{2.4} & Tabela gerada do modelo, com \rqf{1.2} e \rqf{2.1} a \rqf{2.4} incluídos (\rqf{1.3.5} a \rqf{1.3.7} continuam em uma linha) \\ \hline
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}
+
+Os nomes nas tabelas novas são copiados do modelo pelo script, em vez de digitados. Não foi possível determinar das fontes quais nomes o professor apontou: o relatório da Entrega 2 não tem identificador sem correspondência no modelo da Entrega 2.
+
+% ===================================================================== 4
+\section{Matriz feedback, ação e onde está}\label{sec:matriz}
+
+A tabela liga cada ponto do feedback da Entrega 1 e da Entrega 2 à ação tomada e ao lugar onde ela está (modelo, relatório ou este documento). O feedback é citado literalmente.
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.26\textwidth}|>{\raggedright\arraybackslash}p{0.34\textwidth}|>{\raggedright\arraybackslash}p{0.26\textwidth}|}
+\caption{Feedback, ação tomada e onde está}\label{tab:matriz}\\
+\hline
+\cabtab \cab{Feedback} & \cab{Ação} & \cab{Onde está} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Feedback} & \cab{Ação} & \cab{Onde está} \\ \hline
+\endhead
+\hline
+\endfoot
+\grp{3}{Feedback da Entrega 1} \\ \hline
+``requisitos bons'' & \fato{req_mantidos} dos \fato{req_e1} requisitos mantidos com o mesmo nome; os demais foram renumerados, absorvidos ou removidos; \textit{satisfied by} adicionado & Seção \ref{sec:req} e Tabela \ref{tab:req-e1-e2} \\ \hline
+``IBD com decisões fracas'' & Boundary para dispositivos, controlador por módulo, nomes de porta únicos, banco caixa-preta, portas compostas para a consulta & Tabelas \ref{tab:componentes} e \ref{tab:ibd}; relatório da Entrega 2, seções 3.4 a 5 \\ \hline
+``sem módulos/hierarquia'' & Cinco módulos, raiz \idb{SistemaEstacionamentoCP} sem portas, portas proxy e 15 delegações & Pacote \idb{EstacionamentoModulos}; relatório da Entrega 2, seção 5 \\ \hline
+``relatório bom'' & Estrutura geral mantida; texto reescrito sobre o modelo novo (de 33 identificadores sem correspondência para 0) & Relatório da Entrega 2 \\ \hline
+``forte referência ao Midway'' & Nenhuma ação registrada nas fontes; ``Midway'' não aparece nos relatórios nem nos modelos & Pendência (seção \ref{sec:pend}) \\ \hline
+\grp{3}{Feedback da Entrega 2: pontos a ajustar} \\ \hline
+``ajustes pontuais de legibilidade nos diagramas'' & Layouts refeitos dos diagramas de atividade e paramétricos; figuras largas em paisagem & Seção \ref{sec:legib}; commit \commit{hashlayout}; relatório final, seções 2.3, 6.3 e 6.4 \\ \hline
+``alinhamento de rastreabilidade'' & \textit{satisfied by} em \rqf{1.2} e \rqf{2.1} a \rqf{2.4}; \rqf{2.3} ligado a \idf{VerificarLiberacaoSaidaEQ}; tabela gerada do modelo & Seção \ref{sec:rastr}; relatório final, seção 2.3 \\ \hline
+``alinhamento de \ldots{} nomes'' & Tabelas novas geradas do modelo; sumário corrigido; seção 8 criada & Seção \ref{sec:relfinal}; não se sabe quais nomes foram apontados \\ \hline
+\grp{3}{Feedback da Entrega 2: pontos elogiados (mantidos)} \\ \hline
+``muito claro e didático'' & Seções 1 a 5 mantidas na mesma ordem & Relatório final, seções 1 a 5 \\ \hline
+``boa modelagem em camadas'' & Estrutura idêntica à da Entrega 2 & Pacotes \idf{EstacionamentoComponents} e \idf{EstacionamentoModulos} \\ \hline
+``portas compostas/conectores compostos'' & Inalterados & \idf{ConsultaSessaoO2I}, \idf{ConsultaSessaoI2O}, \idf{ConsultaSessaoCN}; relatório final, seções 3.2 e 3.3 \\ \hline
+``tolerância e decisões de projeto'' & Seção 7 ligada às restrições; seção 8 nova & Relatório final, seções 7 e 8 \\ \hline
+``organização em pacotes'' & Mantida; pacote de comportamento acrescentado & \idf{EstacionamentoComportamento}; relatório final, seção 3 \\ \hline
+\idf{BancoDadosCP} caixa-preta & Inalterado & Relatório final, seção 4 \\ \hline
+IBD do sistema e dos cinco módulos, com portas \textit{proxy} e delegações & Inalterados; layouts reexportados & Relatório final, seção 5 \\ \hline
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}
+
+% ===================================================================== 5
+\section{Pendências conhecidas}\label{sec:pend}
+
+\begin{itemize}
+  \item \textbf{Seção 8 do relatório (Decisões).} \ifnum\fato{rascunhoativo}=1 Está marcada como rascunho: o texto ``[RASCUNHO: Seção nova, revisar com a dupla.]'' sai em vermelho no PDF. A macro \texttt{\textbackslash rascunho} em \texttt{relatorio/main.tex} tem uma linha comentada que desliga a marca. \else A marca de rascunho está desligada no \texttt{relatorio/main.tex}. \fi
+  \item \textbf{Midway.} O feedback da Entrega 1 diz ``forte referência ao Midway'', e o item 4 do checklist previa citá-lo como estudo de caso, com uma tabela Midway $\times$ decisão $\times$ justificativa. Nenhum relatório nem modelo menciona o Midway. Falta combinar com a dupla o que o professor quis dizer e se a tabela entra.
+  \item \textbf{Checklist \texttt{CORRECOES.md} desatualizado.} Trocar QR Code por código de barras está marcado como feito, mas as três versões usam QR Code. Os dispositivos novos do item 3 não existem. \texttt{ControladorAcessoCP} e \texttt{NucleoGestao} não existem, e não há elemento equivalente com esses nomes. A avaliação de perda de ticket, mensalista e evasão está marcada como feita, sem requisito correspondente.
+  \item \textbf{Direção do \textit{derive}.} Não se sabe se \idf{ExibirVagasFR} deriva de \idf{AtualizarVagasFR} por decisão revisada ou por não ter sido revisado.
+  \item \textbf{Tolerância sem relógio.} O controlador de saída não tem porta de relógio; a comparação com o \idf{limiteSaida} fica na restrição \idf{RegistrarSaidaEQ}. A decisão está documentada no relatório (seções 7 e 8), mas é uma limitação do modelo.
+  \item \textbf{Requisito \rqf{2.0}} (\idf{QualidadeNFR}) sem \textit{satisfied by}, por ser só um agrupador.
+  \item \textbf{Relatório na árvore de trabalho.} \ifnum\fato{relnaocommit}=1 Há alterações de \texttt{relatorio/main.tex} ou \texttt{relatorio/main.pdf} ainda não commitadas; este documento descreve a árvore de trabalho no momento da geração. \else O relatório na árvore de trabalho coincide com o último commit. \fi
+  \item \textbf{Fora das fontes.} A nota da Entrega 1 não consta nas fontes, e o arquivo-fonte do relatório da Entrega 2 não está no repositório.
+\end{itemize}
+
+\end{document}

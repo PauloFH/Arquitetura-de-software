@@ -1,0 +1,809 @@
+Model SysADLModel ; 
+
+package SysADL.types {
+        
+    // Tipos primitivos
+    value type Int { }
+    value type Boolean { }
+    value type String { }
+    value type Void { }
+    value type Real { }
+
+    // Dimensão e unidade
+    dimension Data 
+    unit DataUnit { dimension = Data }
+    value type DataType { dimension = Data }
+
+    dimension Horario 
+    unit HorarioStandardTime
+    value type HorarioStandardTimeType { 
+        unit = HorarioStandardTime 
+        dimension = Horario 
+    }
+
+    dimension Tempo
+    unit TempoStandard
+    value type Duration { 
+        unit = TempoStandard
+        dimension = Tempo
+    }
+
+    dimension Moeda
+    unit MoedaBRL
+    value type Money { 
+        unit = MoedaBRL
+        dimension = Moeda
+    }
+
+    // Enums
+    enum Comando { 
+        Ativar , 
+        Desativar 
+    }
+
+    enum DeteccaoVeiculo { 
+        Presenca , 
+        Ausente 
+    }
+
+    enum CanalPagamento {
+        QRCodeTotem ,
+        PlacaTotem
+    }
+
+    enum StatusPagamento {
+        NaoPago ,
+        PagoDentroTolerancia ,
+        PagoToleranciaExpirada
+    }
+
+    // Tipos compostos
+    datatype Placa {
+        attributes : 
+            valor : String ;
+    }
+
+    datatype QRCode {
+        attributes : 
+            codigo : String ;
+    }
+
+    datatype DataHorario {
+        attributes :
+            data : DataType ;
+            hora : HorarioStandardTimeType ;
+    }
+
+    datatype Veiculo {
+        attributes :
+            placa       : Placa ;
+            tipoVeiculo : String ;
+    }
+
+    datatype Ticket {
+        attributes :
+            id             : String ;
+            horarioEntrada : DataHorario ;
+            horarioSaida   : DataHorario ;
+            valor          : Money ;
+            qrCode         : QRCode ;
+    }
+
+    datatype InformacoesEntrada {
+        attributes : 
+            placa   : Placa ; 
+            horario : DataHorario ; 
+            id      : String ; 
+    }
+
+    datatype InformacoesSaida {
+        attributes : 
+            placa   : Placa ; 
+            id      : String ; 
+            horario : DataHorario ; 
+    }
+
+    datatype ControleVagas {
+        attributes :
+            vagasOcupadas : Int ;
+            vagasLivres   : Int ;
+    }
+
+    datatype Vaga {
+        attributes :
+            id     : String ;
+            status : DeteccaoVeiculo ;
+    }
+
+    datatype ConfiguracaoEstacionamento {
+        attributes :
+            capacidade          : Int ;
+            tarifaPorHora       : Money ;
+            toleranciaPagamento : Duration ;
+    }
+
+    datatype ValidacaoTicket {
+        attributes :
+            id       : String ;
+            qrCode   : QRCode ;
+            valido   : Boolean ;
+    }
+
+    datatype SolicitarPagamento {
+        attributes :
+            horarioEntrada   : DataHorario ;
+            id               : String ;
+            horarioPagamento : DataHorario ;
+            canal            : CanalPagamento ;
+            qrCode           : QRCode ;
+            placa            : Placa ;
+    }
+
+    datatype CalculoTarifa {
+        attributes :
+            id                : String ;
+            tempoPermanencia  : Duration ;
+            tipoVeiculo       : String ;
+            valor             : Money ;
+    }
+
+    datatype EfetuarPagamento {
+        attributes :
+            id     : String ;
+            valor  : Money ;
+            canal  : CanalPagamento ;
+    }
+
+    datatype ValidacaoPagamento {
+        attributes :
+            id               : String ;
+            horarioPagamento : DataHorario ;
+            status           : StatusPagamento ;
+    }
+
+    datatype Comprovante {
+        attributes :
+            id               : String ;
+            placa            : Placa ;
+            horarioEntrada   : DataHorario ;
+            horarioSaida     : DataHorario ;
+            tempoPermanencia : Duration ;
+            valorPago        : Money ;
+    }
+
+    datatype EstatisticasOperacionais {
+        attributes :
+            taxaOcupacao     : Real ;
+            fluxoEntrada     : Int ;
+            fluxoSaida       : Int ;
+            vagasDisponiveis : Int ;
+    }
+
+    datatype ComandoId {
+        attributes :
+            id      : String ;
+            comando : Comando ;
+    }
+}
+    
+
+package EstacionamentoSystemPorts {
+    import SysADL.types ;
+
+    // Comando (abrir/fechar cancelas, ativar/desativar dispositivos)
+    port def ComandoIPT {
+        flow in ComandoId
+    }
+
+    port def ComandoOPT {
+        flow out ComandoId
+    }
+
+    // Placa do veículo (leitura de câmera ou digitação em totem)
+    port def PlacaIPT {
+        flow in Placa
+    }
+
+    port def PlacaOPT {
+        flow out Placa
+    }
+
+    // QR Code (leitura em totem)
+    port def QRCodeIPT {
+        flow in QRCode
+    }
+
+    port def QRCodeOPT {
+        flow out QRCode
+    }
+
+    // Ticket (emitido pelo sistema na entrada)
+    port def TicketIPT {
+        flow in Ticket
+    }
+
+    port def TicketOPT {
+        flow out Ticket
+    }
+
+    // Informações de entrada / saída de veículo
+    port def InformacoesEntradaIPT {
+        flow in InformacoesEntrada
+    }
+
+    port def InformacoesEntradaOPT {
+        flow out InformacoesEntrada
+    }
+
+    port def InformacoesSaidaIPT {
+        flow in InformacoesSaida
+    }
+
+    port def InformacoesSaidaOPT {
+        flow out InformacoesSaida
+    }
+
+    // Vaga individual (sensor por vaga)
+    port def VagaIPT {
+        flow in Vaga
+    }
+
+    port def VagaOPT {
+        flow out Vaga
+    }
+
+    // Controle agregado de vagas (ocupadas / livres)
+    port def ControleVagasIPT {
+        flow in ControleVagas
+    }
+
+    port def ControleVagasOPT {
+        flow out ControleVagas
+    }
+
+    // Estatísticas operacionais (monitoramento)
+    port def EstatisticasOperacionaisIPT {
+        flow in EstatisticasOperacionais
+    }
+
+    port def EstatisticasOperacionaisOPT {
+        flow out EstatisticasOperacionais
+    }
+
+    // Solicitação de pagamento
+    port def SolicitarPagamentoIPT {
+        flow in SolicitarPagamento
+    }
+
+    port def SolicitarPagamentoOPT {
+        flow out SolicitarPagamento
+    }
+
+    // Cálculo de tarifa
+    port def CalculoTarifaIPT {
+        flow in CalculoTarifa
+    }
+
+    port def CalculoTarifaOPT {
+        flow out CalculoTarifa
+    }
+
+    // Execução de pagamento
+    port def EfetuarPagamentoIPT {
+        flow in EfetuarPagamento
+    }
+
+    port def EfetuarPagamentoOPT {
+        flow out EfetuarPagamento
+    }
+
+    // Validação de pagamento
+    port def ValidacaoPagamentoIPT {
+        flow in ValidacaoPagamento
+    }
+
+    port def ValidacaoPagamentoOPT {
+        flow out ValidacaoPagamento
+    }
+
+    // Validação de ticket (QR Code / placa)
+    port def ValidacaoTicketIPT {
+        flow in ValidacaoTicket
+    }
+
+    port def ValidacaoTicketOPT {
+        flow out ValidacaoTicket
+    }
+
+    // Comprovante
+    port def ComprovanteIPT {
+        flow in Comprovante
+    }
+
+    port def ComprovanteOPT {
+        flow out Comprovante
+    }
+}
+
+
+package EstacionamentoSystemConnectors {
+    import SysADL.types ;
+    import EstacionamentoSystemPorts ;
+
+    connector def ComandoCN {
+        participants :
+            ~ origem  : ComandoOPT ;
+            ~ destino : ComandoIPT ;
+        flows : ComandoId from origem to destino
+    }
+
+    connector def PlacaCN {
+        participants :
+            ~ origem  : PlacaOPT ;
+            ~ destino : PlacaIPT ;
+        flows : Placa from origem to destino
+    }
+
+    connector def QRCodeCN {
+        participants :
+            ~ origem  : QRCodeOPT ;
+            ~ destino : QRCodeIPT ;
+        flows : QRCode from origem to destino
+    }
+
+    connector def TicketCN {
+        participants :
+            ~ origem  : TicketOPT ;
+            ~ destino : TicketIPT ;
+        flows : Ticket from origem to destino
+    }
+
+    connector def InformacoesEntradaCN {
+        participants :
+            ~ origem  : InformacoesEntradaOPT ;
+            ~ destino : InformacoesEntradaIPT ;
+        flows : InformacoesEntrada from origem to destino
+    }
+
+    connector def InformacoesSaidaCN {
+        participants :
+            ~ origem  : InformacoesSaidaOPT ;
+            ~ destino : InformacoesSaidaIPT ;
+        flows : InformacoesSaida from origem to destino
+    }
+
+    connector def VagaCN {
+        participants :
+            ~ origem  : VagaOPT ;
+            ~ destino : VagaIPT ;
+        flows : Vaga from origem to destino
+    }
+
+    connector def ControleVagasCN {
+        participants :
+            ~ origem  : ControleVagasOPT ;
+            ~ destino : ControleVagasIPT ;
+        flows : ControleVagas from origem to destino
+    }
+
+    connector def EstatisticasOperacionaisCN {
+        participants :
+            ~ origem  : EstatisticasOperacionaisOPT ;
+            ~ destino : EstatisticasOperacionaisIPT ;
+        flows : EstatisticasOperacionais from origem to destino
+    }
+
+    connector def SolicitarPagamentoCN {
+        participants :
+            ~ origem  : SolicitarPagamentoOPT ;
+            ~ destino : SolicitarPagamentoIPT ;
+        flows : SolicitarPagamento from origem to destino
+    }
+
+    connector def CalculoTarifaCN {
+        participants :
+            ~ origem  : CalculoTarifaOPT ;
+            ~ destino : CalculoTarifaIPT ;
+        flows : CalculoTarifa from origem to destino
+    }
+
+    connector def EfetuarPagamentoCN {
+        participants :
+            ~ origem  : EfetuarPagamentoOPT ;
+            ~ destino : EfetuarPagamentoIPT ;
+        flows : EfetuarPagamento from origem to destino
+    }
+
+    connector def ValidacaoPagamentoCN {
+        participants :
+            ~ origem  : ValidacaoPagamentoOPT ;
+            ~ destino : ValidacaoPagamentoIPT ;
+        flows : ValidacaoPagamento from origem to destino
+    }
+
+    connector def ValidacaoTicketCN {
+        participants :
+            ~ origem  : ValidacaoTicketOPT ;
+            ~ destino : ValidacaoTicketIPT ;
+        flows : ValidacaoTicket from origem to destino
+    }
+
+    connector def ComprovanteCN {
+        participants :
+            ~ origem  : ComprovanteOPT ;
+            ~ destino : ComprovanteIPT ;
+        flows : Comprovante from origem to destino
+    }
+}
+
+
+package EstacionamentoSystemComponents {
+    import SysADL.types ;
+    import EstacionamentoSystemPorts ;
+    import EstacionamentoSystemConnectors ;
+
+    // Câmeras de leitura de placa (entrada e saída)
+    component def CameraPlacaEntradaCP {
+        ports :
+            placaLida : PlacaOPT ;
+    }
+
+    component def CameraPlacaSaidaCP {
+        ports :
+            placaLida : PlacaOPT ;
+    }
+
+    // Cancelas de entrada e saída
+    component def CancelaEntradaCP {
+        ports :
+            abrirCancela       : ComandoIPT ;
+            placa              : PlacaIPT ;
+            informacoesEntrada : InformacoesEntradaOPT ;
+    }
+
+    component def CancelaSaidaCP {
+        ports :
+            abrirCancela     : ComandoIPT ;
+            placa            : PlacaIPT ;
+            informacoesSaida : InformacoesSaidaOPT ;
+    }
+
+    // Sensor de vaga individual (um por vaga física)
+    component def SensorVagaCP {
+        ports :
+            statusVaga : VagaOPT ;
+    }
+
+    // Gerenciador de vagas: agrega sensores e publica controle + estatísticas
+    component def GerenciadorVagasCP {
+        ports :
+            deteccaoVaga  : VagaIPT ;
+            infoEntrada   : InformacoesEntradaIPT ;
+            infoSaida     : InformacoesSaidaIPT ;
+            controleVagas : ControleVagasOPT ;
+            estatisticas  : EstatisticasOperacionaisOPT ;
+    }
+
+    // Sistema de tickets: gera na entrada e valida na saída / pagamento
+    component def SistemaTicketCP {
+        ports :
+            informacoesEntrada : InformacoesEntradaIPT ;
+            ticketGerado       : TicketOPT ;
+            qrLeitura          : QRCodeIPT ;
+            placaLeitura       : PlacaIPT ;
+            validacaoTicket    : ValidacaoTicketOPT ;
+    }
+
+    // Totem de autoatendimento (PaymentTerminal)
+    component def TotemPagamentoCP {
+        ports :
+            qrCodeLido         : QRCodeOPT ;
+            placaDigitada      : PlacaOPT ;
+            solicitarPagamento : SolicitarPagamentoOPT ;
+            calculoTarifa      : CalculoTarifaIPT ;
+            efetuarPagamento   : EfetuarPagamentoOPT ;
+            validacaoPagamento : ValidacaoPagamentoIPT ;
+            comprovante        : ComprovanteIPT ;
+    }
+
+    // Sistema de pagamento (calcula, processa e valida)
+    component def SistemaPagamentoCP {
+        ports :
+            solicitarPagamento : SolicitarPagamentoIPT ;
+            calculoTarifa      : CalculoTarifaOPT ;
+            efetuarPagamento   : EfetuarPagamentoIPT ;
+            validacaoPagamento : ValidacaoPagamentoOPT ;
+            comprovante        : ComprovanteOPT ;
+    }
+
+    // Interface de usuário (operador / display)
+    component def InterfaceUsuarioCP {
+        ports :
+            exibirVagas        : ControleVagasIPT ;
+            exibirEstatisticas : EstatisticasOperacionaisIPT ;
+            comando            : ComandoOPT ;
+    }
+
+    // Gerenciador de estacionamento: coordena entrada/saída e libera cancelas
+    component def GerenciadorEstacionamentoCP {
+        ports :
+            infoEntrada         : InformacoesEntradaIPT ;
+            infoSaida           : InformacoesSaidaIPT ;
+            controleVagas       : ControleVagasIPT ;
+            validacaoTicket     : ValidacaoTicketIPT ;
+            validacaoPagamento  : ValidacaoPagamentoIPT ;
+            abrirCancelaEntrada : ComandoOPT ;
+            abrirCancelaSaida   : ComandoOPT ;
+    }
+
+    // Composição principal: SistemaDeEstacionamento
+    component def SistemaDeEstacionamento {
+        configuration {
+            components :
+                cameraEntrada   : CameraPlacaEntradaCP {
+                    using ports : placaLida : PlacaOPT ;
+                }
+                cameraSaida     : CameraPlacaSaidaCP {
+                    using ports : placaLida : PlacaOPT ;
+                }
+                cancelaEntrada  : CancelaEntradaCP {
+                    using ports :
+                        abrirCancela       : ComandoIPT ;
+                        placa              : PlacaIPT ;
+                        informacoesEntrada : InformacoesEntradaOPT ;
+                }
+                cancelaSaida    : CancelaSaidaCP {
+                    using ports :
+                        abrirCancela     : ComandoIPT ;
+                        placa            : PlacaIPT ;
+                        informacoesSaida : InformacoesSaidaOPT ;
+                }
+                sensorVaga      : SensorVagaCP {
+                    using ports : statusVaga : VagaOPT ;
+                }
+                gerenciadorVagas : GerenciadorVagasCP {
+                    using ports :
+                        deteccaoVaga  : VagaIPT ;
+                        infoEntrada   : InformacoesEntradaIPT ;
+                        infoSaida     : InformacoesSaidaIPT ;
+                        controleVagas : ControleVagasOPT ;
+                        estatisticas  : EstatisticasOperacionaisOPT ;
+                }
+                sistemaTicket   : SistemaTicketCP {
+                    using ports :
+                        informacoesEntrada : InformacoesEntradaIPT ;
+                        ticketGerado       : TicketOPT ;
+                        qrLeitura          : QRCodeIPT ;
+                        placaLeitura       : PlacaIPT ;
+                        validacaoTicket    : ValidacaoTicketOPT ;
+                }
+                totemPagamento  : TotemPagamentoCP {
+                    using ports :
+                        qrCodeLido         : QRCodeOPT ;
+                        placaDigitada      : PlacaOPT ;
+                        solicitarPagamento : SolicitarPagamentoOPT ;
+                        calculoTarifa      : CalculoTarifaIPT ;
+                        efetuarPagamento   : EfetuarPagamentoOPT ;
+                        validacaoPagamento : ValidacaoPagamentoIPT ;
+                        comprovante        : ComprovanteIPT ;
+                }
+                sistemaPagamento : SistemaPagamentoCP {
+                    using ports :
+                        solicitarPagamento : SolicitarPagamentoIPT ;
+                        calculoTarifa      : CalculoTarifaOPT ;
+                        efetuarPagamento   : EfetuarPagamentoIPT ;
+                        validacaoPagamento : ValidacaoPagamentoOPT ;
+                        comprovante        : ComprovanteOPT ;
+                }
+                interfaceUsuario : InterfaceUsuarioCP {
+                    using ports :
+                        exibirVagas        : ControleVagasIPT ;
+                        exibirEstatisticas : EstatisticasOperacionaisIPT ;
+                        comando            : ComandoOPT ;
+                }
+                gerenciador     : GerenciadorEstacionamentoCP {
+                    using ports :
+                        infoEntrada         : InformacoesEntradaIPT ;
+                        infoSaida           : InformacoesSaidaIPT ;
+                        controleVagas       : ControleVagasIPT ;
+                        validacaoTicket     : ValidacaoTicketIPT ;
+                        validacaoPagamento  : ValidacaoPagamentoIPT ;
+                        abrirCancelaEntrada : ComandoOPT ;
+                        abrirCancelaSaida   : ComandoOPT ;
+                }
+
+            connectors :
+                // Leitura de placa → cancelas
+                placaEntrada        : PlacaCN bindings placaLida          = placa ;
+                placaSaida          : PlacaCN bindings placaLida          = placa ;
+
+                // Comando de abertura das cancelas
+                abrirEntrada        : ComandoCN bindings abrirCancelaEntrada = abrirCancela ;
+                abrirSaida          : ComandoCN bindings abrirCancelaSaida   = abrirCancela ;
+
+                // Fluxo de entrada: cancela → gerenciador, ticket, vagas
+                entradaGerenciador  : InformacoesEntradaCN bindings informacoesEntrada = infoEntrada ;
+                entradaTicket       : InformacoesEntradaCN bindings informacoesEntrada = informacoesEntrada ;
+                entradaVagas        : InformacoesEntradaCN bindings informacoesEntrada = infoEntrada ;
+
+                // Fluxo de saída: cancela → gerenciador, vagas
+                saidaGerenciador    : InformacoesSaidaCN bindings informacoesSaida = infoSaida ;
+                saidaVagas          : InformacoesSaidaCN bindings informacoesSaida = infoSaida ;
+
+                // Sensores → gerenciador de vagas
+                sensorParaGerVagas  : VagaCN bindings statusVaga = deteccaoVaga ;
+
+                // Gerenciador de vagas → interface / gerenciador central
+                vagasInterface      : ControleVagasCN bindings controleVagas = exibirVagas ;
+                vagasGerenciador    : ControleVagasCN bindings controleVagas = controleVagas ;
+                estatisticasUI      : EstatisticasOperacionaisCN bindings estatisticas = exibirEstatisticas ;
+
+                // Fluxo de pagamento: totem → sistema de pagamento
+                totemSolicita       : SolicitarPagamentoCN bindings solicitarPagamento = solicitarPagamento ;
+                retornoTarifa       : CalculoTarifaCN bindings calculoTarifa = calculoTarifa ;
+                totemEfetua         : EfetuarPagamentoCN bindings efetuarPagamento = efetuarPagamento ;
+                retornoValidacao    : ValidacaoPagamentoCN bindings validacaoPagamento = validacaoPagamento ;
+                retornoComprovante  : ComprovanteCN bindings comprovante = comprovante ;
+
+                // Validação de ticket na saída (QR Code ou placa → ticket system → gerenciador)
+                qrParaTicket        : QRCodeCN bindings qrCodeLido = qrLeitura ;
+                placaParaTicket     : PlacaCN bindings placaDigitada = placaLeitura ;
+                ticketParaGer       : ValidacaoTicketCN bindings validacaoTicket = validacaoTicket ;
+
+                // Validação de pagamento → gerenciador (liberar saída)
+                pagamentoParaGer    : ValidacaoPagamentoCN bindings validacaoPagamento = validacaoPagamento ;
+        }
+    }
+}
+
+
+Requirement SistemaGestaoControleEstacionamento ( 1.0 ) { 
+	text = "O sistema deve oferecer uma solução eficiente, segura e escalável para o gerenciamento de vagas, controlando o fluxo de veículos, automatizando o cálculo de tarifas, registrando entradas e saídas e garantindo a integridade das informações em operação contínua 24x7" 
+	
+	Requirement ConfigurarEstacionamentoFR ( 1.1 ) {
+		text = "O sistema deve permitir o cadastro e configuração do estacionamento, incluindo capacidade total de vagas, tipo de operação e regras específicas de funcionamento"
+
+		Requirement DefinirCapacidadeFR ( 1.1.1 ) {
+			text = "O sistema deve permitir a definição da capacidade total de vagas do estacionamento"
+		}
+
+		Requirement DefinirTipoOperacaoFR ( 1.1.2 ) {
+			text = "O sistema deve permitir a definição do tipo de operação do estacionamento, podendo ser público ou privado"
+		}
+
+		Requirement DefinirRegrasCobrancaFR ( 1.1.3 ) {
+			text = "O sistema deve permitir a configuração de regras específicas de funcionamento, incluindo políticas de cobrança"
+		}
+	}
+
+	Requirement ControlarEntradaSaidaFR ( 1.2 ) { 
+		text = "O sistema deve garantir os requisitos funcionais relacionados ao controle de entrada e saída de veículos"
+
+		Requirement RegistrarEntradaFR ( 1.2.1 ) { 
+			text = "O sistema deve registrar a entrada do veículo, capturando informações como placa e horário de entrada ao passar pela catraca de entrada"
+		}
+
+		Requirement GerarTicketQRCodeFR ( 1.2.2 ) { 
+			text = "O sistema deve gerar, no momento da entrada, um ticket contendo um QR Code único que representa a identificação da sessão de estacionamento do veículo"
+		}
+
+		Requirement RegistrarSaidaFR ( 1.2.3 ) { 
+			text = "O sistema deve registrar a saída do veículo, validando o ticket via QR Code ou placa, calculando o tempo de permanência e determinando automaticamente o valor a ser pago"
+		}
+
+		Requirement LiberarSaidaFR ( 1.2.4 ) { 
+			text = "O sistema deve liberar a cancela de saída somente após confirmação de pagamento, salvo em caso de emergência"
+		}
+
+		Requirement ControleFluxoCatracaFR ( 1.2.5 ) { 
+			text = "O sistema deve garantir que apenas um veículo passe na catraca por vez, tanto na entrada quanto na saída"
+		}
+	}
+
+	Requirement ControlarPagamentoFR ( 1.3 ) { 
+		text = "O sistema deve garantir todos os requisitos funcionais relacionados ao pagamento por QR Code ou placa no totem"
+		
+		Requirement CalculoTarifaFR ( 1.3.1 ) { 
+			text = "O cálculo de tarifas deve ser flexível e configurável, considerando fatores como tempo de permanência, tipo de veículo e regras específicas do estacionamento"
+		}
+
+		Requirement PagamentoQRCodeTotemFR ( 1.3.2 ) { 
+			text = "O sistema deve permitir o pagamento por meio da leitura do QR Code presente no ticket em totens de autoatendimento"
+		}
+
+		Requirement PagamentoPlacaTotemFR ( 1.3.3 ) { 
+			text = "O sistema deve permitir o pagamento por meio da inserção manual da placa do veículo em terminais de pagamento"
+		}
+
+		Requirement VisualizarPrecificacaoFR ( 1.3.5 ) { 
+			text = "O sistema deve permitir que o usuário visualize o valor que será pago em função do tempo de permanência no estacionamento"
+		}
+
+		Requirement EmitirComprovanteFR ( 1.3.6 ) { 
+			text = "Após a finalização da operação, o sistema deve emitir comprovantes contendo as informações relevantes da utilização do estacionamento"
+		}
+
+		Requirement StatusPagamentoFR ( 1.3.7 ) { 
+			text = "O sistema deve saber o status do pagamento dos veículos/tickets, incluindo não pago, pago dentro do tempo de tolerância, ou pago com tolerância expirada"
+		}
+
+		Requirement RevalidarPagamentoSaidaFR ( 1.3.8 ) {
+			text = "No momento da saída, o sistema deve revalidar o pagamento do ticket e liberar a cancela somente se o pagamento ainda estiver dentro do período de tolerância"
+		}
+
+		Requirement CobrarExcedenteToleranciaFR ( 1.3.9 ) {
+			text = "Caso o período de tolerância expire antes da saída do veículo, o sistema deve bloquear a liberação da cancela e exigir a regularização do valor excedente"
+		}
+	} 
+
+	Requirement ControlarVagasFR ( 1.4 ) { 
+		text = "O sistema deve manter o controle de vagas em tempo real, atualizando automaticamente a quantidade de vagas disponíveis conforme entradas e saídas são registradas"
+
+		Requirement AtualizarVagasFR ( 1.4.1 ) { 
+			text = "O sistema deve atualizar automaticamente a contagem de vagas livres e ocupadas a cada registro de entrada ou saída"
+		}
+
+		Requirement ExibirVagasFR ( 1.4.2 ) { 
+			text = "O sistema deve exibir em display o número de vagas disponíveis em tempo real"
+			derive AtualizarVagasFR ;
+		}
+
+		Requirement BloquearEntradaFR ( 1.4.3 ) { 
+			text = "O sistema deve bloquear a entrada de veículos quando não houver vagas disponíveis"
+		}
+	}
+
+	Requirement MonitorarOperacaoFR ( 1.5 ) {
+		text = "O sistema deve oferecer funcionalidades de monitoramento, permitindo a visualização do estado atual do estacionamento"
+
+		Requirement VisualizarOcupacaoFR ( 1.5.1 ) {
+			text = "O sistema deve permitir a visualização da taxa de ocupação atual do estacionamento"
+		}
+
+		Requirement VisualizarFluxoFR ( 1.5.2 ) {
+			text = "O sistema deve permitir a visualização do fluxo de veículos, incluindo entradas e saídas"
+		}
+
+		Requirement VisualizarEstatisticasFR ( 1.5.3 ) {
+			text = "O sistema deve apresentar estatísticas operacionais relevantes para a gestão do estacionamento"
+		}
+	}
+
+	Requirement ValidarTicketFR ( 1.6 ) {
+		text = "O sistema deve validar os tickets por meio de QR Code ou consulta pela placa, garantindo a integridade e unicidade da sessão de estacionamento"
+
+		Requirement ValidarPorQRCodeFR ( 1.6.1 ) {
+			text = "O sistema deve permitir a validação do ticket por meio da leitura do QR Code"
+		}
+
+		Requirement ValidarPorPlacaFR ( 1.6.2 ) {
+			text = "O sistema deve permitir a validação do ticket por meio da consulta pela placa do veículo"
+		}
+
+		Requirement GarantirUnicidadeQRCodeFR ( 1.6.3 ) {
+			text = "O sistema deve garantir que cada QR Code gerado seja único e associado a uma única sessão de estacionamento"
+		}
+	}
+
+
+}
+
+Requirement QualidadeNFR ( 2.0 ) {
+	text = "O sistema deve atender aos requisitos de qualidade essenciais para sua operação contínua e confiável"
+
+	Requirement DisponibilidadeNFR ( 2.1 ) {
+		text = "O sistema deve garantir alta disponibilidade, operando continuamente 24 horas por dia, 7 dias por semana, sem interrupções"
+	}
+
+	Requirement DesempenhoNFR ( 2.2 ) {
+		text = "O desempenho deve ser adequado, garantindo que operações como leitura de QR Code, validação de ticket e registro de entrada/saída sejam processadas em até 2 segundos"
+	}
+
+	Requirement SegurancaNFR ( 2.3 ) {
+		text = "A segurança deve ser garantida por meio de mecanismos como validação de QR Code único, prevenção contra fraudes e controle de acesso"
+	}
+
+	Requirement UsabilidadeNFR ( 2.4 ) {
+		text = "A interface deve priorizar a usabilidade, sendo simples e intuitiva tanto para operadores quanto para usuários finais, especialmente nos totens de autoatendimento"
+	}
+}

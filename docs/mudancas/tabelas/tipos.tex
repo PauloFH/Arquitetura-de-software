@@ -1,0 +1,42 @@
+% GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a mao.
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.3\textwidth}|>{\raggedright\arraybackslash}p{0.13\textwidth}|>{\raggedright\arraybackslash}p{0.44\textwidth}|}
+\caption{Datatypes e enumerações: Entrega 1 para Entrega 2 (Final idêntica à Entrega 2)}\label{tab:tipos}\\
+\hline
+\cabtab \cab{Tipo} & \cab{Situação} & \cab{Atributos / literais} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Tipo} & \cab{Situação} & \cab{Atributos / literais} \\ \hline
+\endhead
+\hline
+\endfoot
+\grp{3}{Datatypes} \\ \hline
+\ida{ComandoId} & removido & atributos: \ida{id}, \ida{comando} \\ \hline
+\ida{SolicitarPagamento} & removido & atributos: \ida{horarioEntrada}, \ida{id}, \ida{horarioPagamento}, \ida{canal}, \ida{qrCode}, \ida{placa} \\ \hline
+\ida{ValidacaoPagamento} & removido & atributos: \ida{id}, \ida{horarioPagamento}, \ida{status} \\ \hline
+\ida{ValidacaoTicket} & removido & atributos: \ida{id}, \ida{qrCode}, \ida{valido} \\ \hline
+\ida{Veiculo} & removido & atributos: \ida{placa}, \ida{tipoVeiculo} \\ \hline
+\idb{ConsultaSessao} & adicionado & atributos: \idb{qrCode}, \idb{placa} \\ \hline
+\idb{RegistroPagamento} & adicionado & atributos: \idb{ticketId}, \idb{valorPago}, \idb{horarioPagamento}, \idb{limiteSaida}, \idb{status} \\ \hline
+\idb{SessaoEstacionamento} & adicionado & atributos: \idb{encontrada}, \idb{ticket}, \idb{statusPagamento}, \idb{valorPago}, \idb{limiteSaida} \\ \hline
+\idb{CalculoTarifa} & alterado & + \idb{ticketId}, \idb{valorDevido}; $-$ \ida{id}, \ida{tipoVeiculo}, \ida{valor} \\ \hline
+\idb{Comprovante} & alterado & + \idb{ticketId}, \idb{horarioPagamento}, \idb{limiteSaida}; $-$ \ida{id}, \ida{horarioSaida}, \ida{tempoPermanencia} \\ \hline
+\idb{ConfiguracaoEstacionamento} & alterado & + \idb{tipoOperacao} \\ \hline
+\idb{ControleVagas} & alterado & + \idb{lotado}, \idb{entradasDia}, \idb{saidasDia} \\ \hline
+\idb{EfetuarPagamento} & alterado & + \idb{ticketId}; $-$ \ida{id}, \ida{canal} \\ \hline
+\idb{EstatisticasOperacionais} & alterado & + \idb{vagasLivres}, \idb{entradasDia}, \idb{saidasDia}; $-$ \ida{fluxoEntrada}, \ida{fluxoSaida}, \ida{vagasDisponiveis} \\ \hline
+\idb{InformacoesEntrada} & alterado & $-$ \ida{id} \\ \hline
+\idb{InformacoesSaida} & alterado & + \idb{ticketId}; $-$ \ida{id} \\ \hline
+\idb{Ticket} & alterado & + \idb{placa}; $-$ \ida{horarioSaida}, \ida{valor} \\ \hline
+\idb{DataHorario}, \idb{Placa}, \idb{QRCode}, \idb{Vaga} & mantidos & sem mudança de atributos \\ \hline
+\grp{3}{Enumerações} \\ \hline
+\ida{CanalPagamento} & removida & \ida{QRCodeTotem}, \ida{PlacaTotem} \\ \hline
+\ida{Comando} & removida & \ida{Ativar}, \ida{Desativar} \\ \hline
+\idb{ComandoCancela} & adicionada & \idb{Abrir}, \idb{Fechar} \\ \hline
+\idb{ComandoEmergencia} & adicionada & \idb{Ativar}, \idb{Desativar} \\ \hline
+\idb{TipoOperacao} & adicionada & \idb{Publico}, \idb{Privado} \\ \hline
+\idb{DeteccaoVeiculo} & mantida & \idb{Presenca}, \idb{Ausente} \\ \hline
+\idb{StatusPagamento} & mantida & \idb{NaoPago}, \idb{PagoDentroTolerancia}, \idb{PagoToleranciaExpirada} \\ \hline
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

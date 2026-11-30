@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de Controle de Estacionamento</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Marcador de seta compartilhado pelos overlays SVG -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <marker id="seta" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#E59E00"/>
+    </marker>
+  </defs>
+</svg>
+
+<div id="viewport">
+<main id="stage">
+
+<!-- 1. CAPA -->
+<section class="slide dark" id="s1" data-steps="0">
+  <svg class="bays" viewBox="0 0 760 700" aria-hidden="true">
+    <g class="bay-lines" fill="none" stroke="#FFB800" stroke-width="10" stroke-linecap="butt">
+      <path pathLength="1" d="M20 110 H740"/>
+      <path pathLength="1" d="M20 110 V640"/>
+      <path pathLength="1" d="M160 110 V640"/>
+      <path pathLength="1" d="M300 110 V640"/>
+      <path pathLength="1" d="M440 110 V640"/>
+      <path pathLength="1" d="M580 110 V640"/>
+      <path pathLength="1" d="M720 110 V640"/>
+    </g>
+    <g class="ticket" fill="none">
+      <g transform="translate(-11 0)">
+      <path d="M338 330 h84 v132 l-14 -10 l-14 10 l-14 -10 l-14 10 l-14 -10 l-14 10 z" fill="#EDF0F3"/>
+      <g fill="#0D1824">
+        <rect x="350" y="342" width="14" height="14"/><rect x="364" y="342" width="14" height="14"/><rect x="392" y="342" width="14" height="14"/>
+        <rect x="350" y="356" width="14" height="14"/><rect x="378" y="356" width="14" height="14"/><rect x="406" y="356" width="14" height="14"/>
+        <rect x="364" y="370" width="14" height="14"/><rect x="392" y="370" width="14" height="14"/>
+        <rect x="350" y="384" width="14" height="14"/><rect x="378" y="384" width="14" height="14"/><rect x="406" y="384" width="14" height="14"/>
+        <rect x="364" y="398" width="14" height="14"/><rect x="392" y="398" width="14" height="14"/>
+      </g>
+      </g>
+    </g>
+  </svg>
+  <div class="cover-text">
+    <h1 class="rise">Sistema de Controle de Estacionamento</h1>
+    <p class="cover-sub rise">Arquitetura em SysADL</p>
+    <div class="cover-meta rise">
+      <p>Arquitetura de Software</p>
+      <p>UFRN, 2026.2</p>
+      <p class="autores">Luis Eduardo Fernandes Cândido<br>Paulo Roberto Fernandes Holanda</p>
+      <p>Dezembro 2026</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2. O SISTEMA -->
+<section class="slide" id="s2" data-steps="3">
+  <h2>O sistema</h2>
+  <div class="two">
+    <ul class="b col-l">
+      <li class="rise"><b>Entrada automática.</b> A câmera lê a placa e o sistema emite um ticket com QR Code.</li>
+      <li class="rise"><b>Pagamento no totem.</b> Por QR Code ou placa, com cartão ou Pix.</li>
+      <li class="rise"><b>Saída revalidada.</b> O pagamento é conferido, com tolerância.</li>
+      <li class="rise"><b>Vagas em tempo real.</b> Painel na entrada; lotado bloqueia.</li>
+      <li class="rise"><b>Administração e emergência.</b> Configuração, estatísticas e liberação manual.</li>
+    </ul>
+    <div class="col-r">
+      <p class="lead rise">O ticket é a sessão do veículo</p>
+      <ol class="stops">
+        <li data-step="1"><span class="n">1</span><div><b>Entrada</b><span>cria a sessão</span></div></li>
+        <li data-step="2"><span class="n">2</span><div><b>Pagamento</b><span>consulta a sessão</span></div></li>
+        <li data-step="3"><span class="n">3</span><div><b>Saída</b><span>revalida a sessão</span></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 3. REQUISITOS -->
+<section class="slide" id="s3" data-steps="3">
+  <h2>Requisitos e rastreabilidade</h2>
+  <div class="two">
+    <div class="col-l facts">
+      <p class="fact rise"><b data-n="reqTotal"></b><span>requisitos no modelo:<br><b data-n="reqFR"></b> funcionais (1.0 a 1.6) e <b data-n="reqNFR"></b> não funcionais (2.0 a 2.5)</span></p>
+      <p class="fact" data-step="1"><b data-n="reqSatisfied"></b><span>com <code>satisfied by</code>: todos, exceto o 2.0, que só agrupa os não funcionais</span></p>
+      <p class="fact small" data-step="2"><span>Derivações:<br><code>ExibirVagasFR</code><br>deriva de <code>AtualizarVagasFR</code><br><code>CobrarExcedenteToleranciaFR</code><br>deriva de <code>LiberarSaidaFR</code></span></p>
+      <p class="fact small" data-step="3"><span>A segurança (2.3) também chega a uma restrição: <code>VerificarLiberacaoSaidaEQ</code></span></p>
+    </div>
+    <figure class="dia zoomable pop" data-zoom="img/requisitos.svg" style="width:990px;aspect-ratio:6186/4099">
+      <img src="img/requisitos.svg" alt="Diagrama de requisitos">
+      <figcaption>clique para ampliar</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 4. EVOLUCAO -->
+<section class="slide" id="s4" data-steps="3">
+  <h2>Evolução do modelo</h2>
+  <div class="timeline">
+    <div class="tl-axis">
+      <span class="seg" data-step="1" data-grow="x" style="left:0;width:50%"></span>
+      <span class="seg" data-step="2" data-grow="x" style="left:50%;width:50%"></span>
+      <span class="dot" style="left:16.66%"></span>
+      <span class="dot" data-step="2" style="left:50%"></span>
+      <span class="dot" data-step="3" style="left:83.33%"></span>
+    </div>
+    <article class="phase" data-step="1" style="left:0">
+      <h3>Entrega 1</h3>
+      <p>IBD plano, sem módulos.</p>
+      <svg class="sch" viewBox="0 0 480 160" aria-hidden="true">
+        <g fill="#fff" stroke="#3A4857" stroke-width="2">
+          <rect x="8" y="8" width="56" height="36"/><rect x="84" y="8" width="56" height="36"/><rect x="160" y="8" width="56" height="36"/><rect x="236" y="8" width="56" height="36"/><rect x="312" y="8" width="56" height="36"/><rect x="388" y="8" width="56" height="36"/>
+          <rect x="8" y="62" width="56" height="36"/><rect x="84" y="62" width="56" height="36"/><rect x="160" y="62" width="56" height="36"/><rect x="236" y="62" width="56" height="36"/><rect x="312" y="62" width="56" height="36"/><rect x="388" y="62" width="56" height="36"/>
+        </g>
+        <rect x="8" y="116" width="436" height="36" fill="#0D1824"/>
+      </svg>
+    </article>
+    <article class="phase" data-step="2" style="left:33.33%">
+      <h3>Entrega 2 <span class="nota">nota 9,0</span></h3>
+      <ul>
+        <li>Módulos compostos</li>
+        <li>Portas e conectores compostos</li>
+        <li>Banco como caixa-preta</li>
+      </ul>
+      <svg class="sch" viewBox="0 0 480 160" aria-hidden="true">
+        <g fill="none" stroke="#0D1824" stroke-width="3">
+          <rect x="4" y="4" width="84" height="104"/><rect x="98" y="4" width="84" height="104"/><rect x="192" y="4" width="84" height="104"/><rect x="286" y="4" width="84" height="104"/><rect x="380" y="4" width="84" height="104"/>
+        </g>
+        <g fill="#fff" stroke="#3A4857" stroke-width="2">
+          <rect x="14" y="16" width="28" height="24"/><rect x="50" y="16" width="28" height="24"/><rect x="108" y="16" width="28" height="24"/><rect x="144" y="16" width="28" height="24"/><rect x="202" y="16" width="28" height="24"/><rect x="238" y="16" width="28" height="24"/><rect x="296" y="16" width="28" height="24"/><rect x="332" y="16" width="28" height="24"/><rect x="390" y="16" width="28" height="24"/><rect x="426" y="16" width="28" height="24"/>
+          <rect x="14" y="68" width="64" height="30" fill="#FFB800" stroke="#0D1824"/><rect x="108" y="68" width="64" height="30" fill="#FFB800" stroke="#0D1824"/><rect x="202" y="68" width="64" height="30" fill="#FFB800" stroke="#0D1824"/><rect x="296" y="68" width="64" height="30" fill="#FFB800" stroke="#0D1824"/><rect x="390" y="68" width="64" height="30" fill="#FFB800" stroke="#0D1824"/>
+        </g>
+        <rect x="4" y="124" width="460" height="30" fill="#0D1824"/></svg>
+    </article>
+    <article class="phase final" data-step="3" style="left:66.66%">
+      <h3>Entrega final</h3>
+      <ul>
+        <li>Visão comportamental</li>
+        <li>Rastreabilidade completa</li>
+        <li>Legibilidade</li>
+        <li>Relatório em LaTeX</li>
+      </ul>
+      <svg class="sch" viewBox="0 0 480 160" aria-hidden="true">
+        <g fill="none" stroke="#0D1824" stroke-width="3">
+          <rect x="4" y="4" width="84" height="104"/><rect x="98" y="4" width="84" height="104"/><rect x="192" y="4" width="84" height="104"/><rect x="286" y="4" width="84" height="104"/><rect x="380" y="4" width="84" height="104"/>
+        </g>
+        <g fill="#fff" stroke="#3A4857" stroke-width="2">
+          <rect x="14" y="16" width="28" height="24"/><rect x="50" y="16" width="28" height="24"/><rect x="108" y="16" width="28" height="24"/><rect x="144" y="16" width="28" height="24"/><rect x="202" y="16" width="28" height="24"/><rect x="238" y="16" width="28" height="24"/><rect x="296" y="16" width="28" height="24"/><rect x="332" y="16" width="28" height="24"/><rect x="390" y="16" width="28" height="24"/><rect x="426" y="16" width="28" height="24"/>
+          <rect x="14" y="68" width="64" height="30" fill="#FFB800" stroke="#0D1824"/><rect x="108" y="68" width="64" height="30" fill="#FFB800" stroke="#0D1824"/><rect x="202" y="68" width="64" height="30" fill="#FFB800" stroke="#0D1824"/><rect x="296" y="68" width="64" height="30" fill="#FFB800" stroke="#0D1824"/><rect x="390" y="68" width="64" height="30" fill="#FFB800" stroke="#0D1824"/>
+        </g>
+        <rect x="4" y="124" width="460" height="30" fill="#0D1824"/><path d="M46 54 H430" fill="none" stroke="#FFB800" stroke-width="6" stroke-dasharray="14 8"/></svg>
+    </article>
+  </div>
+</section>
+
+<!-- 5. PACOTES -->
+<section class="slide" id="s5" data-steps="0">
+  <h2><span data-n="pacotes"></span> pacotes</h2>
+  <div class="two">
+    <figure class="dia zoomable pop" data-zoom="img/pacotes.svg" style="width:1030px;aspect-ratio:1043/553">
+      <img src="img/pacotes.svg" alt="Diagrama de pacotes">
+      <figcaption>clique para ampliar</figcaption>
+    </figure>
+    <ul class="pk">
+      <li class="rise"><code>SysADL.types</code><span>tipos, unidades e enumerações</span></li>
+      <li class="rise"><code>EstacionamentoPorts</code><span>portas simples e a porta composta</span></li>
+      <li class="rise"><code>EstacionamentoConnectors</code><span>conectores simples e o composto</span></li>
+      <li class="rise"><code>EstacionamentoComponents</code><span>dispositivos, banco e controladores</span></li>
+      <li class="rise"><code>EstacionamentoModulos</code><span>cinco módulos e o sistema raiz</span></li>
+      <li class="rise"><code>EstacionamentoComportamento</code><span>atividades, ações e restrições</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. HIERARQUIA -->
+<section class="slide" id="s6" data-steps="1">
+  <h2>Hierarquia estrutural</h2>
+  <div class="swap" style="height:560px">
+    <figure class="dia zoomable pop layer" data-hide-at="1" data-zoom="img/bdd-modulos.svg" style="height:100%;aspect-ratio:1933/663;left:50%;margin-left:calc(-1 * (560px * 1933 / 663) / 2)">
+      <img src="img/bdd-modulos.svg" alt="BDD de módulos">
+      <figcaption>cinco módulos compõem o sistema raiz &middot; clique para ampliar</figcaption>
+    </figure>
+    <figure class="dia zoomable layer" data-step="1" data-zoom="img/bdd-componentes.svg" style="height:100%;aspect-ratio:1438/797;left:50%;margin-left:calc(-1 * (560px * 1438 / 797) / 2)">
+      <img src="img/bdd-componentes.svg" alt="BDD de componentes">
+      <figcaption>componentes simples &middot; clique para ampliar</figcaption>
+    </figure>
+  </div>
+  <div class="rules">
+    <p class="rise"><b>Dispositivos boundary</b> só captam ou atuam</p>
+    <p class="rise"><b>Um controlador por módulo</b> decide</p>
+    <p class="rise"><b>O banco</b> é caixa-preta</p>
+  </div>
+  <p class="foot rise"><span data-n="modulos"></span> módulos, <span data-n="controladores"></span> controladores, <span data-n="boundary"></span> componentes boundary (dispositivos e banco)</p>
+</section>
+
+<!-- 7. IBD -->
+<section class="slide" id="s7" data-steps="3">
+  <h2>IBD do sistema</h2>
+  <div class="two ibd">
+    <figure class="dia zoomable pop" data-zoom="img/ibd-sistema.svg" style="height:830px;aspect-ratio:1528/1043">
+      <img src="img/ibd-sistema.svg" alt="IBD do sistema">
+      <svg class="ov" viewBox="0 0 1528 1043">
+        <line class="hlline" data-step="3" x1="131" y1="228" x2="548" y2="42"/>
+        <line class="hlline" data-step="3" x1="1375" y1="668" x2="1108" y2="180"/>
+        <circle class="hl" data-step="2" cx="131" cy="228" r="30"/>
+        <circle class="hl" data-step="2" cx="548" cy="42" r="30"/>
+        <circle class="hl" data-step="2" cx="1108" cy="180" r="30"/>
+        <circle class="hl" data-step="2" cx="1375" cy="668" r="30"/>
+      </svg>
+      <figcaption>clique para ampliar</figcaption>
+    </figure>
+    <ul class="side">
+      <li class="rise">Nível 0: cinco módulos e o banco. O interior de cada um fica oculto.</li>
+      <li data-step="1"><b>Proxy e delegação.</b> A porta do módulo delega ao componente interno.</li>
+      <li data-step="2"><b>Porta composta</b> <code>ConsultaSessaoO2I</code> e <code>ConsultaSessaoI2O</code>.</li>
+      <li data-step="3"><b>Conector</b> <code>ConsultaSessaoCN</code>: pergunta e resposta em um único par.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. COMPORTAMENTAL -->
+<section class="slide" id="s8" data-steps="1">
+  <h2>Visão comportamental</h2>
+  <div class="two beh">
+    <ul class="b col-l">
+      <li class="rise"><b>Uma atividade por controlador.</b></li>
+      <li class="rise"><b>Pinos</b> da atividade são as <b>portas</b> do controlador.</li>
+      <li class="rise">Dentro dela, <b>ações</b> ligadas por fluxos.</li>
+      <li class="rise">Cada ação tem <b>restrições</b>: pré e pós-condição.</li>
+    </ul>
+    <div class="col-r">
+      <p class="lead rise">Alocação</p>
+      <table class="alloc">
+        <thead class="rise"><tr><th>Atividade</th><th></th><th>Controlador</th><th></th><th>Módulo</th></tr></thead>
+        <tbody>
+          <tr data-step="1"><td><code>EntradaAC</code></td><td>&rarr;</td><td><code>ControladorEntradaCP</code></td><td>em</td><td><code>ModuloEntradaCP</code></td></tr>
+          <tr data-step="1"><td><code>PagamentoAC</code></td><td>&rarr;</td><td><code>ControladorPagamentoCP</code></td><td>em</td><td><code>ModuloPagamentoCP</code></td></tr>
+          <tr data-step="1"><td><code>SaidaAC</code></td><td>&rarr;</td><td><code>ControladorSaidaCP</code></td><td>em</td><td><code>ModuloSaidaCP</code></td></tr>
+          <tr data-step="1"><td><code>VagasAC</code></td><td>&rarr;</td><td><code>GerenciadorVagasCP</code></td><td>em</td><td><code>ModuloVagasCP</code></td></tr>
+          <tr data-step="1"><td><code>AdministracaoAC</code></td><td>&rarr;</td><td><code>ControladorAdministracaoCP</code></td><td>em</td><td><code>ModuloAdministracaoCP</code></td></tr>
+        </tbody>
+      </table>
+      <p class="foot rise"><span data-n="atividades"></span> atividades, <span data-n="acoes"></span> ações, <span data-n="restricoes"></span> restrições</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. ENTRADA -->
+<section class="slide" id="s9" data-steps="5">
+  <h2>Entrada</h2>
+  <div class="two act">
+    <figure class="dia zoomable pop" data-zoom="img/ad-entrada.svg" style="height:830px;aspect-ratio:620/708">
+      <img src="img/ad-entrada.svg" alt="Diagrama de atividade EntradaAC">
+      <svg class="ov" viewBox="0 0 620 708">
+        <path class="arr" data-step="2" d="M440 48 V90" marker-end="url(#seta)"/>
+        <path class="arr" data-step="3" d="M440 192 V290" marker-end="url(#seta)"/>
+        <path class="arr" data-step="4" d="M440 392 V490" marker-end="url(#seta)"/>
+        <path class="arr" data-step="5" d="M440 592 V660" marker-end="url(#seta)"/>
+        <rect class="hl" data-step="1" x="218" y="6" width="366" height="40" rx="6"/>
+        <rect class="hl" data-step="2" x="191" y="94" width="266" height="96" rx="8"/>
+        <rect class="hl" data-step="3" x="191" y="294" width="266" height="96" rx="8"/>
+        <rect class="hl" data-step="4" x="191" y="494" width="266" height="96" rx="8"/>
+        <rect class="hl" data-step="5" x="178" y="664" width="406" height="38" rx="6"/>
+        <g class="bd" data-step="1"><circle cx="218" cy="6" r="16"/><text x="218" y="13">1</text></g>
+        <g class="bd" data-step="2"><circle cx="191" cy="94" r="16"/><text x="191" y="101">2</text></g>
+        <g class="bd" data-step="3"><circle cx="191" cy="294" r="16"/><text x="191" y="301">3</text></g>
+        <g class="bd" data-step="4"><circle cx="191" cy="494" r="16"/><text x="191" y="501">4</text></g>
+        <g class="bd" data-step="5"><circle cx="178" cy="664" r="16"/><text x="178" y="671">5</text></g>
+      </svg>
+      <figcaption>clique para ampliar</figcaption>
+    </figure>
+    <div class="col-r">
+      <ol class="legend">
+        <li data-step="1"><span class="n">1</span><span>Placa, passagem e vagas chegam</span></li>
+        <li data-step="2"><span class="n">2</span><span>Verifica se pode abrir a cancela</span></li>
+        <li data-step="3"><span class="n">3</span><span>Registra placa e horário</span></li>
+        <li data-step="4"><span class="n">4</span><span>Gera o ticket com QR Code</span></li>
+        <li data-step="5"><span class="n">5</span><span>Comando, entrada e ticket saem</span></li>
+      </ol>
+      <div class="rule" data-step="2">
+        <p class="rule-t"><code>VerificarLiberacaoEntradaEQ</code></p>
+        <p class="rule-w">presença e não lotado: <b>Abrir</b></p>
+        <pre class="eq"><code data-eq="VerificarLiberacaoEntradaEQ"></code></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. PAGAMENTO -->
+<section class="slide" id="s10" data-steps="5">
+  <h2>Pagamento</h2>
+  <div class="swap" style="height:650px">
+    <figure class="dia zoomable pop layer" data-hide-at="5" data-zoom="img/ad-pagamento.svg" style="width:1728px;aspect-ratio:1360/508;height:auto;left:0">
+      <img src="img/ad-pagamento.svg" alt="Diagrama de atividade PagamentoAC">
+      <svg class="ov" viewBox="0 0 1360 508">
+        <rect class="hl" data-step="1" x="182" y="6" width="238" height="38" rx="6"/>
+        <rect class="hl" data-step="1" x="104" y="94" width="266" height="96" rx="8"/>
+        <rect class="hl" data-step="2" x="508" y="6" width="382" height="38" rx="6"/>
+        <rect class="hl" data-step="2" x="551" y="94" width="266" height="96" rx="8"/>
+        <rect class="hl" data-step="2" x="436" y="464" width="170" height="38" rx="6"/>
+        <rect class="hl" data-step="3" x="1076" y="6" width="144" height="38" rx="6"/>
+        <rect class="hl" data-step="3" x="998" y="94" width="266" height="96" rx="8"/>
+        <rect class="hl" data-step="3" x="1001" y="464" width="154" height="38" rx="6"/>
+        <rect class="hl" data-step="4" x="774" y="294" width="266" height="96" rx="8"/>
+        <rect class="hl" data-step="4" x="716" y="464" width="124" height="38" rx="6"/>
+        <g class="bd" data-step="1"><circle cx="104" cy="94" r="16"/><text x="104" y="101">1</text></g>
+        <g class="bd" data-step="2"><circle cx="551" cy="94" r="16"/><text x="551" y="101">2</text></g>
+        <g class="bd" data-step="3"><circle cx="998" cy="94" r="16"/><text x="998" y="101">3</text></g>
+        <g class="bd" data-step="4"><circle cx="774" cy="294" r="16"/><text x="774" y="301">4</text></g>
+      </svg>
+      <figcaption>clique para ampliar</figcaption>
+    </figure>
+    <div class="layer formula" data-step="5" style="left:0;width:100%">
+      <div class="frow">
+        <figure class="dia zoomable" data-zoom="img/pd-tarifa.svg" style="width:900px;aspect-ratio:952/380">
+          <img src="img/pd-tarifa.svg" alt="Diagrama de parâmetros CalcularTarifaAN">
+          <figcaption>clique para ampliar</figcaption>
+        </figure>
+        <div class="stmt">
+          <p class="big">Cobra só o excedente</p>
+          <p>tempo de permanência &times; tarifa por hora, menos o valor já pago</p>
+        </div>
+      </div>
+      <div class="rule">
+        <p class="rule-t"><code>CalcularTarifaEQ</code></p>
+        <pre class="eq big"><code data-eq="CalcularTarifaEQ" data-split="==,-"></code></pre>
+      </div>
+    </div>
+  </div>
+  <ol class="pills">
+    <li data-step="1"><span class="n">1</span><span>Lê QR Code ou placa</span></li>
+    <li data-step="2"><span class="n">2</span><span>Calcula a tarifa</span></li>
+    <li data-step="3"><span class="n">3</span><span>Registra o pagamento</span></li>
+    <li data-step="4"><span class="n">4</span><span>Emite o comprovante</span></li>
+    <li data-step="5"><span class="n">5</span><span>Regra da tarifa</span></li>
+  </ol>
+</section>
+
+<!-- 11. SAIDA -->
+<section class="slide" id="s11" data-steps="6">
+  <h2>Saída e emergência</h2>
+  <div class="two act sai">
+    <div class="swap" style="width:1100px;height:830px">
+      <figure class="dia zoomable pop layer" data-hide-at="6" data-zoom="img/ad-saida.svg" style="width:1100px;aspect-ratio:860/508;left:0;top:90px">
+        <img src="img/ad-saida.svg" alt="Diagrama de atividade SaidaAC">
+        <svg class="ov" viewBox="0 0 860 508">
+          <rect class="hl" data-step="1" x="281" y="6" width="88" height="38" rx="6"/>
+          <rect class="hl" data-step="2" x="41" y="94" width="366" height="96" rx="8"/>
+          <rect class="hl" data-step="2" x="156" y="464" width="128" height="38" rx="6"/>
+          <rect class="hl" data-step="3" x="562" y="6" width="260" height="38" rx="6"/>
+          <rect class="hl" data-step="3" x="461" y="94" width="366" height="96" rx="8"/>
+          <rect class="hl" data-step="4" x="418" y="6" width="128" height="38" rx="6"/>
+          <rect class="hl" data-step="4" x="571" y="464" width="138" height="38" rx="6"/>
+          <rect class="hl" data-step="5" x="251" y="294" width="366" height="96" rx="8"/>
+          <rect class="hl" data-step="5" x="371" y="464" width="118" height="38" rx="6"/>
+          <g class="bd" data-step="1"><circle cx="281" cy="6" r="16"/><text x="281" y="13">1</text></g>
+          <g class="bd" data-step="2"><circle cx="41" cy="94" r="16"/><text x="41" y="101">2</text></g>
+          <g class="bd" data-step="3"><circle cx="461" cy="94" r="16"/><text x="461" y="101">3</text></g>
+          <g class="bd" data-step="4"><circle cx="418" cy="6" r="16"/><text x="418" y="13">4</text></g>
+          <g class="bd" data-step="5"><circle cx="251" cy="294" r="16"/><text x="251" y="301">5</text></g>
+        </svg>
+        <figcaption>clique para ampliar</figcaption>
+      </figure>
+      <div class="layer formula v" data-step="6" style="left:0;width:100%;top:0">
+        <figure class="dia zoomable" data-zoom="img/pd-liberacao-saida.svg" style="width:1100px;aspect-ratio:842/290">
+          <img src="img/pd-liberacao-saida.svg" alt="Diagrama de parâmetros VerificarLiberacaoSaidaAN">
+          <figcaption>clique para ampliar</figcaption>
+        </figure>
+        <p class="rule-t"><code>VerificarLiberacaoSaidaEQ</code></p>
+        <pre class="eq"><code data-eq="VerificarLiberacaoSaidaEQ"></code></pre>
+      </div>
+    </div>
+    <div class="col-r">
+      <ol class="legend">
+        <li data-step="1"><span class="n">1</span><span>A câmera lê a placa</span></li>
+        <li data-step="2"><span class="n">2</span><span>Consulta a sessão no banco</span></li>
+        <li data-step="3"><span class="n">3</span><span>Presença, sessão e pagamento dentro da tolerância</span></li>
+        <li data-step="4"><span class="n">4</span><span>Emergência abre a cancela sem pagamento</span></li>
+        <li data-step="5"><span class="n">5</span><span>Registra a saída</span></li>
+        <li data-step="6"><span class="n">6</span><span>A regra formal da liberação</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 12. TOLERANCIA -->
+<section class="slide" id="s12" data-steps="3">
+  <h2>Tolerância de pagamento</h2>
+  <div class="tol">
+    <div class="tol-track">
+      <span class="tol-line rise"></span>
+      <span class="tick rise" style="left:565px"><code>pagamento</code></span>
+      <span class="tick rise" style="left:1155px"><code>limiteSaida</code></span>
+      <span class="marker rise" data-xs="270,860,1450,1450"></span>
+      <div class="state rise" data-on="0-0">
+        <code>NaoPago</code>
+        <span>saída bloqueada</span>
+      </div>
+      <div class="state" data-step="1" data-on="1-1">
+        <code>PagoDentroTolerancia</code>
+        <span>saída liberada</span>
+      </div>
+      <div class="state" data-step="2" data-on="2-3">
+        <code>PagoToleranciaExpirada</code>
+        <span>bloqueada; cobra só o excedente</span>
+      </div>
+    </div>
+    <div class="tol-eqs">
+      <div class="rule" data-step="1">
+        <p class="rule-t"><code>RegistrarPagamentoEQ</code></p>
+        <pre class="eq big"><code data-eq="RegistrarPagamentoEQ" data-clause="limiteSaida" data-split="==,+"></code></pre>
+        <p class="rule-w">Gravado no pagamento: horário do pagamento mais a tolerância.</p>
+      </div>
+      <div class="rule" data-step="3">
+        <p class="rule-t"><code>RegistrarSaidaEQ</code></p>
+        <pre class="eq"><code data-eq="RegistrarSaidaEQ" data-split="&amp;&amp;,||"></code></pre>
+        <p class="rule-w">Saída registrada só com horário <b>&le; limiteSaida</b> (ou emergência).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13. DECISOES -->
+<section class="slide" id="s13" data-steps="5">
+  <h2>Decisões de projeto</h2>
+  <div class="dec">
+    <article data-step="1"><span class="n">1</span>
+      <p class="ctx">Identificar o veículo na entrada, no pagamento e na saída.</p>
+      <p class="dcs">O ticket é a sessão do veículo: criado, consultado e revalidado.</p></article>
+    <article data-step="2"><span class="n">2</span>
+      <p class="ctx">Separar a decisão do funcionamento físico.</p>
+      <p class="dcs">Um controlador por módulo decide; os dispositivos só captam ou atuam.</p></article>
+    <article data-step="3"><span class="n">3</span>
+      <p class="ctx">A persistência não interessa à arquitetura.</p>
+      <p class="dcs"><code>BancoDadosCP</code> é caixa-preta, modelado só pela interface.</p></article>
+    <article data-step="4"><span class="n">4</span>
+      <p class="ctx">A consulta ao banco é uma pergunta com resposta.</p>
+      <p class="dcs">Porta e conector compostos: pergunta e resposta em um único par.</p></article>
+    <article data-step="5"><span class="n">5</span>
+      <p class="ctx">A saída depende do prazo após o pagamento.</p>
+      <p class="dcs">O <code>limiteSaida</code> é calculado e gravado no pagamento.</p></article>
+  </div>
+</section>
+
+<!-- 14. FECHAMENTO -->
+<section class="slide dark" id="s14" data-steps="3">
+  <h2>O que mudou com o feedback</h2>
+  <ul class="fb">
+    <li data-step="1"><b>Legibilidade</b><span>um IBD por módulo; diagramas largos em página própria</span></li>
+    <li data-step="2"><b>Rastreabilidade e nomes</b><span>todo requisito com <code>satisfied by</code>; nomes únicos nos conectores</span></li>
+    <li data-step="3"><b>Visão comportamental</b><span>atividade por controlador, restrições pré e pós, alocação</span></li>
+  </ul>
+  <p class="perguntas rise">Perguntas?</p>
+</section>
+
+</main>
+</div>
+
+<!-- HUD -->
+<div id="hud-n" aria-live="polite"></div>
+<div id="hud-bar"><i></i></div>
+
+<div id="help" hidden>
+  <div class="help-box">
+    <h3>Atalhos</h3>
+    <dl>
+      <dt>&rarr; &darr; Espaço PageDown</dt><dd>avançar (destaque ou slide)</dd>
+      <dt>&larr; &uarr; PageUp</dt><dd>voltar</dd>
+      <dt>Home / End</dt><dd>primeiro / último slide</dd>
+      <dt>F</dt><dd>tela cheia</dd>
+      <dt>Clique no diagrama</dt><dd>ampliar (roda: zoom, arrastar: mover, Esc: fechar)</dd>
+      <dt>#5 ou #9/3</dt><dd>na URL: slide 5, ou slide 9 no destaque 3</dd>
+      <dt>?</dt><dd>mostrar ou esconder esta ajuda</dd>
+    </dl>
+  </div>
+</div>
+
+<div id="zoom" hidden>
+  <img alt="" draggable="false">
+  <p class="zoom-hint">roda: zoom &middot; arrastar: mover &middot; duplo clique: ajustar &middot; Esc: fechar</p>
+</div>
+
+<script src="vendor/motion-12.23.12.umd.js"></script>
+<script src="equacoes.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

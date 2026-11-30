@@ -1,0 +1,14 @@
+# artefatos de compilacao (main.pdf e versionado de proposito)
+*.aux
+*.log
+*.toc
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.lof
+*.lot
+*.bbl
+*.blg
+*.xdv
+__pycache__/

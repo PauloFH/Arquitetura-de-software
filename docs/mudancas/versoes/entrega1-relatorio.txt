@@ -1,0 +1,279 @@
+1. Introdução
+
+      O sistema de Gestão e Controle de Estacionamento modelado em SysADL
+tem como objetivo controlar o fluxo de veículos, automatizar a geração de tickets
+com QR Code, calcular tarifas, processar pagamentos em totem, controlar vagas em
+tempo real e liberar a saída somente quando o ticket e o pagamento forem
+validados.
+
+      A arquitetura foi organizada em pacotes, portas, conectores, componentes e
+requisitos. O ticket é o elemento central do processo, pois identifica a sessão do
+veículo dentro do estacionamento. Ele é gerado na entrada, utilizado no pagamento
+e também usado na validação da saída. Neste modelo, o pagamento ocorre por dois
+canais: leitura do QR Code no totem ou digitação da placa no totem.
+
+
+
+
+2. Sistema de Controle de Estacionamento
+
+      O sistema tem como finalidade gerenciar todo o processo de utilização do
+estacionamento, desde a chegada do veículo até sua saída. Seu funcionamento é
+sustentado por tecnologias como câmeras de reconhecimento de placas, sensores
+de ocupação e cancelas automáticas. Entre as principais funcionalidades,
+destacam-se:
+
+   ● Controle de pagamento: o sistema determina o valor a ser pago com base
+      no tempo de permanência, oferece opções de pagamento digital e realiza a
+      validação automática antes de permitir a saída.
+   ● Gestão de vagas: sensores acompanham em tempo real a ocupação das
+      vagas, enquanto painéis informativos mostram a quantidade disponível e
+      sinalizações luminosas indicam o status de cada vaga.
+   ● Entrada e saída automatizadas: a leitura da placa permite o acesso ao
+      estacionamento e a liberação da saída ocorre somente após a confirmação
+      do pagamento. Em casos de emergência, as cancelas seguem protocolos de
+      segurança, permitindo a saída e bloqueando novas entradas.
+   ● Segurança e administração: o sistema evita o uso simultâneo de uma
+       mesma autorização por mais de um veículo, disponibiliza relatórios de
+       ocupação e faturamento e oferece ao administrador ferramentas para
+       gerenciar manualmente situações de emergência.
+
+       Com essas funcionalidades, o Sistema de Controle de Estacionamento
+configura-se como uma solução eficiente, segura e prática, sendo aplicável em
+ambientes como shoppings, hospitais, universidades, supermercados e edifícios
+corporativos.
+
+
+2.1 Requisitos Funcionais
+
+   ● O       sistema   deve   prover   funcionalidades   que   garantam   o   correto
+       gerenciamento das operações de estacionamento:
+   ● Deve ser possível realizar o registro de entrada de veículos, capturando
+       informações como placa e horário de entrada. Nesse momento, ao passar
+       pela catraca de entrada, o sistema deve gerar um ticket contendo um QR
+       Code único, que representa a identificação da sessão de estacionamento do
+       veículo.
+   ● Esse ticket poderá ser utilizado tanto para controle de saída quanto para
+       pagamento.
+   ● O sistema deve suportar o registro de saída de veículos, no qual o ticket é
+       validado (via QR Code ou placa), o tempo de permanência é calculado e o
+       valor a ser pago é determinado automaticamente.
+   ● O cálculo de tarifas deve ser flexível e configurável, considerando fatores
+       como tempo de permanência.
+   ● Além disso, o sistema deve manter o controle de vagas em tempo real,
+       atualizando automaticamente a quantidade de vagas disponíveis conforme
+       entradas e saídas são registradas.
+
+O sistema deve permitir o processamento de pagamentos por múltiplos canais,
+incluindo:
+
+   ● Leitura do QR Code presente no ticket, permitindo pagamento rápido
+   ● Inserção manual da placa do veículo em terminais (tokens) de pagamento
+
+Após a finalização da operação, deve ser possível a emissão de comprovantes,
+contendo as informações relevantes da utilização do estacionamento.
+
+O sistema deve oferecer funcionalidades de monitoramento, permitindo a
+visualização do estado atual do estacionamento, incluindo taxa de ocupação, fluxo
+de veículos e estatísticas operacionais.
+2.2 Requisitos Não Funcionais
+
+Além das funcionalidades, o sistema deve atender a requisitos de qualidade
+essenciais para sua operação:
+
+   ● Disponibilidade: o sistema deve operar continuamente, pois entrada, saída e
+      pagamento dependem dele.
+   ● Desempenho: operações como leitura de QR Code, validação de ticket e
+      registro de entrada ou saída devem ser processadas rapidamente, em até 2
+      segundos.
+   ● Segurança: o sistema deve usar QR Code único, validação de ticket, controle
+      de acesso e status de pagamento para evitar fraudes, como reutilização de
+      ticket ou tentativa de saída após a tolerância expirada.
+   ● Usabilidade: a interface deve ser simples e intuitiva, principalmente no totem
+      de pagamento, onde o usuário pode pagar por QR Code ou placa.
+
+
+
+
+3. Pacotes
+      O diagrama de pacotes é uma representação utilizada para organizar e
+agrupar os elementos arquiteturais em unidades denominadas pacotes, destacando
+as relações e dependências entre eles. Esse tipo de diagrama tem como finalidade
+modularizar componentes, portas, conectores e tipos do sistema, facilitando a
+compreensão de sua estrutura hierárquica e das interações existentes. Cada pacote
+pode concentrar um conjunto específico de elementos, como definições de tipos,
+conectores ou componentes, além de possibilitar a visualização das importações
+entre pacotes, evidenciando como eles se conectam e dependem entre si. No
+contexto do sistema de estacionamento, essa organização é realizada por meio dos
+seguintes pacotes:
+3.1. Tipos de dados
+
+      O diagrama de tipos tem como objetivo definir as estruturas de dados e os
+tipos fundamentais que serão utilizados nos demais diagramas do sistema. Nele,
+são descritos tanto os tipos primitivos (como inteiros, strings e booleanos) quanto os
+tipos compostos (como listas e estruturas mais elaboradas), que servem de base
+para a modelagem de componentes, portas e conectores. Esse diagrama assegura
+a padronização no compartilhamento e no tratamento das informações, promovendo
+uma compreensão consistente dos tipos utilizados nas interações entre os
+elementos arquiteturais. Na arquitetura do sistema de estacionamento, foram
+definidos os seguintes tipos:
+       Apresenta os tipos de dados, dimensões, unidades, valores e tipos
+enumerados utilizados no sistema. Esse diagrama tem como finalidade estruturar e
+organizar os dados, contemplando desde tipos básicos, como Int, Boolean e String,
+até   tipos   mais   específicos,   como   DataHorario,   ControleVagas,   Placa   e
+SolicitarPagamento, entre outros. Cada elemento representado exerce um papel
+essencial na modelagem do sistema, ao estabelecer padrões e relações entre os
+dados, contribuindo para maior clareza e interoperabilidade ao longo do
+desenvolvimento.
+
+
+
+
+3.2. Portas
+
+
+
+       O diagrama de portas tem como finalidade definir as interfaces de
+comunicação entre os componentes do sistema. Cada porta atua como um ponto de
+entrada ou saída, por meio do qual um componente pode enviar ou receber dados e
+comandos. Essas portas estão associadas a tipos de dados e conectores,
+estabelecendo as regras para a troca de informações entre os componentes. Esse
+diagrama é essencial para descrever como ocorre a comunicação no sistema,
+oferecendo uma visão clara da organização do fluxo de dados e das interações.
+
+
+
+
+      O diagrama apresenta diversas portas de entrada e saída, identificadas como
+in Port (porta de entrada) e out Port (porta de saída), cada uma vinculada a um tipo
+específico de fluxo. Entre os exemplos, destacam-se portas como ComandoIPT e
+ComandoOPT,      voltadas     para   comandos    gerais;    DeteccaoVeiculoIPT    e
+DeteccaoVeiculoOPT,         relacionadas   à     detecção     de     veículos;    e
+SolicitarPagamentoIPT e SolicitarPagamentoOPT, destinadas às solicitações de
+pagamento. Essas portas organizam o fluxo de dados entre os componentes do
+sistema, representando de forma estruturada as entradas e saídas conforme o tipo
+de informação e a função desempenhada.
+
+
+
+
+3.3. Conectores
+
+      O diagrama de conectores tem como finalidade representar as interações
+entre os componentes de um sistema. Os conectores funcionam como canais de
+comunicação, responsáveis por permitir a troca de dados entre as portas dos
+componentes. Cada conector estabelece a ligação entre portas de entrada e saída
+específicas, viabilizando a transmissão de tipos de dados previamente definidos,
+como comandos, solicitações de pagamento ou informações sobre a ocupação de
+vagas. Dessa maneira, os conectores estruturam o fluxo de informações no sistema,
+permitindo que os componentes atuem de forma integrada e cooperativa na
+execução de suas funções.
+
+
+
+
+Alguns dos principais conectores vamos ter:
+         ● Conectores de Placa (PlacaCN): Vinculam as câmeras aos sistemas
+             de ticket e gerenciamento.
+         ● Conectores de Comando (ComandoCN): Transportam as ordens de
+             abertura do gerenciador central para os atuadores das cancelas.
+         ● Conectores de Fluxo Financeiro: Integram o totem ao sistema de
+             pagamento através de SolicitarPagamentoCN e CalculoTarifaCN.
+         ● Conectores de Monitoramento: Vinculam o status das vagas
+             (VagaCN)          e          as      estatísticas       operacionais
+             (EstatisticasOperacionaisCN) à interface visual do operador.
+3.4. Componentes
+       O diagrama de componentes representa a estrutura arquitetural do sistema
+de estacionamento, destacando seus principais elementos, bem como as portas e
+as conexões existentes entre eles. Nesse contexto, cada componente corresponde
+a uma funcionalidade do sistema, incluindo cancelas de entrada e saída, câmeras
+de leitura de placas, sensores de presença, gerenciadores de vagas, pagamento e
+emergência, além de elementos de interface e controle, como o LED de
+disponibilidade e a interface administrativa.
+
+
+       As portas definem os pontos de comunicação de cada componente,
+indicando como as informações são enviadas ou recebidas, enquanto os conectores
+estabelecem os canais de interação, assegurando o fluxo de dados entre portas
+compatíveis. Como exemplo, o conector PlacaCN permite a troca de dados de
+identificação veicular entre câmeras e cancelas, enquanto conectores como
+EfetuarPagamentoCN e ValidacaoPagamentoCN garantem a integração entre os
+módulos responsáveis pelo pagamento e sua validação.
+
+
+
+
+4. Visão Interna (IBD)
+O componente composto Sistema De Estacionamento coordena a execução dos
+fluxos operacionais integrando hardware (sensores e câmeras) e lógica de software.
+4.1 Fluxo de Entrada
+
+   1. Captura: A cameraEntrada realiza a leitura da placa (pLidaEntrada) e envia
+      para o sistemaTicket (plcLeitura).
+   2. Geração: O sistemaTicket processa o trigEntrada, gera um Ticket único
+      com QRCode e o disponibiliza (tktGerado).
+   3. Notificação: O gerenciadorVagas recebe a notificaEnt, registra a ocupação
+      da vaga via sensorVaga (detVaga) e atualiza o statusVaga.
+   4. Persistência: Os dados do veículo e horário são armazenados no Database.
+
+4.2 Fluxo de Pagamento
+
+O usuário interage com o totemPagamento através de dois canais principais:
+
+   ● Leitura de QR Code: O qrLido é enviado para validação.
+   ● Inserção Manual: A plcManual permite a busca por placa.
+   ● Processamento: O sistemaPagamento recebe a reqPgto, realiza o
+      calcTarifa com base na Duration de permanência e executa a transação
+      (execPgto).
+   ● Finalização: Após a confirmação (vldPagamento), o sistema gera um
+      envioRecibo e o totem disponibiliza o impComprovante.
+
+4.3 Fluxo de Saída
+
+   1. Identificação: A cameraSaida lê a placa (pLidaSaida) ao aproximar-se da
+      cancela.
+   2. Validação: O gerenciador central consulta o chkTicket e o chkPagamento.
+         ○ O ticket deve estar validado pelo sistemaTicket e o status de
+            pagamento deve ser Pago ou dentro da Tolerância.
+   3. Liberação: Se validado em até 2 segundos (requisito de desempenho), o
+      gerenciador      envia   o   comando   outAbrirSai   para   a   abrSaida   da
+      cancelaSaida.
+   4. Atualização: O gerenciadorVagas processa a notificaSai e incrementa as
+      vagas disponíveis.
+4.4 Comunicação entre Componentes
+
+A integração sistêmica é realizada por conectores que garantem a integridade dos
+DataTypes definidos:
+
+
+
+
+     Conector             Origem             Destino            Finalidade
+
+   cEntToTicket        pLidaEntrada         plcLeitura      Envio da placa
+                                                            para geração de
+                                                            ticket.
+
+     totemReq            solicitPgto         reqPgto        Requisição de
+                                                            cálculo de tarifa
+
+ pagamentoToGer        vldPagamento       chkPagamento      Autorização
+                                                            financeira para
+                                                            saída.
+
+ vagaParaGerVaga         statusVaga          detVaga        Atualização do
+        s                                                   estado físico da
+                                                            vaga.
+
+
+
+      vagasUI           vagasParaUI          verVagas       Exibição de
+                                                            ocupação em
+                                                            tempo real.
+
+
+
+  cmdAbrirEnt/Sai      outAbrirEnt/Sai    abrEntrada/Sai    Comando físico
+                                                            para acionamento
+                                                            das cancelas.
+

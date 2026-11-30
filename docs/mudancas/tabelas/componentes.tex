@@ -1,0 +1,36 @@
+% GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a mao.
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.23\textwidth}|>{\raggedright\arraybackslash}p{0.12\textwidth}|>{\raggedright\arraybackslash}p{0.26\textwidth}|>{\raggedright\arraybackslash}p{0.25\textwidth}|}
+\caption{Componentes: Entrega 2 e origem provável na Entrega 1}\label{tab:componentes}\\
+\hline
+\cabtab \cab{Componente (Entrega 2 = Final)} & \cab{Tipo} & \cab{Origem na Entrega 1} & \cab{Observação} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Componente (Entrega 2 = Final)} & \cab{Tipo} & \cab{Origem na Entrega 1} & \cab{Observação} \\ \hline
+\endhead
+\hline
+\endfoot
+\idb{CameraPlacaCP} & Boundary & \ida{CameraPlacaEntradaCP} + \ida{CameraPlacaSaidaCP} (evidente) & duas definições unificadas em uma, instanciada na entrada e na saída \\ \hline
+\idb{SensorPassagemCP} & Boundary & --- & novo (requisito \rqa{1.2.5} não tinha componente) \\ \hline
+\idb{CancelaCP} & Boundary & \ida{CancelaEntradaCP} + \ida{CancelaSaidaCP} (evidente) & unificadas; perdeu as portas de placa e de informações, ficou só com o comando \\ \hline
+\idb{ImpressoraTicketCP} & Boundary & --- & novo \\ \hline
+\idb{LeitorQRCodeCP} & Boundary & \ida{TotemPagamentoCP} (provável) & parte do totem (porta de leitura do QR Code) \\ \hline
+\idb{InterfaceTotemCP} & Boundary & \ida{TotemPagamentoCP} (provável) & parte do totem (tela, tarifa e comprovante) \\ \hline
+\idb{SensorVagaCP} & Boundary & \ida{SensorVagaCP} (evidente) & mantido; passou a boundary \\ \hline
+\idb{PainelVagasCP} & Boundary & \ida{InterfaceUsuarioCP} (provável) & parte da interface de usuário (exibição de vagas) \\ \hline
+\idb{PainelOperadorCP} & Boundary & \ida{InterfaceUsuarioCP} (provável) & parte da interface de usuário (estatísticas e comando) \\ \hline
+\idb{BancoDadosCP} & Boundary & --- & novo (o relatório da Entrega 1 citava um \textit{Database} que não estava no modelo) \\ \hline
+\idb{ControladorEntradaCP} & Simples & \ida{SistemaTicketCP} + \ida{GerenciadorEstacionamentoCP} (provável) & gera o ticket e decide a abertura da cancela de entrada \\ \hline
+\idb{ControladorSaidaCP} & Simples & \ida{GerenciadorEstacionamentoCP} (provável) & decide a abertura da cancela de saída \\ \hline
+\idb{ControladorPagamentoCP} & Simples & \ida{SistemaPagamentoCP} (provável) & calcula, registra e emite comprovante \\ \hline
+\idb{GerenciadorVagasCP} & Simples & \ida{GerenciadorVagasCP} (evidente) & mantido; a porta de estatísticas saiu (foi para a administração, provável) \\ \hline
+\idb{ControladorAdministracaoCP} & Simples & --- & novo (valida a configuração e gera as estatísticas) \\ \hline
+\idb{ModuloEntradaCP} & Composto & --- & novo: módulo composto \\ \hline
+\idb{ModuloSaidaCP} & Composto & --- & novo: módulo composto \\ \hline
+\idb{ModuloPagamentoCP} & Composto & --- & novo: módulo composto \\ \hline
+\idb{ModuloVagasCP} & Composto & --- & novo: módulo composto \\ \hline
+\idb{ModuloAdministracaoCP} & Composto & --- & novo: módulo composto \\ \hline
+\idb{SistemaEstacionamentoCP} & Composto & \ida{SistemaDeEstacionamento} (evidente) & renomeado; agora raiz da hierarquia (continua sem portas) \\ \hline
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

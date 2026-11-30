@@ -1,0 +1,56 @@
+% GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a mao.
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.34\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|}
+\caption{Checklist \texttt{CORRECOES.md} conferido contra a Entrega 2}\label{tab:checklist}\\
+\hline
+\cabtab \cab{Item do checklist} & \cab{Situação na Entrega 2} & \cab{Evidência} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Item do checklist} & \cab{Situação na Entrega 2} & \cab{Evidência} \\ \hline
+\endhead
+\hline
+\endfoot
+\grp{3}{Seção 0 do checklist: modelo $\times$ relatório} \\ \hline
+Relatório cita portas que não existem no modelo (\texttt{pLidaEntrada}, \texttt{plcLeitura}, \texttt{outAbrirSai} etc.) & Atendido & Relatório da Entrega 1: 33 identificadores sem correspondência no modelo; relatório da Entrega 2: 0 (conferido por script). \\ \hline
+\textit{Database}, gerenciador de emergência, LED e interface administrativa citados e não modelados & Atendido de outra forma & \idb{BancoDadosCP} é boundary; \idb{PainelOperadorCP} e \idb{ControladorAdministracaoCP} cobrem a administração e a emergência; o relatório da Entrega 2 não cita \textit{Database} nem LED. \\ \hline
+\texttt{DeteccaoVeiculoIPT/OPT} citadas na seção 3.2 e inexistentes & Atendido & \idb{DeteccaoVeiculoIPT} e \idb{DeteccaoVeiculoOPT} passaram a existir no modelo. \\ \hline
+Fluxo de entrada: relatório liga câmera ao sistema de ticket, modelo liga câmera à cancela & Atendido & Câmera liga ao controlador (\idb{placaParaControleEntrada}); a \idb{CancelaCP} só recebe comando. \\ \hline
+Decidir entre alinhar modelo ao relatório ou relatório ao modelo (regerar tabela 4.4) & Atendido & Os dois foram refeitos: as tabelas 6 a 11 do relatório da Entrega 2 listam os conectores e delegações do modelo. \\ \hline
+\grp{3}{Seção 1: IBD, hierarquia e módulos} \\ \hline
+Juntar definições duplicadas de câmera e cancela & Atendido & Entrega 1: \ida{CameraPlacaEntradaCP}, \ida{CameraPlacaSaidaCP}, \ida{CancelaEntradaCP}, \ida{CancelaSaidaCP}; Entrega 2: \idb{CameraPlacaCP} e \idb{CancelaCP}, cada um com duas instâncias. \\ \hline
+Cancela só recebe comando (sem placa e sem informações) & Atendido & \idb{CancelaCP} tem uma porta, \idb{comandoCancela} (Entrega 1: três portas). \\ \hline
+Criar \texttt{ControladorAcessoCP} & Atendido de outra forma & Não existe. \idb{ControladorEntradaCP} e \idb{ControladorSaidaCP} geram \idb{InformacoesEntrada} e \idb{InformacoesSaida} (equivalente provável). \\ \hline
+Marcar dispositivos como \textit{boundary} & Atendido & 10 componentes boundary: \idb{BancoDadosCP}, \idb{CameraPlacaCP}, \idb{CancelaCP}, \idb{ImpressoraTicketCP}, \idb{InterfaceTotemCP}, \idb{LeitorQRCodeCP}, \idb{PainelOperadorCP}, \idb{PainelVagasCP}, \idb{SensorPassagemCP}, \idb{SensorVagaCP}. \\ \hline
+Compostos \texttt{SubsistemaEntrada}, \texttt{SubsistemaSaida}, \texttt{SubsistemaPagamento}, \texttt{SubsistemaVagas}, \texttt{NucleoGestao} & Atendido de outra forma & Cinco módulos \idb{ModuloEntradaCP}, \idb{ModuloSaidaCP}, \idb{ModuloPagamentoCP}, \idb{ModuloVagasCP} e \idb{ModuloAdministracaoCP}. \texttt{NucleoGestao} não tem equivalente evidente. \\ \hline
+Portas de fronteira no sistema e \textit{delegations} & Atendido de outra forma & A raiz \idb{SistemaEstacionamentoCP} não tem portas; as portas proxy ficam nos módulos (3 por módulo, 15 delegações). \\ \hline
+Nomes de porta únicos na configuração (sem \textit{bindings} ambíguos) & Atendido & Entrega 1: 13 nomes de porta repetidos entre instâncias e 4 pares de \textit{bindings} repetidos; Entrega 2: 0 e 0. \\ \hline
+Enum \texttt{Comando \{Abrir, Fechar\}} & Atendido de outra forma & \idb{ComandoCancela} \{Abrir, Fechar\}. O \texttt{Comando \{Ativar, Desativar\}} da Entrega 1 virou \idb{ComandoEmergencia} (provável). \\ \hline
+\grp{3}{Seção 2: fluxos incompletos} \\ \hline
+Ligar \texttt{SistemaTicketCP}\allowbreak.\texttt{ticketGerado} & Atendido de outra forma & Componente removido. O ticket sai de \idb{ControladorEntradaCP} para a impressora (\idb{ticketParaImpressora}) e para o banco (\idb{entradaParaBD}). \\ \hline
+Ligar \texttt{InterfaceUsuarioCP}.\texttt{comando} & Atendido de outra forma & Componente removido. O comando de emergência sai de \idb{PainelOperadorCP}, é delegado a \idb{emergenciaAdm} e liga à saída por \idb{emergenciaParaSaida}. \\ \hline
+\texttt{horarioEntrada} do pagamento vir do sistema de ticket, não do totem & Atendido de outra forma & \ida{SolicitarPagamento} foi removido; a sessão (com o ticket) vem do banco em \idb{SessaoEstacionamento}. \\ \hline
+\texttt{ConfiguracaoEstacionamento} com porta e componente & Atendido & \idb{ConfiguracaoEstacionamentoIPT}, \idb{ControladorAdministracaoCP} e \idb{configuracaoDB} do banco. \\ \hline
+Revalidar tolerância na saída (requisitos \rqa{1.3.8} e \rqa{1.3.9}) & Atendido de outra forma & \ida{RevalidarPagamentoSaidaFR} foi removido; \rqb{1.2.4}, \idb{LiberarSaidaFR} e \rqb{2.3} cobrem. \ida{CobrarExcedenteToleranciaFR} virou \rqb{1.3.7} e deriva de \rqb{1.2.4}. \\ \hline
+Sensor de passagem na cancela (requisito \rqa{1.2.5}) & Atendido & \idb{SensorPassagemCP} satisfaz \rqb{1.2.5}. \\ \hline
+Entrada de emergência & Atendido & \idb{ComandoEmergencia}, requisito \rqb{1.2.6} (\idb{AcionarEmergenciaFR}) e \idb{PainelOperadorCP}. \\ \hline
+Sensores de vaga com multiplicidade & Atendido & \idb{sensorVaga} [1..*] em \idb{ModuloVagasCP}. \\ \hline
+\grp{3}{Seção 3: requisitos} \\ \hline
+Adicionar \textit{satisfy} de requisito para componente & Atendido & Entrega 1: 0 requisitos com \textit{satisfied by}; Entrega 2: 23 de 29. Faltavam \rqb{1.2}, \rqb{2.0} e \rqb{2.1} a \rqb{2.4} (resolvido na versão final). \\ \hline
+Preencher tabela de alocação & Não determinável & O item é ambíguo. Se for a alocação atividade-componente: a Entrega 2 não tem \textit{allocations} e a versão final tem 5. Se for a tabela requisito $\times$ componente: existe na Entrega 2 (Tabela 1 do relatório), incompleta. \\ \hline
+Numeração: falta \rqb{1.3.4} & Atendido & \idb{VisualizarPrecificacaoFR} é o requisito \rqb{1.3.4}. \\ \hline
+Revisar direção do \textit{derive} (\idb{ExibirVagasFR} e \idb{AtualizarVagasFR}) & Não determinável & O \textit{derive} é igual na Entrega 1 e na Entrega 2; não há como saber se foi revisado e mantido. \\ \hline
+NFRs mensuráveis (\rqa{2.1}, \rqa{2.3}, \rqa{2.4}) & Atendido em parte & \rqb{2.1} (24 h por dia, 7 dias por semana) e \rqb{2.2} (2 segundos) já tinham valores na Entrega 1 e os mantêm. \rqb{2.3} passou a dizer o que verificar (QR Code único por sessão, revalidar o pagamento na saída) e \rqb{2.4} ficou restrito ao totem; os dois seguem qualitativos. \\ \hline
+Requisito do tipo de operação (\rqa{1.1.2}) refletido em tipo & Atendido & \idb{TipoOperacao} e atributo \idb{tipoOperacao} (ausentes na Entrega 1). \\ \hline
+Avaliar perda de ticket, falha de leitura, mensalistas e evasão & Não determinável & Marcado como feito, mas nenhuma versão tem requisito sobre esses temas. \\ \hline
+Definir como o mensalista é identificado na saída & Não determinável & Mensalista não aparece nos modelos; a saída identifica a sessão pela placa (\rqb{1.2.3}). \\ \hline
+Trocar QR Code por código de barras & Não atendido & Marcado como feito, mas as três versões usam \idb{QRCode}, \idb{QRCodeIPT} e \idb{LeitorQRCodeCP}. A troca só existe na versão intermediária (não entregue). \\ \hline
+Novos dispositivos \texttt{BotaoTicketCP}, \texttt{LeitorCartaoCP}, \texttt{LeitorCodigoBarrasCP}, \texttt{InterfoneCP} & Não atendido & Nenhum existe na Entrega 2 nem na versão final, coerente com a manutenção do QR Code. \\ \hline
+\grp{3}{Seção 4: relatório} \\ \hline
+Citar o Midway como estudo de caso e tabela Midway $\times$ decisão $\times$ justificativa & Não atendido & ``Midway'' não aparece nos três relatórios nem nos modelos. \\ \hline
+Seção de decisões arquiteturais (contexto, decisão, alternativa) & Não atendido & Entrega 2: o sumário listava a seção 8, ausente no corpo. Resolvido na versão final (seção 8). \\ \hline
+Matriz de rastreabilidade requisito $\times$ componente & Atendido & Tabela 1 do relatório da Entrega 2 (incompleta: ver seção \ref{sec:rastr}). \\ \hline
+Um IBD por subsistema e visão geral & Atendido & Seção 5 do relatório da Entrega 2: IBD do sistema e cinco IBDs de módulo. \\ \hline
+Unificar texto repetido na seção 3.1 & Atendido & Na Entrega 1, a 3.1 descreve o diagrama de tipos em dois parágrafos; na Entrega 2 vira uma lista de tipos. \\ \hline
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

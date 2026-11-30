@@ -164,16 +164,16 @@
                 <path d="M-1 -1 L1254 -1 L1254 872 L-1 872 L-1 -1 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath53">
-                <path d="M466 493 L632 493 L632 509 L466 509 L466 493 Z"/>
+                <path d="M555 607 L779 607 L779 623 L555 623 L555 607 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath54">
-                <path d="M492 662 L502 662 L502 674 L492 674 L492 662 Z"/>
+                <path d="M669 448 L680 448 L680 460 L669 460 L669 448 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath55">
-                <path d="M758 624 L962 624 L962 640 L758 640 L758 624 Z"/>
+                <path d="M178 568 L384 568 L384 584 L178 584 L178 568 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath56">
-                <path d="M699 752 L711 752 L711 764 L699 764 L699 752 Z"/>
+                <path d="M345 420 L356 420 L356 432 L345 432 L345 420 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath57">
                 <path d="M873 395 L1076 395 L1076 411 L873 411 L873 395 Z"/>
@@ -182,16 +182,16 @@
                 <path d="M860 376 L872 376 L872 387 L860 387 L860 376 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath59">
-                <path d="M178 568 L384 568 L384 584 L178 584 L178 568 Z"/>
+                <path d="M466 493 L632 493 L632 509 L466 509 L466 493 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath60">
-                <path d="M345 420 L356 420 L356 432 L345 432 L345 420 Z"/>
+                <path d="M492 662 L502 662 L502 674 L492 674 L492 662 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath61">
-                <path d="M555 607 L779 607 L779 623 L555 623 L555 607 Z"/>
+                <path d="M758 624 L962 624 L962 640 L758 640 L758 624 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath62">
-                <path d="M669 448 L680 448 L680 460 L669 460 L669 448 Z"/>
+                <path d="M699 752 L711 752 L711 764 L699 764 L699 752 Z"/>
             </clipPath>
         </defs>
         <g font-size="10px" fill="rgb(131,122,133)" font-family="'Adwaita Sans'" stroke-linejoin="round" stroke="rgb(131,122,133)" stroke-width="0" stroke-miterlimit="1">
@@ -283,53 +283,53 @@
             <rect x="630" y="36" clip-path="url(#clipPath49)" fill="none" width="69" height="29" stroke="black"/>
             <text x="556" font-size="10px" y="77" clip-path="url(#clipPath50)" fill="black" stroke="none" xml:space="preserve">&lt;&lt;proxy&gt;&gt;</text>
             <text x="556" font-size="10px" y="91" clip-path="url(#clipPath51)" fill="black" stroke="none" xml:space="preserve">registroPagamento:RegistroPagamentoOPT</text>
-            <line clip-path="url(#clipPath52)" fill="none" x1="451" x2="498" y1="450" y2="671" stroke-width="2.1"/>
+            <line clip-path="url(#clipPath52)" fill="none" x1="674" x2="674" y1="671" y2="450" stroke-width="2.1"/>
         </g>
         <g font-size="10px" stroke-width="2.1" font-family="'Adwaita Sans'" stroke-linecap="butt">
-            <text x="467" xml:space="preserve" y="504" clip-path="url(#clipPath53)" stroke="none">tarifaParaTela : CalculoTarifaCN</text>
-            <line clip-path="url(#clipPath54)" fill="none" x1="494" x2="498" y1="665" y2="671" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath54)" fill="none" x1="498" x2="499" y1="671" y2="664" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath52)" fill="none" x1="841" x2="865" y1="450" y2="638" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath52)" fill="none" x1="865" x2="701" y1="638" y2="761" stroke="rgb(136,136,136)"/>
-            <text x="759" xml:space="preserve" y="635" clip-path="url(#clipPath55)" stroke="none">comprovanteParaTela : ComprovanteCN</text>
-            <line clip-path="url(#clipPath56)" fill="none" x1="705" x2="701" y1="754" y2="761" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath56)" fill="none" x1="701" x2="708" y1="761" y2="759" stroke="rgb(136,136,136)"/>
+            <text x="556" xml:space="preserve" y="618" clip-path="url(#clipPath53)" stroke="none">confirmarPagamento : EfetuarPagamentoCN</text>
+            <line clip-path="url(#clipPath54)" fill="none" x1="677" x2="674" y1="457" y2="450" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath54)" fill="none" x1="674" x2="671" y1="450" y2="457" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath52)" fill="none" x1="396" x2="349" y1="723" y2="422" stroke="rgb(136,136,136)"/>
+            <text x="179" xml:space="preserve" y="579" clip-path="url(#clipPath55)" stroke="none">placaParaControlePagamento : PlacaCN</text>
+            <line clip-path="url(#clipPath56)" fill="none" x1="353" x2="349" y1="428" y2="422" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath56)" fill="none" x1="349" x2="347" y1="422" y2="429" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath52)" fill="none" x1="1065" x2="862" y1="367" y2="381" stroke="rgb(136,136,136)"/>
             <text x="874" xml:space="preserve" y="406" clip-path="url(#clipPath57)" stroke="none">qrParaControlePagamento : QRCodeCN</text>
             <line clip-path="url(#clipPath58)" fill="none" x1="869" x2="862" y1="378" y2="381" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath58)" fill="none" x1="862" x2="869" y1="381" y2="384" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath52)" fill="none" x1="396" x2="349" y1="723" y2="422" stroke="rgb(136,136,136)"/>
-            <text x="179" xml:space="preserve" y="579" clip-path="url(#clipPath59)" stroke="none">placaParaControlePagamento : PlacaCN</text>
-            <line clip-path="url(#clipPath60)" fill="none" x1="353" x2="349" y1="428" y2="422" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath60)" fill="none" x1="349" x2="347" y1="422" y2="429" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath52)" fill="none" x1="436" x2="377" y1="200" y2="66" stroke-dasharray="5,5" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath52)" fill="none" x1="451" x2="498" y1="450" y2="671" stroke="rgb(136,136,136)"/>
+            <text x="467" xml:space="preserve" y="504" clip-path="url(#clipPath59)" stroke="none">tarifaParaTela : CalculoTarifaCN</text>
+            <line clip-path="url(#clipPath60)" fill="none" x1="494" x2="498" y1="665" y2="671" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath60)" fill="none" x1="498" x2="499" y1="671" y2="664" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath52)" fill="none" x1="600" x2="676" y1="200" y2="66" stroke-dasharray="5,5" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath52)" fill="none" x1="794" x2="935" y1="200" y2="65" stroke-dasharray="5,5" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath52)" fill="none" x1="674" x2="674" y1="671" y2="450" stroke="rgb(136,136,136)"/>
-            <text x="556" xml:space="preserve" y="618" clip-path="url(#clipPath61)" stroke="none">confirmarPagamento : EfetuarPagamentoCN</text>
-            <line clip-path="url(#clipPath62)" fill="none" x1="677" x2="674" y1="457" y2="450" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath62)" fill="none" x1="674" x2="671" y1="450" y2="457" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath52)" fill="none" x1="841" x2="865" y1="450" y2="638" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath52)" fill="none" x1="865" x2="701" y1="638" y2="761" stroke="rgb(136,136,136)"/>
+            <text x="759" xml:space="preserve" y="635" clip-path="url(#clipPath61)" stroke="none">comprovanteParaTela : ComprovanteCN</text>
+            <line clip-path="url(#clipPath62)" fill="none" x1="705" x2="701" y1="754" y2="761" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath62)" fill="none" x1="701" x2="708" y1="761" y2="759" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath52)" fill="none" x1="436" x2="377" y1="200" y2="66" stroke-dasharray="5,5" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath52)" fill="none" x1="1065" x2="862" y1="367" y2="381" stroke="rgb(136,136,136)"/>
             <text x="874" xml:space="preserve" y="406" clip-path="url(#clipPath57)" stroke="none">qrParaControlePagamento : QRCodeCN</text>
             <line clip-path="url(#clipPath58)" fill="none" x1="869" x2="862" y1="378" y2="381" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath58)" fill="none" x1="862" x2="869" y1="381" y2="384" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath52)" fill="none" x1="396" x2="349" y1="723" y2="422" stroke="rgb(136,136,136)"/>
-            <text x="179" xml:space="preserve" y="579" clip-path="url(#clipPath59)" stroke="none">placaParaControlePagamento : PlacaCN</text>
-            <line clip-path="url(#clipPath60)" fill="none" x1="353" x2="349" y1="428" y2="422" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath60)" fill="none" x1="349" x2="347" y1="422" y2="429" stroke="rgb(136,136,136)"/>
+            <text x="179" xml:space="preserve" y="579" clip-path="url(#clipPath55)" stroke="none">placaParaControlePagamento : PlacaCN</text>
+            <line clip-path="url(#clipPath56)" fill="none" x1="353" x2="349" y1="428" y2="422" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath56)" fill="none" x1="349" x2="347" y1="422" y2="429" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath52)" fill="none" x1="451" x2="498" y1="450" y2="671" stroke="rgb(136,136,136)"/>
-            <text x="467" xml:space="preserve" y="504" clip-path="url(#clipPath53)" stroke="none">tarifaParaTela : CalculoTarifaCN</text>
-            <line clip-path="url(#clipPath54)" fill="none" x1="494" x2="498" y1="665" y2="671" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath54)" fill="none" x1="498" x2="499" y1="671" y2="664" stroke="rgb(136,136,136)"/>
+            <text x="467" xml:space="preserve" y="504" clip-path="url(#clipPath59)" stroke="none">tarifaParaTela : CalculoTarifaCN</text>
+            <line clip-path="url(#clipPath60)" fill="none" x1="494" x2="498" y1="665" y2="671" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath60)" fill="none" x1="498" x2="499" y1="671" y2="664" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath52)" fill="none" x1="674" x2="674" y1="671" y2="450" stroke="rgb(136,136,136)"/>
-            <text x="556" xml:space="preserve" y="618" clip-path="url(#clipPath61)" stroke="none">confirmarPagamento : EfetuarPagamentoCN</text>
-            <line clip-path="url(#clipPath62)" fill="none" x1="677" x2="674" y1="457" y2="450" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath62)" fill="none" x1="674" x2="671" y1="450" y2="457" stroke="rgb(136,136,136)"/>
+            <text x="556" xml:space="preserve" y="618" clip-path="url(#clipPath53)" stroke="none">confirmarPagamento : EfetuarPagamentoCN</text>
+            <line clip-path="url(#clipPath54)" fill="none" x1="677" x2="674" y1="457" y2="450" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath54)" fill="none" x1="674" x2="671" y1="450" y2="457" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath52)" fill="none" x1="841" x2="865" y1="450" y2="638" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath52)" fill="none" x1="865" x2="701" y1="638" y2="761" stroke="rgb(136,136,136)"/>
-            <text x="759" xml:space="preserve" y="635" clip-path="url(#clipPath55)" stroke="none">comprovanteParaTela : ComprovanteCN</text>
-            <line clip-path="url(#clipPath56)" fill="none" x1="705" x2="701" y1="754" y2="761" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath56)" fill="none" x1="701" x2="708" y1="761" y2="759" stroke="rgb(136,136,136)"/>
+            <text x="759" xml:space="preserve" y="635" clip-path="url(#clipPath61)" stroke="none">comprovanteParaTela : ComprovanteCN</text>
+            <line clip-path="url(#clipPath62)" fill="none" x1="705" x2="701" y1="754" y2="761" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath62)" fill="none" x1="701" x2="708" y1="761" y2="759" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath52)" fill="none" x1="794" x2="935" y1="200" y2="65" stroke-dasharray="5,5" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath52)" fill="none" x1="436" x2="377" y1="200" y2="66" stroke-dasharray="5,5" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath52)" fill="none" x1="600" x2="676" y1="200" y2="66" stroke-dasharray="5,5" stroke="rgb(136,136,136)"/>

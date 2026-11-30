@@ -158,22 +158,22 @@
                 <path d="M581 580 L593 580 L593 592 L581 592 L581 580 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath51">
-                <path d="M197 246 L418 246 L418 262 L197 262 L197 246 Z"/>
-            </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath52">
-                <path d="M338 352 L350 352 L350 364 L338 364 L338 352 Z"/>
-            </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath53">
                 <path d="M928 256 L1116 256 L1116 272 L928 272 L928 256 Z"/>
             </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath54">
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath52">
                 <path d="M948 266 L960 266 L960 277 L948 277 L948 266 Z"/>
             </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath55">
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath53">
                 <path d="M742 528 L1011 528 L1011 544 L742 544 L742 528 Z"/>
             </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath56">
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath54">
                 <path d="M835 434 L846 434 L846 447 L835 447 L835 434 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath55">
+                <path d="M197 246 L418 246 L418 262 L197 262 L197 246 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath56">
+                <path d="M338 352 L350 352 L350 364 L338 364 L338 352 Z"/>
             </clipPath>
         </defs>
         <g font-size="10px" fill="rgb(131,122,133)" font-family="'Adwaita Sans'" stroke-linejoin="round" stroke="rgb(131,122,133)" stroke-width="0" stroke-miterlimit="1">
@@ -261,45 +261,45 @@
             <text x="362" font-size="10px" y="830" clip-path="url(#clipPath46)" fill="black" stroke="none" xml:space="preserve">&lt;&lt;proxy&gt;&gt;</text>
             <text x="362" font-size="10px" y="844" clip-path="url(#clipPath47)" fill="black" stroke="none" xml:space="preserve">novaSessao:TicketOPT</text>
         </g>
-        <g stroke-linecap="butt" font-size="10px" fill="rgb(136,136,136)" font-family="'Adwaita Sans'" stroke-dasharray="5,5" stroke="rgb(136,136,136)" stroke-width="2.1">
-            <line y2="789" fill="none" x1="462" clip-path="url(#clipPath48)" x2="422" y1="436"/>
-            <line clip-path="url(#clipPath48)" fill="none" x1="471" x2="590" y1="436" y2="589" stroke-dasharray="none"/>
-            <text x="445" y="517" clip-path="url(#clipPath49)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">ticketParaImpressora : TicketCN</text>
-            <line clip-path="url(#clipPath50)" fill="none" x1="583" x2="590" y1="585" y2="589" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath50)" fill="none" x1="590" x2="588" y1="589" y2="582" stroke-dasharray="none"/>
-            <line y2="69" fill="none" x1="638" clip-path="url(#clipPath48)" x2="603" y1="136"/>
-            <line clip-path="url(#clipPath48)" fill="none" x1="440" x2="340" y1="238" y2="361" stroke-dasharray="none"/>
-            <text x="198" y="257" clip-path="url(#clipPath51)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">abrirCancelaEntrada : ComandoCancelaCN</text>
-            <line clip-path="url(#clipPath52)" fill="none" x1="342" x2="340" y1="354" y2="361" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath52)" fill="none" x1="340" x2="347" y1="361" y2="357" stroke-dasharray="none"/>
-            <line y2="63" fill="none" x1="914" clip-path="url(#clipPath48)" x2="1040" y1="140"/>
-            <line clip-path="url(#clipPath48)" fill="none" x1="1125" x2="950" y1="250" y2="272" stroke-dasharray="none"/>
-            <text x="929" y="267" clip-path="url(#clipPath53)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">placaParaControleEntrada : PlacaCN</text>
-            <line clip-path="url(#clipPath54)" fill="none" x1="957" x2="950" y1="268" y2="272" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath54)" fill="none" x1="950" x2="957" y1="272" y2="274" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath48)" fill="none" x1="916" x2="837" y1="619" y2="436" stroke-dasharray="none"/>
-            <text x="743" y="539" clip-path="url(#clipPath55)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">passagemParaControleEntrada : DeteccaoVeiculoCN</text>
-            <line clip-path="url(#clipPath56)" fill="none" x1="843" x2="837" y1="441" y2="436" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath56)" fill="none" x1="837" x2="837" y1="436" y2="444" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath48)" fill="none" x1="1125" x2="950" y1="250" y2="272" stroke-dasharray="none"/>
-            <text x="929" y="267" clip-path="url(#clipPath53)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">placaParaControleEntrada : PlacaCN</text>
-            <line clip-path="url(#clipPath54)" fill="none" x1="957" x2="950" y1="268" y2="272" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath54)" fill="none" x1="950" x2="957" y1="272" y2="274" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath48)" fill="none" x1="916" x2="837" y1="619" y2="436" stroke-dasharray="none"/>
-            <text x="743" y="539" clip-path="url(#clipPath55)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">passagemParaControleEntrada : DeteccaoVeiculoCN</text>
-            <line clip-path="url(#clipPath56)" fill="none" x1="843" x2="837" y1="441" y2="436" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath56)" fill="none" x1="837" x2="837" y1="436" y2="444" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath48)" fill="none" x1="440" x2="340" y1="238" y2="361" stroke-dasharray="none"/>
-            <text x="198" y="257" clip-path="url(#clipPath51)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">abrirCancelaEntrada : ComandoCancelaCN</text>
-            <line clip-path="url(#clipPath52)" fill="none" x1="342" x2="340" y1="354" y2="361" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath52)" fill="none" x1="340" x2="347" y1="361" y2="357" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath48)" fill="none" x1="471" x2="590" y1="436" y2="589" stroke-dasharray="none"/>
-            <text x="445" y="517" clip-path="url(#clipPath49)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">ticketParaImpressora : TicketCN</text>
-            <line clip-path="url(#clipPath50)" fill="none" x1="583" x2="590" y1="585" y2="589" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath50)" fill="none" x1="590" x2="588" y1="589" y2="582" stroke-dasharray="none"/>
-            <line y2="69" fill="none" x1="638" clip-path="url(#clipPath48)" x2="603" y1="136"/>
-            <line y2="63" fill="none" x1="914" clip-path="url(#clipPath48)" x2="1040" y1="140"/>
-            <line y2="789" fill="none" x1="462" clip-path="url(#clipPath48)" x2="422" y1="436"/>
+        <g fill="rgb(136,136,136)" font-size="10px" stroke-width="2.1" font-family="'Adwaita Sans'" stroke-linecap="butt" stroke="rgb(136,136,136)">
+            <line y2="589" fill="none" x1="471" clip-path="url(#clipPath48)" x2="590" y1="436"/>
+            <text fill="black" x="445" xml:space="preserve" y="517" clip-path="url(#clipPath49)" stroke="none">ticketParaImpressora : TicketCN</text>
+            <line y2="589" fill="none" x1="583" clip-path="url(#clipPath50)" x2="590" y1="585"/>
+            <line y2="582" fill="none" x1="590" clip-path="url(#clipPath50)" x2="588" y1="589"/>
+            <line y2="272" fill="none" x1="1125" clip-path="url(#clipPath48)" x2="950" y1="250"/>
+            <text fill="black" x="929" xml:space="preserve" y="267" clip-path="url(#clipPath51)" stroke="none">placaParaControleEntrada : PlacaCN</text>
+            <line y2="272" fill="none" x1="957" clip-path="url(#clipPath52)" x2="950" y1="268"/>
+            <line y2="274" fill="none" x1="950" clip-path="url(#clipPath52)" x2="957" y1="272"/>
+            <line y2="436" fill="none" x1="916" clip-path="url(#clipPath48)" x2="837" y1="619"/>
+            <text fill="black" x="743" xml:space="preserve" y="539" clip-path="url(#clipPath53)" stroke="none">passagemParaControleEntrada : DeteccaoVeiculoCN</text>
+            <line y2="436" fill="none" x1="843" clip-path="url(#clipPath54)" x2="837" y1="441"/>
+            <line y2="444" fill="none" x1="837" clip-path="url(#clipPath54)" x2="837" y1="436"/>
+            <line y2="361" fill="none" x1="440" clip-path="url(#clipPath48)" x2="340" y1="238"/>
+            <text fill="black" x="198" xml:space="preserve" y="257" clip-path="url(#clipPath55)" stroke="none">abrirCancelaEntrada : ComandoCancelaCN</text>
+            <line y2="361" fill="none" x1="342" clip-path="url(#clipPath56)" x2="340" y1="354"/>
+            <line y2="357" fill="none" x1="340" clip-path="url(#clipPath56)" x2="347" y1="361"/>
+            <line clip-path="url(#clipPath48)" fill="none" x1="914" x2="1040" y1="140" y2="63" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath48)" fill="none" x1="638" x2="603" y1="136" y2="69" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath48)" fill="none" x1="462" x2="422" y1="436" y2="789" stroke-dasharray="5,5"/>
+            <line y2="272" fill="none" x1="1125" clip-path="url(#clipPath48)" x2="950" y1="250"/>
+            <text fill="black" x="929" xml:space="preserve" y="267" clip-path="url(#clipPath51)" stroke="none">placaParaControleEntrada : PlacaCN</text>
+            <line y2="272" fill="none" x1="957" clip-path="url(#clipPath52)" x2="950" y1="268"/>
+            <line y2="274" fill="none" x1="950" clip-path="url(#clipPath52)" x2="957" y1="272"/>
+            <line y2="436" fill="none" x1="916" clip-path="url(#clipPath48)" x2="837" y1="619"/>
+            <text fill="black" x="743" xml:space="preserve" y="539" clip-path="url(#clipPath53)" stroke="none">passagemParaControleEntrada : DeteccaoVeiculoCN</text>
+            <line y2="436" fill="none" x1="843" clip-path="url(#clipPath54)" x2="837" y1="441"/>
+            <line y2="444" fill="none" x1="837" clip-path="url(#clipPath54)" x2="837" y1="436"/>
+            <line y2="361" fill="none" x1="440" clip-path="url(#clipPath48)" x2="340" y1="238"/>
+            <text fill="black" x="198" xml:space="preserve" y="257" clip-path="url(#clipPath55)" stroke="none">abrirCancelaEntrada : ComandoCancelaCN</text>
+            <line y2="361" fill="none" x1="342" clip-path="url(#clipPath56)" x2="340" y1="354"/>
+            <line y2="357" fill="none" x1="340" clip-path="url(#clipPath56)" x2="347" y1="361"/>
+            <line y2="589" fill="none" x1="471" clip-path="url(#clipPath48)" x2="590" y1="436"/>
+            <text fill="black" x="445" xml:space="preserve" y="517" clip-path="url(#clipPath49)" stroke="none">ticketParaImpressora : TicketCN</text>
+            <line y2="589" fill="none" x1="583" clip-path="url(#clipPath50)" x2="590" y1="585"/>
+            <line y2="582" fill="none" x1="590" clip-path="url(#clipPath50)" x2="588" y1="589"/>
+            <line clip-path="url(#clipPath48)" fill="none" x1="638" x2="603" y1="136" y2="69" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath48)" fill="none" x1="914" x2="1040" y1="140" y2="63" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath48)" fill="none" x1="462" x2="422" y1="436" y2="789" stroke-dasharray="5,5"/>
         </g>
     </g>
 </svg>

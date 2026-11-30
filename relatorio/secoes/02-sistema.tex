@@ -36,11 +36,14 @@ Com essas funcionalidades, o Sistema de Controle de Estacionamento configura-se 
 
 O Diagrama de Requisitos apresenta os requisitos com suas relações de composição e derivação: ExibirVagasFR deriva de AtualizarVagasFR, e CobrarExcedenteToleranciaFR deriva de LiberarSaidaFR. Cada requisito foi associado, pela relação \textbf{satisfied by}, ao componente responsável por atendê-lo. Todos os requisitos, inclusive os não funcionais, têm um elemento responsável (com exceção de 2.0, que apenas agrupa os não funcionais), e o requisito de segurança (2.3) também é rastreado até uma restrição da visão comportamental (seção 6).
 
+% diagrama largo: pagina em paisagem para ficar legivel
+\begin{landscape}
 \begin{figure}[H]
   \caption{Diagrama de Requisitos}
   \centering
-  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/requisitos.pdf}
+  \includegraphics[width=\linewidth,height=0.8\textwidth,keepaspectratio]{figuras/requisitos.pdf}
   \fonte{Elaborado pelos autores no SysADL Studio (2026).}
 \end{figure}
+\end{landscape}
 
 \input{secoes/tab-rastreabilidade}

@@ -208,13 +208,13 @@
             <line clip-path="url(#clipPath38)" fill="none" x1="393" x2="389" y1="431" y2="437" stroke="rgb(136,136,136)" stroke-width="2.1"/>
         </g>
         <g stroke-linecap="butt" font-size="10px" fill="rgb(136,136,136)" font-family="'Adwaita Sans'" stroke-dasharray="5,5" stroke="rgb(136,136,136)" stroke-width="2.1">
-            <line y2="163" fill="none" x1="407" clip-path="url(#clipPath36)" x2="40" y1="203"/>
+            <line y2="69" fill="none" x1="487" clip-path="url(#clipPath36)" x2="554" y1="194"/>
             <line y2="301" fill="none" x1="183" clip-path="url(#clipPath36)" x2="34" y1="549"/>
+            <line y2="163" fill="none" x1="407" clip-path="url(#clipPath36)" x2="40" y1="203"/>
             <line clip-path="url(#clipPath36)" fill="none" x1="611" x2="587" y1="464" y2="621" stroke-dasharray="none"/>
             <text x="484" y="532" clip-path="url(#clipPath39)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">estatParaPainel : EstatisticasOperacionaisCN</text>
             <line clip-path="url(#clipPath40)" fill="none" x1="585" x2="587" y1="614" y2="621" stroke-dasharray="none"/>
             <line clip-path="url(#clipPath40)" fill="none" x1="587" x2="591" y1="621" y2="615" stroke-dasharray="none"/>
-            <line y2="69" fill="none" x1="487" clip-path="url(#clipPath36)" x2="554" y1="194"/>
             <line clip-path="url(#clipPath36)" fill="none" x1="366" x2="393" y1="549" y2="431" stroke-dasharray="none"/>
             <text x="237" y="499" clip-path="url(#clipPath37)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">configParaControle : ConfiguracaoEstacionamentoCN</text>
             <line clip-path="url(#clipPath38)" fill="none" x1="394" x2="393" y1="438" y2="431" stroke-dasharray="none"/>

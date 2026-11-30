@@ -31,12 +31,15 @@ A atividade \id{PagamentoAC} descreve o pagamento. No totem, o usuário lê o QR
 
 A atividade tem quatro ações. O registro de \id{RegistrarPagamentoAN} alimenta \id{EmitirComprovanteAN}.
 
+% diagrama largo: pagina em paisagem para ficar legivel
+\begin{landscape}
 \begin{figure}[H]
   \caption{Diagrama de atividade PagamentoAC}
   \centering
-  \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figuras/ad-pagamento.pdf}
+  \includegraphics[width=\linewidth,height=0.8\textwidth,keepaspectratio]{figuras/ad-pagamento.pdf}
   \fonte{Elaborado pelos autores no SysADL Studio (2026).}
 \end{figure}
+\end{landscape}
 
 \input{secoes/tab-acoes-pagamento}
 
@@ -46,12 +49,15 @@ A atividade \id{SaidaAC} descreve a saída e a emergência. A câmera lê a plac
 
 A emergência é um pino da atividade de saída, lido por \id{VerificarLiberacaoSaidaAN} e \id{RegistrarSaidaAN}. O comando de cancela de \id{VerificarLiberacaoSaidaAN} alimenta \id{RegistrarSaidaAN}.
 
+% diagrama largo: pagina em paisagem para ficar legivel
+\begin{landscape}
 \begin{figure}[H]
   \caption{Diagrama de atividade SaidaAC}
   \centering
-  \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figuras/ad-saida.pdf}
+  \includegraphics[width=\linewidth,height=0.8\textwidth,keepaspectratio]{figuras/ad-saida.pdf}
   \fonte{Elaborado pelos autores no SysADL Studio (2026).}
 \end{figure}
+\end{landscape}
 
 \input{secoes/tab-acoes-saida}
 

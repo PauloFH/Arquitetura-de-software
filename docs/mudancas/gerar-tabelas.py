@@ -400,7 +400,7 @@ def diagramas():
               ("BDD de comportamento", "diagramas/BDD Comportamento"),
               ("BDDs estruturais", "diagramas/Block Definition"), ("IBDs", "diagramas/Internal Block"),
               ("Diagrama de pacotes", "diagramas/Package"), ("Diagrama de requisitos", "diagramas/Requirements"),
-              ("Diagrama de requisitos (cópia em requesitos/)", "diagramas/requesitos/")]
+              ("Cópia duplicada do diagrama de requisitos (requesitos/, removida)", "diagramas/requesitos/")]
     linhas = []
     tot = Counter()
     for nome, pre in grupos:

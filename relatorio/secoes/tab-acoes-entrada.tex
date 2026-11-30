@@ -1,0 +1,18 @@
+% GERADO por gerar-tabelas.py a partir de ../EstacionamentoSystem.sysadl. Nao editar a mao.
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.16\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|>{\raggedright\arraybackslash}p{0.20\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.13\textwidth}|}
+\caption{Ações de EntradaAC}\\
+\hline
+\cabtab \cab{Ação} & \cab{Entradas} & \cab{Saída} & \cab{Restrições (pré/pós)} & \cab{Requisitos} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Ação} & \cab{Entradas} & \cab{Saída} & \cab{Restrições (pré/pós)} & \cab{Requisitos} \\ \hline
+\endhead
+\hline
+\endfoot
+\id{VerificarLiberacaoEntradaAN} & \id{passagem}: \id{DeteccaoVeiculo}\newline \id{vagas}: \id{ControleVagas} & \id{ComandoCancela} & pós: \id{VerificarLiberacaoEntradaEQ} & 1.2.5, 1.4.3 \\ \hline
+\id{RegistrarEntradaAN} & \id{placa}: \id{Placa}\newline \id{cmd}: \id{ComandoCancela} & \id{InformacoesEntrada} & pós: \id{RegistrarEntradaEQ}\newline pré: \id{CancelaAbertaEQ} & 1.2.1 \\ \hline
+\id{GerarTicketAN} & \id{entrada}: \id{InformacoesEntrada} & \id{Ticket} & pós: \id{GerarTicketEQ} & 1.2.2 \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

@@ -1,0 +1,176 @@
+\section{Pacotes}
+
+O diagrama de pacotes organiza os elementos arquiteturais e mostra as relações de importação entre eles. Tipos, portas e conectores ficam em pacotes próprios, como recomenda o manual do SysADL Studio. Os componentes foram divididos em dois pacotes: um com os componentes simples (dispositivos, banco de dados e controladores) e outro com a composição em módulos. A visão comportamental fica em um pacote próprio.
+
+\begin{figure}[H]
+  \caption{Diagrama de Pacotes}
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/pacotes.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\raggedright\arraybackslash}p{0.38\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|}
+\caption{Pacotes do modelo}\\
+\hline
+\cabtab\cab{Pacote} & \cab{Conteúdo} & \cab{Importa} \\ \hline
+\endfirsthead
+\hline
+\cabtab\cab{Pacote} & \cab{Conteúdo} & \cab{Importa} \\ \hline
+\endhead
+\hline
+\endfoot
+\id{SysADL.types} & Tipos primitivos, dimensões, unidades, enumerações e datatypes & --- \\ \hline
+\id{EstacionamentoPorts} & Portas simples (IPT/OPT) e a porta composta de consulta (O2I/I2O) & \id{SysADL.types} \\ \hline
+\id{EstacionamentoConnectors} & Conectores simples e o conector composto \id{ConsultaSessaoCN} & \id{SysADL.types}, \id{EstacionamentoPorts} \\ \hline
+\id{EstacionamentoComponents} & Dispositivos (boundary), banco de dados (boundary) e controladores & \id{SysADL.types}, \id{EstacionamentoPorts} \\ \hline
+\id{EstacionamentoModulos} & Cinco módulos compostos e o sistema raiz & Todos os anteriores \\ \hline
+\id{EstacionamentoComportamento} & Atividades, ações e restrições da visão comportamental (seção 6) & \id{SysADL.types} \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}
+
+\subsection{Tipos de Dados}
+
+Os tipos primitivos são Int, Boolean, String, Void e Real. As dimensões Data, Horario, Tempo e Moeda dão origem aos value types DataType, HorarioStandardTimeType, Duration e Money. As enumerações são:
+
+\begin{itemize}
+  \item \textbf{ComandoCancela:} Abrir, Fechar.
+  \item \textbf{ComandoEmergencia:} Ativar, Desativar.
+  \item \textbf{DeteccaoVeiculo:} Presenca, Ausente.
+  \item \textbf{StatusPagamento:} NaoPago, PagoDentroTolerancia, PagoToleranciaExpirada.
+  \item \textbf{TipoOperacao:} Publico, Privado.
+\end{itemize}
+
+\begin{figure}[H]
+  \caption{BDD de tipos (SysADL.types)}
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/bdd-tipos.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.25\textwidth}|>{\raggedright\arraybackslash}p{0.36\textwidth}|>{\raggedright\arraybackslash}p{0.25\textwidth}|}
+\caption{Principais datatypes}\\
+\hline
+\cabtab\cab{Datatype} & \cab{Atributos} & \cab{Onde é usado} \\ \hline
+\endfirsthead
+\hline
+\cabtab\cab{Datatype} & \cab{Atributos} & \cab{Onde é usado} \\ \hline
+\endhead
+\hline
+\endfoot
+\id{Ticket} & \id{id}, \id{qrCode}, \id{placa}, \id{horarioEntrada} & Entrada \seta\ Impressora e Banco \\ \hline
+\id{InformacoesEntrada} & \id{placa}, \id{horario} & Entrada \seta\ Vagas \\ \hline
+\id{InformacoesSaida} & \id{ticketId}, \id{placa}, \id{horario} & Saída \seta\ Vagas e Banco \\ \hline
+\id{ConsultaSessao} & \id{qrCode}, \id{placa} & Saída e Pagamento \seta\ Banco \\ \hline
+\id{SessaoEstacionamento} & \id{encontrada}, \id{ticket}, \id{statusPagamento}, \id{valorPago}, \id{limiteSaida} & Banco \seta\ Saída e Pagamento \\ \hline
+\id{CalculoTarifa} & \id{ticketId}, \id{tempoPermanencia}, \id{valorDevido} & Controlador \seta\ Tela do totem \\ \hline
+\id{EfetuarPagamento} & \id{ticketId}, \id{valor} & Tela do totem \seta\ Controlador \\ \hline
+\id{RegistroPagamento} & \id{ticketId}, \id{valorPago}, \id{horarioPagamento}, \id{limiteSaida}, \id{status} & Pagamento \seta\ Banco \\ \hline
+\id{Comprovante} & \id{ticketId}, \id{placa}, \id{horarioEntrada}, \id{horarioPagamento}, \id{valorPago}, \id{limiteSaida} & Controlador \seta\ Tela do totem \\ \hline
+\id{ControleVagas} & \id{vagasOcupadas}, \id{vagasLivres}, \id{lotado}, \id{entradasDia}, \id{saidasDia} & Vagas \seta\ Entrada, Painel e Administração \\ \hline
+\id{EstatisticasOperacionais} & \id{taxaOcupacao}, \id{vagasLivres}, \id{entradasDia}, \id{saidasDia} & Administração \seta\ Painel do operador \\ \hline
+\id{ConfiguracaoEstacionamento} & \id{capacidade}, \id{tipoOperacao}, \id{tarifaPorHora}, \id{toleranciaPagamento} & Administração \seta\ Banco e Pagamento \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}
+
+\subsection{Portas}
+
+As portas definem os pontos de comunicação dos componentes. Cada tipo de dado trocado tem um par de \textbf{portas simples}, com sufixo IPT para entrada e OPT para saída, por exemplo PlacaIPT e PlacaOPT.
+
+Há uma única \textbf{porta composta}, usada na consulta ao banco de dados. ConsultaSessaoO2I fica do lado de quem pergunta: envia ConsultaSessao e recebe SessaoEstacionamento. ConsultaSessaoI2O fica do lado do banco: recebe ConsultaSessao e devolve SessaoEstacionamento.
+
+\begin{figure}[H]
+  \caption{BDD de portas (EstacionamentoPorts)}
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/bdd-portas.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\subsection{Conectores}
+
+Há um \textbf{conector simples} para cada tipo de dado, como PlacaCN, TicketCN e ComandoCancelaCN, sempre ligando uma porta de saída a uma porta de entrada. Cada conector usa nomes próprios de participantes (por exemplo, \id{placaO} e \id{placaI}), sem repetição de nomes no modelo.
+
+Como duas portas compostas só podem ser ligadas por um conector composto, foi criado o \textbf{ConsultaSessaoCN}. Sua configuração interna contém o conector da ida (ConsultaSessaoReqCN) e o da volta (SessaoEstacionamentoCN).
+
+\begin{figure}[H]
+  \caption{BDD de conectores (EstacionamentoConnectors)}
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/bdd-conectores.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\subsection{Componentes e Hierarquia}
+
+Os \textbf{componentes de fronteira (boundary)} representam dispositivos físicos ou sistemas cujo funcionamento interno não interessa à arquitetura. Os \textbf{controladores} são componentes simples que tomam as decisões. Os \textbf{módulos} são componentes compostos que reúnem dispositivos e um controlador em uma configuração interna.
+
+A hierarquia tem dois níveis. No nível 0, o sistema raiz SistemaEstacionamentoCP, que não possui portas, contém os cinco módulos e o banco de dados. No nível 1, cada módulo contém seus dispositivos e seu controlador:
+
+\begingroup\SingleSpacing\small
+\begin{verbatim}
+SistemaEstacionamentoCP (raiz, sem portas)
+├── entrada       : ModuloEntradaCP
+│   cameraEntrada, sensorPassagemEntrada, cancelaEntrada,
+│   impressoraTicket, controladorEntrada
+├── saida         : ModuloSaidaCP
+│   cameraSaida, sensorPassagemSaida, cancelaSaida, controladorSaida
+├── pagamento     : ModuloPagamentoCP (totem)
+│   leitorQRTotem, interfaceTotem, controladorPagamento
+├── vagas         : ModuloVagasCP
+│   sensorVaga [1..*], gerenciadorVagas, painelVagas
+├── administracao : ModuloAdministracaoCP
+│   painelOperador, controladorAdministracao
+└── bancoDados    : BancoDadosCP (caixa-preta)
+\end{verbatim}
+\endgroup
+
+CameraPlacaCP, CancelaCP e SensorPassagemCP são definidos uma vez e usados tanto na entrada quanto na saída. A multiplicidade [1..*] em \id{sensorVaga} indica um sensor por vaga física.
+
+\begin{figure}[H]
+  \caption{BDD de componentes com a hierarquia de composição}
+  \centering
+  \includegraphics[width=\textwidth,height=0.30\textheight,keepaspectratio]{figuras/bdd-componentes.pdf}\par\medskip
+  \includegraphics[width=\textwidth,height=0.30\textheight,keepaspectratio]{figuras/bdd-modulos.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.42\textwidth}|}
+\caption{Componentes do modelo}\\
+\hline
+\cabtab\cab{Componente} & \cab{Tipo} & \cab{Responsabilidade} \\ \hline
+\endfirsthead
+\hline
+\cabtab\cab{Componente} & \cab{Tipo} & \cab{Responsabilidade} \\ \hline
+\endhead
+\hline
+\endfoot
+\grp{3}{Módulos (EstacionamentoModulos)} \\* \hline
+\id{SistemaEstacionamentoCP} & Composto (raiz) & Representa o sistema como um todo. \\ \hline
+\id{ModuloEntradaCP} & Composto & Controla a cancela de entrada e cria a sessão (ticket). \\ \hline
+\id{ModuloSaidaCP} & Composto & Revalida o pagamento e controla a cancela de saída. \\ \hline
+\id{ModuloPagamentoCP} & Composto & Totem de autoatendimento. \\ \hline
+\id{ModuloVagasCP} & Composto & Ocupação das vagas em tempo real. \\ \hline
+\id{ModuloAdministracaoCP} & Composto & Configuração, estatísticas e emergência. \\ \hline
+\grp{3}{Controladores (EstacionamentoComponents)} \\* \hline
+\id{ControladorEntradaCP} & Simples & Libera a entrada se houver vaga e um veículo por vez; gera o ticket com QR Code único. \\ \hline
+\id{ControladorSaidaCP} & Simples & Consulta a sessão pela placa, verifica a tolerância, abre a cancela (ou abre direto em emergência) e registra a saída. \\ \hline
+\id{ControladorPagamentoCP} & Simples & Identifica a sessão por QR Code ou placa, calcula a tarifa, registra o pagamento e emite o comprovante. \\ \hline
+\id{GerenciadorVagasCP} & Simples & Conta vagas livres e ocupadas e as entradas e saídas do dia. \\ \hline
+\id{ControladorAdministracaoCP} & Simples & Valida a configuração e gera as estatísticas. \\ \hline
+\grp{3}{Dispositivos e banco de dados (EstacionamentoComponents)} \\* \hline
+\id{CameraPlacaCP} & Boundary & Lê a placa (entrada e saída). \\ \hline
+\id{SensorPassagemCP} & Boundary & Detecta o veículo na cancela (entrada e saída). \\ \hline
+\id{CancelaCP} & Boundary & Abre ou fecha (entrada e saída). \\ \hline
+\id{ImpressoraTicketCP} & Boundary & Imprime o ticket. \\ \hline
+\id{LeitorQRCodeCP} & Boundary & Lê o QR Code no totem. \\ \hline
+\id{InterfaceTotemCP} & Boundary & Tela do totem com leitor de cartão/Pix integrado. \\ \hline
+\id{SensorVagaCP} & Boundary & Informa o estado de uma vaga. \\ \hline
+\id{PainelVagasCP} & Boundary & Exibe as vagas livres. \\ \hline
+\id{PainelOperadorCP} & Boundary & Tela do operador. \\ \hline
+\id{BancoDadosCP} & Boundary & Caixa-preta de persistência (Seção 4). \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

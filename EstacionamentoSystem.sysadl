@@ -10,6 +10,7 @@ Model SysADLModel ;
 //    EstacionamentoComponents   -> componentes simples (dispositivos,
 //                                  controladores e banco de dados)
 //    EstacionamentoModulos      -> modulos compostos + sistema raiz
+//    EstacionamentoComportamento -> atividades, acoes e restricoes (visao comportamental)
 //
 //  Hierarquia:
 //    SistemaEstacionamentoCP (raiz, sem portas)
@@ -842,6 +843,304 @@ package EstacionamentoModulos {
     }
 }
 
+// =====================================================================
+//  VISAO COMPORTAMENTAL
+//
+//  Uma atividade por controlador: os pinos da atividade tem o mesmo
+//  nome das portas do controlador alocado (allocations, no fim do
+//  arquivo). Cada acao e regida por constraints que formalizam as
+//  regras de negocio dos requisitos (ex.: 1.2, 1.3, 1.4).
+// =====================================================================
+package EstacionamentoComportamento {
+    import SysADL.types ;
+
+    // ---------------------------------------------------------------
+    //  Entrada (ControladorEntradaCP)
+    // ---------------------------------------------------------------
+    activity def EntradaAC ( placaEntrada : Placa ) ( passagemEntrada : DeteccaoVeiculo ) ( vagasDisponiveis : ControleVagas ) : ( comandoCancelaEntrada : ComandoCancela , entradaRegistrada : InformacoesEntrada , ticketEmitido : Ticket ) {
+        body {
+            actions :
+                vle : VerificarLiberacaoEntradaAN {
+                    using pins : passagemVLE : DeteccaoVeiculo ; vagasVLE : ControleVagas ;
+                }
+                re : RegistrarEntradaAN {
+                    using pins : placaRE : Placa ; comandoRE : ComandoCancela ;
+                }
+                gt : GerarTicketAN {
+                    using pins : entradaGT : InformacoesEntrada ;
+                }
+            delegate passagemEntrada to passagemVLE
+            delegate vagasDisponiveis to vagasVLE
+            delegate placaEntrada to placaRE
+            delegate comandoCancelaEntrada to vle
+            delegate entradaRegistrada to re
+            delegate ticketEmitido to gt
+            flow from vle to comandoRE
+            flow from re to entradaGT
+        }
+    }
+
+    // Req 1.2.5 (um veiculo por vez) e 1.4.3 (bloquear quando lotado)
+    action def VerificarLiberacaoEntradaAN ( passagem : DeteccaoVeiculo , vagas : ControleVagas ) : ComandoCancela {
+        constraint : post-condition VerificarLiberacaoEntradaEQ
+        delegate VerificarLiberacaoEntradaAN to cmd
+        delegate passagem to passagem
+        delegate vagas to vagas
+    }
+
+    action def RegistrarEntradaAN ( placa : Placa , cmd : ComandoCancela ) : InformacoesEntrada {
+        constraint : post-condition RegistrarEntradaEQ pre-condition CancelaAbertaEQ
+        delegate RegistrarEntradaAN to entrada
+        delegate placa to placa
+        delegate cmd to cmd
+    }
+
+    action def GerarTicketAN ( entrada : InformacoesEntrada ) : Ticket {
+        constraint : post-condition GerarTicketEQ
+        delegate GerarTicketAN to ticket
+        delegate entrada to entrada
+    }
+
+    constraint VerificarLiberacaoEntradaEQ ( passagem : DeteccaoVeiculo , vagas : ControleVagas ) : ( cmd : ComandoCancela ) {
+        equation = passagem == DeteccaoVeiculo::Presenca && vagas->lotado == false ? cmd == ComandoCancela::Abrir : cmd == ComandoCancela::Fechar
+    }
+
+    // Pre-condicao compartilhada: so registra com a cancela aberta (entrada e saida)
+    constraint CancelaAbertaEQ ( cmd : ComandoCancela ) {
+        equation = cmd == ComandoCancela::Abrir
+    }
+
+    constraint RegistrarEntradaEQ ( placa : Placa ) : ( entrada : InformacoesEntrada ) {
+        equation = entrada->placa == placa
+    }
+
+    constraint GerarTicketEQ ( entrada : InformacoesEntrada ) : ( ticket : Ticket ) {
+        equation = ticket->placa == entrada->placa && ticket->horarioEntrada == entrada->horario
+    }
+
+    // ---------------------------------------------------------------
+    //  Pagamento (ControladorPagamentoCP)
+    // ---------------------------------------------------------------
+    activity def PagamentoAC ( qrTotem : QRCode ) ( placaTotem : Placa ) ( sessaoRec : SessaoEstacionamento ) ( configuracaoVigente : ConfiguracaoEstacionamento ) ( pagamentoRealizado : EfetuarPagamento ) : ( consultaSessaoEnv : ConsultaSessao , tarifaCalculada : CalculoTarifa , registroPagamentoEmitido : RegistroPagamento , comprovanteEmitido : Comprovante ) {
+        body {
+            actions :
+                ms : MontarConsultaSessaoAN {
+                    using pins : qrMS : QRCode ; placaMS : Placa ;
+                }
+                ct : CalcularTarifaAN {
+                    using pins : sessaoCT : SessaoEstacionamento ; configCT : ConfiguracaoEstacionamento ;
+                }
+                rp : RegistrarPagamentoAN {
+                    using pins : pagamentoRP : EfetuarPagamento ; configRP : ConfiguracaoEstacionamento ;
+                }
+                ec : EmitirComprovanteAN {
+                    using pins : registroEC : RegistroPagamento ;
+                }
+            delegate qrTotem to qrMS
+            delegate placaTotem to placaMS
+            delegate sessaoRec to sessaoCT
+            delegate configuracaoVigente to configCT
+            delegate configuracaoVigente to configRP
+            delegate pagamentoRealizado to pagamentoRP
+            delegate consultaSessaoEnv to ms
+            delegate tarifaCalculada to ct
+            delegate registroPagamentoEmitido to rp
+            delegate comprovanteEmitido to ec
+            flow from rp to registroEC
+        }
+    }
+
+    action def MontarConsultaSessaoAN ( qr : QRCode , placa : Placa ) : ConsultaSessao {
+        constraint : post-condition MontarConsultaSessaoEQ
+        delegate MontarConsultaSessaoAN to consulta
+        delegate qr to qr
+        delegate placa to placa
+    }
+
+    action def CalcularTarifaAN ( sessao : SessaoEstacionamento , config : ConfiguracaoEstacionamento ) : CalculoTarifa {
+        constraint : post-condition CalcularTarifaEQ pre-condition SessaoEncontradaEQ
+        delegate CalcularTarifaAN to tarifa
+        delegate sessao to sessao
+        delegate sessao to sessaoSE
+        delegate config to config
+    }
+
+    action def RegistrarPagamentoAN ( pagamento : EfetuarPagamento , config : ConfiguracaoEstacionamento ) : RegistroPagamento {
+        constraint : post-condition RegistrarPagamentoEQ
+        delegate RegistrarPagamentoAN to registro
+        delegate pagamento to pagamento
+        delegate config to config
+    }
+
+    action def EmitirComprovanteAN ( registro : RegistroPagamento ) : Comprovante {
+        constraint : post-condition EmitirComprovanteEQ
+        delegate EmitirComprovanteAN to comprovante
+        delegate registro to registro
+    }
+
+    constraint MontarConsultaSessaoEQ ( qr : QRCode , placa : Placa ) : ( consulta : ConsultaSessao ) {
+        equation = consulta->qrCode == qr && consulta->placa == placa
+    }
+
+    constraint SessaoEncontradaEQ ( sessaoSE : SessaoEstacionamento ) {
+        equation = sessaoSE->encontrada == true
+    }
+
+    // Req 1.3.1 e 1.3.7: valorPago = 0 se NaoPago; com tolerancia expirada cobra so o excedente
+    constraint CalcularTarifaEQ ( sessao : SessaoEstacionamento , config : ConfiguracaoEstacionamento ) : ( tarifa : CalculoTarifa ) {
+        equation = tarifa->valorDevido == tarifa->tempoPermanencia * config->tarifaPorHora - sessao->valorPago
+    }
+
+    constraint RegistrarPagamentoEQ ( pagamento : EfetuarPagamento , config : ConfiguracaoEstacionamento ) : ( registro : RegistroPagamento ) {
+        equation = registro->ticketId == pagamento->ticketId && registro->valorPago == pagamento->valor && registro->limiteSaida == registro->horarioPagamento + config->toleranciaPagamento && registro->status == StatusPagamento::PagoDentroTolerancia
+    }
+
+    constraint EmitirComprovanteEQ ( registro : RegistroPagamento ) : ( comprovante : Comprovante ) {
+        equation = comprovante->ticketId == registro->ticketId && comprovante->valorPago == registro->valorPago && comprovante->horarioPagamento == registro->horarioPagamento && comprovante->limiteSaida == registro->limiteSaida
+    }
+
+    // ---------------------------------------------------------------
+    //  Saida (ControladorSaidaCP) - inclui a emergencia
+    // ---------------------------------------------------------------
+    activity def SaidaAC ( placaSaida : Placa ) ( passagemSaida : DeteccaoVeiculo ) ( emergencia : ComandoEmergencia ) ( sessaoRec : SessaoEstacionamento ) : ( consultaSessaoEnv : ConsultaSessao , comandoCancelaSaida : ComandoCancela , saidaRegistrada : InformacoesSaida ) {
+        body {
+            actions :
+                cs : ConsultarSessaoPorPlacaAN {
+                    using pins : placaCS : Placa ;
+                }
+                vls : VerificarLiberacaoSaidaAN {
+                    using pins : sessaoVLS : SessaoEstacionamento ; passagemVLS : DeteccaoVeiculo ; emergenciaVLS : ComandoEmergencia ;
+                }
+                rs : RegistrarSaidaAN {
+                    using pins : placaRS : Placa ; comandoRS : ComandoCancela ; sessaoRSU : SessaoEstacionamento ; emergenciaRSU : ComandoEmergencia ;
+                }
+            delegate placaSaida to placaCS
+            delegate placaSaida to placaRS
+            delegate sessaoRec to sessaoVLS
+            delegate passagemSaida to passagemVLS
+            delegate emergencia to emergenciaVLS
+            delegate sessaoRec to sessaoRSU
+            delegate emergencia to emergenciaRSU
+            delegate consultaSessaoEnv to cs
+            delegate comandoCancelaSaida to vls
+            delegate saidaRegistrada to rs
+            flow from vls to comandoRS
+        }
+    }
+
+    action def ConsultarSessaoPorPlacaAN ( placa : Placa ) : ConsultaSessao {
+        constraint : post-condition ConsultarSessaoPorPlacaEQ
+        delegate ConsultarSessaoPorPlacaAN to consulta
+        delegate placa to placa
+    }
+
+    action def VerificarLiberacaoSaidaAN ( sessao : SessaoEstacionamento , passagem : DeteccaoVeiculo , emergencia : ComandoEmergencia ) : ComandoCancela {
+        constraint : post-condition VerificarLiberacaoSaidaEQ
+        delegate VerificarLiberacaoSaidaAN to cmd
+        delegate sessao to sessao
+        delegate passagem to passagem
+        delegate emergencia to emergencia
+    }
+
+    action def RegistrarSaidaAN ( placa : Placa , cmd : ComandoCancela , sessao : SessaoEstacionamento , emergencia : ComandoEmergencia ) : InformacoesSaida {
+        constraint : post-condition RegistrarSaidaEQ pre-condition CancelaAbertaEQ
+        delegate RegistrarSaidaAN to saida
+        delegate placa to placa
+        delegate cmd to cmd
+        delegate sessao to sessaoRS
+        delegate emergencia to emergenciaRS
+    }
+
+    constraint ConsultarSessaoPorPlacaEQ ( placa : Placa ) : ( consulta : ConsultaSessao ) {
+        equation = consulta->placa == placa
+    }
+
+    // Revalidacao na saida (req 1.2.4 e 2.3); a emergencia ignora o pagamento (req 1.2.6)
+    constraint VerificarLiberacaoSaidaEQ ( sessao : SessaoEstacionamento , passagem : DeteccaoVeiculo , emergencia : ComandoEmergencia ) : ( cmd : ComandoCancela ) {
+        equation = emergencia == ComandoEmergencia::Ativar || ( passagem == DeteccaoVeiculo::Presenca && sessao->encontrada == true && sessao->statusPagamento == StatusPagamento::PagoDentroTolerancia ) ? cmd == ComandoCancela::Abrir : cmd == ComandoCancela::Fechar
+    }
+
+    // Req 1.2.4 / secao 7: a saida registrada respeita o limiteSaida (horario do pagamento + tolerancia), salvo emergencia
+    constraint RegistrarSaidaEQ ( placa : Placa , sessaoRS : SessaoEstacionamento , emergenciaRS : ComandoEmergencia ) : ( saida : InformacoesSaida ) {
+        equation = saida->placa == placa && ( emergenciaRS == ComandoEmergencia::Ativar || saida->horario <= sessaoRS->limiteSaida )
+    }
+
+    // ---------------------------------------------------------------
+    //  Vagas (GerenciadorVagasCP)
+    // ---------------------------------------------------------------
+    activity def VagasAC ( deteccaoVaga : Vaga ) ( entradaContabilizada : InformacoesEntrada ) ( saidaContabilizada : InformacoesSaida ) : ( ocupacao : ControleVagas ) {
+        body {
+            actions :
+                ao : AtualizarOcupacaoAN {
+                    using pins : vagaAO : Vaga ; entradaAO : InformacoesEntrada ; saidaAO : InformacoesSaida ;
+                }
+            delegate deteccaoVaga to vagaAO
+            delegate entradaContabilizada to entradaAO
+            delegate saidaContabilizada to saidaAO
+            delegate ocupacao to ao
+        }
+    }
+
+    action def AtualizarOcupacaoAN ( vaga : Vaga , entrada : InformacoesEntrada , saida : InformacoesSaida ) : ControleVagas {
+        constraint : post-condition AtualizarOcupacaoEQ
+        delegate AtualizarOcupacaoAN to controle
+        delegate vaga to vaga
+        delegate entrada to entrada
+        delegate saida to saida
+    }
+
+    // Req 1.4.1 e 1.4.3
+    constraint AtualizarOcupacaoEQ ( vaga : Vaga , entrada : InformacoesEntrada , saida : InformacoesSaida ) : ( controle : ControleVagas ) {
+        equation = controle->vagasLivres >= 0 && controle->lotado == ( controle->vagasLivres == 0 )
+    }
+
+    // ---------------------------------------------------------------
+    //  Administracao (ControladorAdministracaoCP)
+    // ---------------------------------------------------------------
+    activity def AdministracaoAC ( ocupacaoMonitorada : ControleVagas ) ( configuracaoRecebida : ConfiguracaoEstacionamento ) : ( configuracaoValidada : ConfiguracaoEstacionamento , estatisticasGeradas : EstatisticasOperacionais ) {
+        body {
+            actions :
+                vc : ValidarConfiguracaoAN {
+                    using pins : configVC : ConfiguracaoEstacionamento ;
+                }
+                ge : GerarEstatisticasAN {
+                    using pins : ocupacaoGE : ControleVagas ;
+                }
+            delegate configuracaoRecebida to configVC
+            delegate ocupacaoMonitorada to ocupacaoGE
+            delegate configuracaoValidada to vc
+            delegate estatisticasGeradas to ge
+        }
+    }
+
+    action def ValidarConfiguracaoAN ( config : ConfiguracaoEstacionamento ) : ConfiguracaoEstacionamento {
+        constraint : post-condition ValidarConfiguracaoEQ pre-condition ConfiguracaoValidaEQ
+        delegate ValidarConfiguracaoAN to validada
+        delegate config to config
+        delegate config to configCV
+    }
+
+    action def GerarEstatisticasAN ( ocupacao : ControleVagas ) : EstatisticasOperacionais {
+        constraint : post-condition GerarEstatisticasEQ
+        delegate GerarEstatisticasAN to estatisticas
+        delegate ocupacao to ocupacao
+    }
+
+    // Req 1.1
+    constraint ConfiguracaoValidaEQ ( configCV : ConfiguracaoEstacionamento ) {
+        equation = configCV->capacidade > 0 && configCV->tarifaPorHora >= 0
+    }
+
+    constraint ValidarConfiguracaoEQ ( config : ConfiguracaoEstacionamento ) : ( validada : ConfiguracaoEstacionamento ) {
+        equation = validada == config
+    }
+
+    // Req 1.5
+    constraint GerarEstatisticasEQ ( ocupacao : ControleVagas ) : ( estatisticas : EstatisticasOperacionais ) {
+        equation = estatisticas->vagasLivres == ocupacao->vagasLivres && estatisticas->entradasDia == ocupacao->entradasDia && estatisticas->saidasDia == ocupacao->saidasDia && estatisticas->taxaOcupacao == ocupacao->vagasOcupadas / ( ocupacao->vagasOcupadas + ocupacao->vagasLivres )
+    }
+}
+
 
 // =====================================================================
 //  REQUISITOS (com rastreabilidade "satisfied by")
@@ -857,6 +1156,7 @@ Requirement SistemaGestaoControleEstacionamento ( 1.0 ) {
 
 	Requirement ControlarEntradaSaidaFR ( 1.2 ) {
 		text = "O sistema deve garantir os requisitos funcionais relacionados ao controle de entrada e saída de veículos"
+		satisfied by EstacionamentoModulos.ModuloEntradaCP , EstacionamentoModulos.ModuloSaidaCP ;
 
 		Requirement RegistrarEntradaFR ( 1.2.1 ) {
 			text = "O sistema deve registrar a entrada do veículo, capturando placa e horário ao passar pela cancela de entrada"
@@ -967,22 +1267,36 @@ Requirement QualidadeNFR ( 2.0 ) {
 
 	Requirement DisponibilidadeNFR ( 2.1 ) {
 		text = "O sistema deve operar continuamente, 24 horas por dia, 7 dias por semana"
+		satisfied by EstacionamentoModulos.SistemaEstacionamentoCP ;
 	}
 
 	Requirement DesempenhoNFR ( 2.2 ) {
 		text = "Leitura de placa ou QR Code, consulta da sessão e registro de entrada/saída devem ser processados em até 2 segundos"
+		satisfied by EstacionamentoComponents.ControladorEntradaCP , EstacionamentoComponents.ControladorSaidaCP , EstacionamentoComponents.BancoDadosCP ;
 	}
 
 	Requirement SegurancaNFR ( 2.3 ) {
 		text = "O sistema deve usar QR Code único por sessão e revalidar o pagamento na saída, evitando reutilização de ticket e saída após a tolerância"
+		satisfied by EstacionamentoComponents.ControladorSaidaCP , EstacionamentoComportamento.VerificarLiberacaoSaidaEQ ;
 	}
 
 	Requirement UsabilidadeNFR ( 2.4 ) {
 		text = "A interface do totem deve ser simples e intuitiva para o usuário final"
+		satisfied by EstacionamentoComponents.InterfaceTotemCP ;
 	}
 
 	Requirement ModularidadeNFR ( 2.5 ) {
 		text = "A arquitetura deve ser organizada em módulos com interfaces explícitas, de forma que um módulo ou o banco de dados possam ser substituídos sem alterar os demais"
 		satisfied by EstacionamentoModulos.SistemaEstacionamentoCP ;
 	}
+}
+// =====================================================================
+//  ALOCACOES (atividade -> componente controlador)
+// =====================================================================
+allocations {
+    activity EntradaAC to ControladorEntradaCP
+    activity PagamentoAC to ControladorPagamentoCP
+    activity SaidaAC to ControladorSaidaCP
+    activity VagasAC to GerenciadorVagasCP
+    activity AdministracaoAC to ControladorAdministracaoCP
 }

@@ -1,0 +1,18 @@
+\section{Tolerância de Pagamento}
+
+A tolerância evita que o usuário pague uma vez e permaneça estacionado indefinidamente. Ao registrar o pagamento, o ControladorPagamentoCP calcula o \id{limiteSaida} (horário do pagamento somado à tolerância configurada) e o grava no banco. Na saída, a liberação depende do status de pagamento da sessão:
+
+\begin{itemize}
+  \item \textbf{NaoPago:} a saída é bloqueada.
+  \item \textbf{PagoDentroTolerancia:} a saída é liberada.
+  \item \textbf{PagoToleranciaExpirada:} a saída é bloqueada e, no totem, é cobrado apenas o valor excedente.
+\end{itemize}
+
+O modelo formaliza essas regras em quatro pontos:
+
+\begin{enumerate}
+  \item No pagamento, \id{RegistrarPagamentoEQ} grava \id{limiteSaida} igual a \id{horarioPagamento} mais \id{toleranciaPagamento} e o status \id{PagoDentroTolerancia}. \id{CalcularTarifaEQ} desconta da tarifa o valor já pago; por isso, com a tolerância expirada, só o excedente é cobrado.
+  \item Na saída, \id{VerificarLiberacaoSaidaEQ} abre a cancela somente com veículo presente, sessão encontrada e status \id{PagoDentroTolerancia}, ou com a emergência ativa.
+  \item \id{RegistrarSaidaEQ} exige que o horário da saída seja menor ou igual ao \id{limiteSaida}, salvo emergência.
+  \item O \id{statusPagamento} vem do BancoDadosCP, caixa-preta que o atualiza a partir do \id{limiteSaida}. O ControladorSaidaCP não tem porta de relógio, então a comparação com o horário fica no registro da saída (\id{RegistrarSaidaEQ}).
+\end{enumerate}

@@ -1,0 +1,29 @@
+\section{Decisões de Projeto e Evolução do Modelo}
+
+\rascunho{Seção nova, revisar com a dupla.}
+
+A tabela resume as principais decisões do modelo, o contexto de cada uma e a alternativa considerada.
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.04\textwidth}|>{\raggedright\arraybackslash}p{0.26\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|>{\raggedright\arraybackslash}p{0.23\textwidth}|}
+\caption{Decisões de projeto}\\
+\hline
+\cabtab\cab{N} & \cab{Contexto} & \cab{Decisão} & \cab{Alternativa considerada} \\ \hline
+\endfirsthead
+\hline
+\cabtab\cab{N} & \cab{Contexto} & \cab{Decisão} & \cab{Alternativa considerada} \\ \hline
+\endhead
+\hline
+\endfoot
+1 & Identificar o veículo em três momentos: entrada, pagamento e saída. & O ticket é a sessão do veículo: criado na entrada, consultado no pagamento e revalidado na saída. & Registros independentes por etapa. \\ \hline
+2 & Separar a decisão do funcionamento físico. & Um controlador por módulo toma as decisões; os dispositivos boundary só captam ou atuam. & Lógica distribuída nos dispositivos. \\ \hline
+3 & Requisito de modularidade (2.5) e esconder o interior dos módulos. & Módulos compostos com portas proxy e delegações, em dois níveis de hierarquia. & Evolução: na entrega anterior o IBD era plano, sem módulos. \\ \hline
+4 & A persistência não interessa à arquitetura. & O \id{BancoDadosCP} é um componente de fronteira caixa-preta, modelado só pela interface. & Modelar a persistência internamente. \\ \hline
+5 & A consulta ao banco é uma pergunta com resposta. & Porta composta \id{ConsultaSessaoO2I}/\id{ConsultaSessaoI2O} e conector composto \id{ConsultaSessaoCN}: pergunta e resposta em um único par. & Duas portas simples independentes. \\ \hline
+6 & A saída depende do prazo de tolerância após o pagamento. & O \id{limiteSaida} é calculado e gravado no pagamento. & Recalcular na saída a partir do horário do pagamento e da configuração. \\ \hline
+7 & Alocar o comportamento aos componentes. & Uma atividade por controlador, com pinos iguais às portas do controlador. & Uma atividade por fluxo de ponta a ponta, que não seria alocável a um único componente. \\ \hline
+8 & O \id{ControladorSaidaCP} não tem porta de relógio. & O status do pagamento vem do banco, e a regra de horário é formalizada no registro da saída (\id{RegistrarSaidaEQ}). & Adicionar porta de relógio ao \id{ControladorSaidaCP}, o que mudaria a visão estrutural. \\ \hline
+9 & Os requisitos não funcionais também precisam de responsável. & Rastrear cada requisito não funcional a componentes e, no caso de 2.3, também a uma restrição (\id{VerificarLiberacaoSaidaEQ}). & Rastrear apenas os requisitos funcionais. \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

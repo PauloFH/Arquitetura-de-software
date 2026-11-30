@@ -1,0 +1,28 @@
+\section{Banco de Dados como Caixa-Preta}
+
+O manual do SysADL define o componente de fronteira (boundary) como aquele que representa um dispositivo físico ou um sistema cujo funcionamento interno não interessa à arquitetura. O BancoDadosCP foi modelado assim: a arquitetura informa exatamente quais dados vão para o banco e quais voltam dele, sem descrever tabelas, consultas SQL ou processamento interno.
+
+As gravações usam portas simples de entrada. A consulta de sessão usa a porta composta I2O, que recebe a ConsultaSessao e devolve a SessaoEstacionamento. Cada módulo tem sua própria porta no banco, deixando claro quem lê e quem escreve cada informação.
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.19\textwidth}|>{\raggedright\arraybackslash}p{0.15\textwidth}|>{\raggedright\arraybackslash}p{0.28\textwidth}|>{\raggedright\arraybackslash}p{0.24\textwidth}|}
+\caption{Interface do BancoDadosCP}\\
+\hline
+\cabtab\cab{Porta} & \cab{Usada por} & \cab{Vai para o banco} & \cab{Volta do banco} \\ \hline
+\endfirsthead
+\hline
+\cabtab\cab{Porta} & \cab{Usada por} & \cab{Vai para o banco} & \cab{Volta do banco} \\ \hline
+\endhead
+\hline
+\endfoot
+\id{novaSessaoDB} & Entrada & \id{Ticket} & --- (gravação) \\ \hline
+\id{sessaoSaidaDB} & Saída & \id{ConsultaSessao} & \id{SessaoEstacionamento} \\ \hline
+\id{sessaoTotemDB} & Pagamento & \id{ConsultaSessao} & \id{SessaoEstacionamento} \\ \hline
+\id{pagamentoDB} & Pagamento & \id{RegistroPagamento} & --- (gravação) \\ \hline
+\id{saidaDB} & Saída & \id{InformacoesSaida} & --- (gravação) \\ \hline
+\id{configuracaoDB} & Administração & \id{ConfiguracaoEstacionamento} & --- (gravação) \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}
+
+O pagamento em cartão ou Pix é recebido pela própria tela do totem (InterfaceTotemCP), que tem o leitor integrado e envia ao controlador apenas a confirmação do pagamento. Por isso não foi necessário modelar um gateway de pagamento separado.

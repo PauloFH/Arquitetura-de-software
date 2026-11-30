@@ -1,0 +1,133 @@
+\section{Visão Comportamental}
+
+Na visão comportamental do SysADL, cada controlador recebe uma atividade (\textit{activity def}). Os pinos de entrada e saída da atividade têm o mesmo nome das portas do controlador alocado. Dentro da atividade, ações (\textit{action def}) são ligadas por fluxos. Os dispositivos boundary e o banco de dados não têm atividade: só captam, atuam ou armazenam.
+
+Cada ação é regida por restrições (\textit{constraint}), com equações que formalizam as regras de negócio. Uma restrição é usada como pós-condição, que a saída da ação deve satisfazer, ou como pré-condição, que deve valer antes da execução. Nas tabelas desta seção, a coluna Requisitos indica os requisitos atendidos pela pós-condição de cada ação.
+
+\subsection{Alocação}
+
+Cada atividade é alocada ao controlador cujas portas ela espelha. A tabela a seguir mostra a alocação e o módulo que contém cada controlador.
+
+\input{secoes/tab-alocacao}
+
+\subsection{Entrada}
+
+A atividade \id{EntradaAC} descreve a entrada. A câmera lê a placa e o sensor detecta o veículo na cancela. O controlador de entrada verifica se há vaga. Havendo vaga, a cancela abre e o ticket com QR Code é impresso e gravado no banco. O módulo de vagas atualiza a ocupação e o painel.
+
+A atividade tem três ações. O comando de cancela de \id{VerificarLiberacaoEntradaAN} alimenta \id{RegistrarEntradaAN}, e a entrada registrada alimenta \id{GerarTicketAN}.
+
+\begin{figure}[H]
+  \caption{Diagrama de atividade EntradaAC}
+  \centering
+  \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figuras/ad-entrada.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\input{secoes/tab-acoes-entrada}
+
+\subsection{Pagamento}
+
+A atividade \id{PagamentoAC} descreve o pagamento. No totem, o usuário lê o QR Code ou digita a placa. O controlador consulta a sessão no banco e calcula o valor com a tarifa vigente. A tela mostra o valor e o usuário paga com cartão ou Pix no próprio totem. O pagamento é gravado no banco com o limite de saída e o comprovante é emitido.
+
+A atividade tem quatro ações. O registro de \id{RegistrarPagamentoAN} alimenta \id{EmitirComprovanteAN}.
+
+\begin{figure}[H]
+  \caption{Diagrama de atividade PagamentoAC}
+  \centering
+  \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figuras/ad-pagamento.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\input{secoes/tab-acoes-pagamento}
+
+\subsection{Saída e Emergência}
+
+A atividade \id{SaidaAC} descreve a saída e a emergência. A câmera lê a placa e o controlador consulta a sessão no banco. Se o pagamento estiver dentro da tolerância, a cancela abre. Após a passagem, a saída é gravada no banco e informada ao módulo de vagas. O operador aciona a emergência no painel e o controlador de saída abre a cancela independentemente do pagamento.
+
+A emergência é um pino da atividade de saída, lido por \id{VerificarLiberacaoSaidaAN} e \id{RegistrarSaidaAN}. O comando de cancela de \id{VerificarLiberacaoSaidaAN} alimenta \id{RegistrarSaidaAN}.
+
+\begin{figure}[H]
+  \caption{Diagrama de atividade SaidaAC}
+  \centering
+  \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figuras/ad-saida.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\input{secoes/tab-acoes-saida}
+
+\subsection{Vagas}
+
+A atividade \id{VagasAC} tem uma única ação, \id{AtualizarOcupacaoAN}, que combina a detecção de vaga com as entradas e saídas informadas pelos módulos e produz o \id{ControleVagas}. A restrição \id{AtualizarOcupacaoEQ} exige vagas livres não negativas e lotação somente quando não há vaga livre.
+
+\begin{figure}[H]
+  \caption{Diagrama de atividade VagasAC}
+  \centering
+  \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figuras/ad-vagas.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\input{secoes/tab-acoes-vagas}
+
+\subsection{Administração}
+
+A atividade \id{AdministracaoAC} valida a configuração digitada pelo operador (\id{ValidarConfiguracaoAN}) e gera as estatísticas a partir da ocupação recebida (\id{GerarEstatisticasAN}). A configuração só é aceita com capacidade maior que zero e tarifa não negativa (\id{ConfiguracaoValidaEQ}).
+
+\begin{figure}[H]
+  \caption{Diagrama de atividade AdministracaoAC}
+  \centering
+  \includegraphics[width=\textwidth,height=0.5\textheight,keepaspectratio]{figuras/ad-administracao.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\input{secoes/tab-acoes-administracao}
+
+\subsection{Restrições}
+
+As restrições concentram as regras de negócio do modelo. A tabela a seguir lista todas, com a ação a que se ligam, a equação copiada do modelo e os requisitos que formalizam. Os diagramas paramétricos que vêm depois mostram as cinco restrições centrais.
+
+\input{secoes/tab-restricoes}
+
+\begin{figure}[H]
+  \caption{Diagrama paramétrico de CalcularTarifaAN}
+  \centering
+  \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figuras/pd-calcular-tarifa.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+A tarifa devida é o tempo de permanência vezes a tarifa por hora, menos o valor já pago na sessão. Com a tolerância expirada, o resultado é só o excedente.
+
+\begin{figure}[H]
+  \caption{Diagrama paramétrico de RegistrarPagamentoAN}
+  \centering
+  \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figuras/pd-registrar-pagamento.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+O registro copia ticket e valor do pagamento, calcula o \id{limiteSaida} como horário do pagamento mais a tolerância configurada e define o status \id{PagoDentroTolerancia}.
+
+\begin{figure}[H]
+  \caption{Diagrama paramétrico de VerificarLiberacaoEntradaAN}
+  \centering
+  \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figuras/pd-verificar-liberacao-entrada.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+A cancela de entrada abre somente com veículo presente e sem lotação. Caso contrário, fecha.
+
+\begin{figure}[H]
+  \caption{Diagrama paramétrico de VerificarLiberacaoSaidaAN}
+  \centering
+  \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figuras/pd-verificar-liberacao-saida.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+A cancela de saída abre com a emergência ativa ou com veículo presente, sessão encontrada e pagamento dentro da tolerância.
+
+\begin{figure}[H]
+  \caption{Diagrama paramétrico de RegistrarSaidaAN}
+  \centering
+  \includegraphics[width=\textwidth,height=0.4\textheight,keepaspectratio]{figuras/pd-registrar-saida.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+A saída só é registrada com horário até o \id{limiteSaida}, salvo emergência.

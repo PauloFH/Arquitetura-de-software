@@ -1,0 +1,46 @@
+\section{Sistema de Controle de Estacionamento}
+
+O sistema tem como finalidade gerenciar todo o processo de utilização do estacionamento, desde a chegada do veículo até sua saída. Seu funcionamento é sustentado por câmeras de reconhecimento de placas, sensores de passagem e de ocupação de vagas, leitor de QR Code, totem de autoatendimento e cancelas automáticas. Entre as principais funcionalidades, destacam-se:
+
+\begin{itemize}
+  \item \textbf{Controle de pagamento:} o sistema calcula o valor com base no tempo de permanência e na tarifa configurada, recebe o pagamento por cartão ou Pix no próprio totem e revalida o pagamento antes de permitir a saída.
+  \item \textbf{Gestão de vagas:} sensores acompanham em tempo real a ocupação das vagas, e um painel na entrada mostra a quantidade de vagas disponíveis.
+  \item \textbf{Entrada e saída automatizadas:} a leitura da placa e a geração do ticket permitem o acesso, e a saída só é liberada com o pagamento dentro da tolerância. Em emergência, o operador pode liberar a cancela de saída.
+  \item \textbf{Segurança e administração:} QR Code único por sessão, passagem de um veículo por vez em cada cancela, estatísticas de ocupação e fluxo e configuração do estacionamento pelo operador.
+\end{itemize}
+
+Com essas funcionalidades, o Sistema de Controle de Estacionamento configura-se como uma solução eficiente, segura e prática, aplicável em ambientes como shoppings, hospitais, universidades, supermercados e edifícios corporativos.
+
+\subsection{Requisitos Funcionais}
+
+\begin{itemize}
+  \item \textbf{Configuração (1.1):} definir capacidade de vagas, tipo de operação (público ou privado), tarifa por hora e tempo de tolerância após o pagamento.
+  \item \textbf{Entrada e saída (1.2):} registrar a entrada com placa e horário; gerar ticket com QR Code único; registrar a saída identificando a sessão pela placa; liberar a saída somente com pagamento dentro da tolerância, salvo emergência; garantir um veículo por vez na cancela; permitir ao operador acionar a emergência.
+  \item \textbf{Pagamento (1.3):} calcular a tarifa pelo tempo de permanência; pagar no totem por QR Code ou placa; exibir o valor antes do pagamento; emitir comprovante; controlar o status do pagamento (não pago, pago dentro da tolerância ou com tolerância expirada); cobrar apenas o excedente quando a tolerância expirar.
+  \item \textbf{Vagas (1.4):} atualizar vagas livres e ocupadas automaticamente; exibir as vagas disponíveis em painel; bloquear a entrada quando lotado.
+  \item \textbf{Monitoramento (1.5):} exibir ao operador a taxa de ocupação, as vagas livres e o número de entradas e saídas do dia.
+  \item \textbf{Persistência (1.6):} registrar sessões, pagamentos, saídas e configuração em um banco de dados, que devolve a sessão correspondente a um QR Code ou placa.
+\end{itemize}
+
+\subsection{Requisitos Não Funcionais}
+
+\begin{itemize}
+  \item \textbf{Disponibilidade (2.1):} operação contínua, 24 horas por dia, 7 dias por semana.
+  \item \textbf{Desempenho (2.2):} leitura de placa ou QR Code, consulta da sessão e registro de entrada ou saída em até 2 segundos.
+  \item \textbf{Segurança (2.3):} QR Code único por sessão e revalidação do pagamento na saída, evitando reutilização de ticket e saída após a tolerância.
+  \item \textbf{Usabilidade (2.4):} interface do totem simples e intuitiva.
+  \item \textbf{Modularidade (2.5):} módulos com interfaces explícitas, permitindo substituir um módulo ou o banco de dados sem alterar os demais.
+\end{itemize}
+
+\subsection{Diagrama de Requisitos e Rastreabilidade}
+
+O Diagrama de Requisitos apresenta os requisitos com suas relações de composição e derivação: ExibirVagasFR deriva de AtualizarVagasFR, e CobrarExcedenteToleranciaFR deriva de LiberarSaidaFR. Cada requisito foi associado, pela relação \textbf{satisfied by}, ao componente responsável por atendê-lo. Todos os requisitos, inclusive os não funcionais, têm um elemento responsável (com exceção de 2.0, que apenas agrupa os não funcionais), e o requisito de segurança (2.3) também é rastreado até uma restrição da visão comportamental (seção 6).
+
+\begin{figure}[H]
+  \caption{Diagrama de Requisitos}
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/requisitos.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\input{secoes/tab-rastreabilidade}

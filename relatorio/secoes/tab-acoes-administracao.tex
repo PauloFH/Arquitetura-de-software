@@ -1,0 +1,17 @@
+% GERADO por gerar-tabelas.py a partir de ../EstacionamentoSystem.sysadl. Nao editar a mao.
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.16\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|>{\raggedright\arraybackslash}p{0.20\textwidth}|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.13\textwidth}|}
+\caption{Ações de AdministracaoAC}\\
+\hline
+\cabtab \cab{Ação} & \cab{Entradas} & \cab{Saída} & \cab{Restrições (pré/pós)} & \cab{Requisitos} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Ação} & \cab{Entradas} & \cab{Saída} & \cab{Restrições (pré/pós)} & \cab{Requisitos} \\ \hline
+\endhead
+\hline
+\endfoot
+\id{ValidarConfiguracaoAN} & \id{config}: \id{ConfiguracaoEstacionamento} & \id{ConfiguracaoEstacionamento} & pós: \id{ValidarConfiguracaoEQ}\newline pré: \id{ConfiguracaoValidaEQ} & 1.1 \\ \hline
+\id{GerarEstatisticasAN} & \id{ocupacao}: \id{ControleVagas} & \id{EstatisticasOperacionais} & pós: \id{GerarEstatisticasEQ} & 1.5 \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

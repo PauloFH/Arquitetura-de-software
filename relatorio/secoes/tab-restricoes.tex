@@ -1,0 +1,31 @@
+% GERADO por gerar-tabelas.py a partir de ../EstacionamentoSystem.sysadl. Nao editar a mao.
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.16\textwidth}|>{\raggedright\arraybackslash}p{0.16\textwidth}|>{\raggedright\arraybackslash}p{0.40\textwidth}|>{\raggedright\arraybackslash}p{0.13\textwidth}|}
+\caption{Restrições do modelo}\\
+\hline
+\cabtab \cab{Restrição} & \cab{Uso} & \cab{Equação} & \cab{Requisitos} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Restrição} & \cab{Uso} & \cab{Equação} & \cab{Requisitos} \\ \hline
+\endhead
+\hline
+\endfoot
+\id{VerificarLiberacaoEntradaEQ} & pós: \id{VerificarLiberacaoEntradaAN} & {\ttfamily\footnotesize passagem == DeteccaoVeiculo::\allowbreak{}Presenca \&\& vagas->\allowbreak{}lotado == false ? cmd == ComandoCancela::\allowbreak{}Abrir : cmd == ComandoCancela::\allowbreak{}Fechar} & 1.2.5, 1.4.3 \\ \hline
+\id{CancelaAbertaEQ} & pré: \id{RegistrarEntradaAN}\newline pré: \id{RegistrarSaidaAN} & {\ttfamily\footnotesize cmd == ComandoCancela::\allowbreak{}Abrir} & 1.2.1, 1.2.3 \\ \hline
+\id{RegistrarEntradaEQ} & pós: \id{RegistrarEntradaAN} & {\ttfamily\footnotesize entrada->\allowbreak{}placa == placa} & 1.2.1 \\ \hline
+\id{GerarTicketEQ} & pós: \id{GerarTicketAN} & {\ttfamily\footnotesize ticket->\allowbreak{}placa == entrada->\allowbreak{}placa \&\& ticket->\allowbreak{}horarioEntrada == entrada->\allowbreak{}horario} & 1.2.2 \\ \hline
+\id{MontarConsultaSessaoEQ} & pós: \id{MontarConsultaSessaoAN} & {\ttfamily\footnotesize consulta->\allowbreak{}qrCode == qr \&\& consulta->\allowbreak{}placa == placa} & 1.3.2, 1.3.3 \\ \hline
+\id{SessaoEncontradaEQ} & pré: \id{CalcularTarifaAN} & {\ttfamily\footnotesize sessaoSE->\allowbreak{}encontrada == true} & 1.3.2, 1.3.3 \\ \hline
+\id{CalcularTarifaEQ} & pós: \id{CalcularTarifaAN} & {\ttfamily\footnotesize tarifa->\allowbreak{}valorDevido == tarifa->\allowbreak{}tempoPermanencia * config->\allowbreak{}tarifaPorHora - sessao->\allowbreak{}valorPago} & 1.3.1, 1.3.7 \\ \hline
+\id{RegistrarPagamentoEQ} & pós: \id{RegistrarPagamentoAN} & {\ttfamily\footnotesize registro->\allowbreak{}ticketId == pagamento->\allowbreak{}ticketId \&\& registro->\allowbreak{}valorPago == pagamento->\allowbreak{}valor \&\& registro->\allowbreak{}limiteSaida == registro->\allowbreak{}horarioPagamento + config->\allowbreak{}toleranciaPagamento \&\& registro->\allowbreak{}status == StatusPagamento::\allowbreak{}PagoDentroTolerancia} & 1.3.6 \\ \hline
+\id{EmitirComprovanteEQ} & pós: \id{EmitirComprovanteAN} & {\ttfamily\footnotesize comprovante->\allowbreak{}ticketId == registro->\allowbreak{}ticketId \&\& comprovante->\allowbreak{}valorPago == registro->\allowbreak{}valorPago \&\& comprovante->\allowbreak{}horarioPagamento == registro->\allowbreak{}horarioPagamento \&\& comprovante->\allowbreak{}limiteSaida == registro->\allowbreak{}limiteSaida} & 1.3.5 \\ \hline
+\id{ConsultarSessaoPorPlacaEQ} & pós: \id{ConsultarSessaoPorPlacaAN} & {\ttfamily\footnotesize consulta->\allowbreak{}placa == placa} & 1.2.3 \\ \hline
+\id{VerificarLiberacaoSaidaEQ} & pós: \id{VerificarLiberacaoSaidaAN} & {\ttfamily\footnotesize emergencia == ComandoEmergencia::\allowbreak{}Ativar || ( passagem == DeteccaoVeiculo::\allowbreak{}Presenca \&\& sessao->\allowbreak{}encontrada == true \&\& sessao->\allowbreak{}statusPagamento == StatusPagamento::\allowbreak{}PagoDentroTolerancia ) ? cmd == ComandoCancela::\allowbreak{}Abrir : cmd == ComandoCancela::\allowbreak{}Fechar} & 1.2.4, 1.2.6, 2.3 \\ \hline
+\id{RegistrarSaidaEQ} & pós: \id{RegistrarSaidaAN} & {\ttfamily\footnotesize saida->\allowbreak{}placa == placa \&\& ( emergenciaRS == ComandoEmergencia::\allowbreak{}Ativar || saida->\allowbreak{}horario <= sessaoRS->\allowbreak{}limiteSaida )} & 1.2.3, 1.2.4 \\ \hline
+\id{AtualizarOcupacaoEQ} & pós: \id{AtualizarOcupacaoAN} & {\ttfamily\footnotesize controle->\allowbreak{}vagasLivres >= 0 \&\& controle->\allowbreak{}lotado == ( controle->\allowbreak{}vagasLivres == 0 )} & 1.4.1, 1.4.3 \\ \hline
+\id{ConfiguracaoValidaEQ} & pré: \id{ValidarConfiguracaoAN} & {\ttfamily\footnotesize configCV->\allowbreak{}capacidade > 0 \&\& configCV->\allowbreak{}tarifaPorHora >= 0} & 1.1 \\ \hline
+\id{ValidarConfiguracaoEQ} & pós: \id{ValidarConfiguracaoAN} & {\ttfamily\footnotesize validada == config} & 1.1 \\ \hline
+\id{GerarEstatisticasEQ} & pós: \id{GerarEstatisticasAN} & {\ttfamily\footnotesize estatisticas->\allowbreak{}vagasLivres == ocupacao->\allowbreak{}vagasLivres \&\& estatisticas->\allowbreak{}entradasDia == ocupacao->\allowbreak{}entradasDia \&\& estatisticas->\allowbreak{}saidasDia == ocupacao->\allowbreak{}saidasDia \&\& estatisticas->\allowbreak{}taxaOcupacao == ocupacao->\allowbreak{}vagasOcupadas / ( ocupacao->\allowbreak{}vagasOcupadas + ocupacao->\allowbreak{}vagasLivres )} & 1.5 \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

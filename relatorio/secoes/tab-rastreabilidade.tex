@@ -1,0 +1,41 @@
+% GERADO por gerar-tabelas.py a partir de ../EstacionamentoSystem.sysadl. Nao editar a mao.
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.12\textwidth}|>{\raggedright\arraybackslash}p{0.40\textwidth}|>{\raggedright\arraybackslash}p{0.34\textwidth}|}
+\caption{Rastreabilidade entre requisitos e componentes}\\
+\hline
+\cabtab \cab{ID} & \cab{Requisito} & \cab{Satisfeito por} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{ID} & \cab{Requisito} & \cab{Satisfeito por} \\ \hline
+\endhead
+\hline
+\endfoot
+1.0 & \id{SistemaGestaoControleEstacionamento} & \id{SistemaEstacionamentoCP} \\ \hline
+1.1 & \id{ConfigurarEstacionamentoFR} & \id{ControladorAdministracaoCP} \\ \hline
+1.2 & \id{ControlarEntradaSaidaFR} & \id{ModuloEntradaCP}, \id{ModuloSaidaCP} \\ \hline
+1.2.1 & \id{RegistrarEntradaFR} & \id{ControladorEntradaCP} \\ \hline
+1.2.2 & \id{GerarTicketQRCodeFR} & \id{ControladorEntradaCP} \\ \hline
+1.2.3 & \id{RegistrarSaidaFR} & \id{ControladorSaidaCP} \\ \hline
+1.2.4 & \id{LiberarSaidaFR} & \id{ControladorSaidaCP} \\ \hline
+1.2.5 & \id{ControleFluxoCancelaFR} & \id{SensorPassagemCP} \\ \hline
+1.2.6 & \id{AcionarEmergenciaFR} & \id{PainelOperadorCP} \\ \hline
+1.3 & \id{ControlarPagamentoFR} & \id{ModuloPagamentoCP} \\ \hline
+1.3.1 & \id{CalculoTarifaFR} & \id{ControladorPagamentoCP} \\ \hline
+1.3.2 & \id{PagamentoQRCodeTotemFR} & \id{LeitorQRCodeCP} \\ \hline
+1.3.3 & \id{PagamentoPlacaTotemFR} & \id{InterfaceTotemCP} \\ \hline
+1.3.4 & \id{VisualizarPrecificacaoFR} & \id{InterfaceTotemCP} \\ \hline
+1.3.5 a 1.3.7 & \id{EmitirComprovanteFR}, \id{StatusPagamentoFR}, \id{CobrarExcedenteToleranciaFR} & \id{ControladorPagamentoCP} \\ \hline
+1.4 & \id{ControlarVagasFR} & \id{ModuloVagasCP} \\ \hline
+1.4.1 & \id{AtualizarVagasFR} & \id{GerenciadorVagasCP} \\ \hline
+1.4.2 & \id{ExibirVagasFR} & \id{PainelVagasCP} \\ \hline
+1.4.3 & \id{BloquearEntradaFR} & \id{ControladorEntradaCP} \\ \hline
+1.5 & \id{MonitorarOperacaoFR} & \id{ControladorAdministracaoCP} \\ \hline
+1.6 & \id{PersistirDadosFR} & \id{BancoDadosCP} \\ \hline
+2.1 & \id{DisponibilidadeNFR} & \id{SistemaEstacionamentoCP} \\ \hline
+2.2 & \id{DesempenhoNFR} & \id{ControladorEntradaCP}, \id{ControladorSaidaCP}, \id{BancoDadosCP} \\ \hline
+2.3 & \id{SegurancaNFR} & \id{ControladorSaidaCP}, \id{VerificarLiberacaoSaidaEQ} \\ \hline
+2.4 & \id{UsabilidadeNFR} & \id{InterfaceTotemCP} \\ \hline
+2.5 & \id{ModularidadeNFR} & \id{SistemaEstacionamentoCP} \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

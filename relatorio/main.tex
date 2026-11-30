@@ -1,0 +1,104 @@
+\documentclass[12pt,a4paper,oneside,brazil]{abntex2}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage[table]{xcolor}
+\usepackage{graphicx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{pmboxdraw}
+\usepackage{float}
+\usepackage{enumitem}
+\usepackage{titlesec}
+
+\setlist{nosep}
+\setlist[itemize]{topsep=0pt}
+\setlist[enumerate]{topsep=0pt}
+
+% Titulos como no original: negrito, sem caixa alta, sem quebra de pagina.
+\renewcommand{\thesection}{\arabic{section}}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection.}{0.4em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.4em}{}
+\titlespacing*{\section}{0pt}{1.5ex plus 1ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.5ex plus 1ex}{0.5ex}
+
+\setlength{\emergencystretch}{3em}
+\uchyph=0 % nao hifenizar identificadores PascalCase no texto
+\setlength{\parindent}{1.25cm}
+\hypersetup{hidelinks}
+\usepackage{caption}
+\captionsetup{justification=centering}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.3}
+
+% Identificadores do modelo: fonte normal, quebra permitida antes de maiuscula
+% e depois de ponto (colunas estreitas das tabelas).
+\ExplSyntaxOn
+\NewDocumentCommand{\id}{m}{
+  \tl_set:Nn \l_tmpa_tl {#1}
+  \regex_replace_all:nnN { ([a-z0-9])([A-Z]) } { \1\c{allowbreak}\2 } \l_tmpa_tl
+  \regex_replace_all:nnN { \. } { .\c{allowbreak} } \l_tmpa_tl
+  \tl_use:N \l_tmpa_tl
+}
+\ExplSyntaxOff
+
+\newcommand{\seta}{\ensuremath{\rightarrow}}
+\newcommand{\setas}{\ensuremath{\leftrightarrow}}
+\newcommand{\cab}[1]{\textbf{#1}}
+\newcommand{\grp}[2]{\multicolumn{#1}{|l|}{\cellcolor{black!8}\textbf{#2}}}
+\newcommand{\cabtab}{\rowcolor{black!18}}
+% Notas de rascunho em vermelho. Para desligar (versao final), troque a linha
+% ativa abaixo pela linha comentada logo depois (uma unica linha).
+\newcommand{\rascunho}[1]{\textcolor{red}{[RASCUNHO: #1]}}
+%\newcommand{\rascunho}[1]{}
+\newenvironment{tabelaabnt}{\begingroup\SingleSpacing\small}{\endgroup}
+
+\titulo{Arquitetura de software}
+\autor{Luis Eduardo Fernandes Cândido \and Paulo Roberto Fernandes Holanda}
+\local{Natal - RN}
+\data{Dezembro - 2026}
+
+\begin{document}
+
+\frenchspacing
+
+\thispagestyle{empty}
+\begingroup
+  \centering
+  \vspace*{1cm}
+  {\ABNTEXchapterfont\large UNIVERSIDADE FEDERAL DO RIO GRANDE DO NORTE\par}
+  \vspace{0.3cm}
+  {\ABNTEXchapterfont\large BACHARELADO EM ENGENHARIA DE SOFTWARE\par}
+  \vspace{7cm}
+  {\ABNTEXchapterfont\Large\textbf{Arquitetura de software}\par}
+  \vspace{4cm}
+  {\large Luis Eduardo Fernandes Cândido\par}
+  {\large Paulo Roberto Fernandes Holanda\par}
+  \vfill
+  {\large Natal - RN\par}
+  {\large Dezembro - 2026\par}
+  \vspace*{1cm}
+\endgroup
+\clearpage
+
+\pagestyle{simple}
+\pagenumbering{arabic}
+\setcounter{page}{2}
+
+{\SingleSpacing\tableofcontents*}
+\clearpage
+
+\input{secoes/01-introducao}
+\input{secoes/02-sistema}
+\input{secoes/03-pacotes}
+\input{secoes/04-banco}
+\input{secoes/05-ibd}
+\input{secoes/06-comportamental}
+\input{secoes/07-tolerancia}
+\input{secoes/08-decisoes}
+\input{secoes/09-consideracoes}
+
+\end{document}

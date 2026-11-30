@@ -1,0 +1,225 @@
+\section{Visão Interna (IBD)}
+
+A visão interna tem dois níveis. O IBD do sistema raiz mostra apenas os módulos e o banco de dados. Cada módulo tem seu próprio IBD, no qual as portas do módulo aparecem com o estereótipo \textless\kern0pt\textless proxy\textgreater\kern0pt\textgreater\ e as \textbf{delegações} (linhas tracejadas) ligam a porta de um componente interno à porta proxy correspondente. Assim, os componentes internos de um módulo não são vistos pelos demais, que se comunicam somente pelas portas do módulo.
+
+\subsection{IBD do Sistema (Nível 0)}
+
+O IBD de SistemaEstacionamentoCP liga os cinco módulos entre si e ao banco de dados. Os módulos não se conhecem por dentro: o módulo de vagas, por exemplo, só sabe que recebe InformacoesEntrada e InformacoesSaida.
+
+\begin{figure}[H]
+  \caption{IBD de SistemaEstacionamentoCP (nível 0)}
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/ibd-sistema.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.23\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|}
+\caption{Conexões do IBD de SistemaEstacionamentoCP}\\
+\hline
+\cabtab\cab{Conector} & \cab{Tipo} & \cab{Origem} & \cab{Destino} \\ \hline
+\endfirsthead
+\hline
+\cabtab\cab{Conector} & \cab{Tipo} & \cab{Origem} & \cab{Destino} \\ \hline
+\endhead
+\hline
+\endfoot
+\grp{4}{Entre módulos} \\* \hline
+\id{vagasParaEntrada} & \id{ControleVagasCN} & \id{vagas.ocupacaoVagas} & \id{entrada.vagasEntrada} \\ \hline
+\id{vagasParaAdm} & \id{ControleVagasCN} & \id{vagas.ocupacaoVagas} & \id{administracao.ocupacaoAdm} \\ \hline
+\id{entradaParaVagas} & \id{InformacoesEntradaCN} & \id{entrada.infoEntrada} & \id{vagas.entradasVagas} \\ \hline
+\id{saidaParaVagas} & \id{InformacoesSaidaCN} & \id{saida.infoSaida} & \id{vagas.saidasVagas} \\ \hline
+\id{emergenciaParaSaida} & \id{ComandoEmergenciaCN} & \id{administracao.emergenciaAdm} & \id{saida.emergenciaSaida} \\ \hline
+\id{configuracaoParaPagamento} & \id{ConfiguracaoEstacionamentoCN} & \id{administracao.configuracaoAdm} & \id{pagamento.configuracaoTotem} \\ \hline
+\grp{4}{Módulos \seta\ Banco de dados (gravação)} \\* \hline
+\id{entradaParaBD} & \id{TicketCN} & \id{entrada.novaSessao} & \id{bancoDados.novaSessaoDB} \\ \hline
+\id{pagamentoParaBD} & \id{RegistroPagamentoCN} & \id{pagamento.registroPagamento} & \id{bancoDados.pagamentoDB} \\ \hline
+\id{saidaParaBD} & \id{InformacoesSaidaCN} & \id{saida.infoSaida} & \id{bancoDados.saidaDB} \\ \hline
+\id{configuracaoParaBD} & \id{ConfiguracaoEstacionamentoCN} & \id{administracao.configuracaoAdm} & \id{bancoDados.configuracaoDB} \\ \hline
+\grp{4}{Módulos \setas\ Banco de dados (consulta)} \\* \hline
+\id{sessaoSaidaBD} & \id{ConsultaSessaoCN} & \id{saida.sessaoSaida} & \id{bancoDados.sessaoSaidaDB} \\ \hline
+\id{sessaoTotemBD} & \id{ConsultaSessaoCN} & \id{pagamento.sessaoTotem} & \id{bancoDados.sessaoTotemDB} \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}
+
+\subsection{Módulo de Entrada (ModuloEntradaCP)}
+
+Portas proxy: \id{vagasEntrada} (\id{ControleVagasIPT}), \id{infoEntrada} (\id{InformacoesEntradaOPT}) e \id{novaSessao} (\id{TicketOPT}).
+
+A câmera lê a placa e o sensor indica que há um veículo na cancela. O ControladorEntradaCP verifica a ocupação recebida do módulo de vagas e, se houver vaga, abre a cancela, gera o ticket com QR Code único, que é impresso e gravado no banco, e informa a entrada ao módulo de vagas.
+
+\begin{figure}[H]
+  \caption{IBD de ModuloEntradaCP}
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/ibd-entrada.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|}
+\caption{Conexões e delegações de ModuloEntradaCP}\\
+\hline
+\cabtab\cab{Ligação} & \cab{Origem} & \cab{Destino} \\ \hline
+\endfirsthead
+\hline
+\cabtab\cab{Ligação} & \cab{Origem} & \cab{Destino} \\ \hline
+\endhead
+\hline
+\endfoot
+\grp{3}{Conectores internos} \\* \hline
+\id{placaParaControleEntrada} & \id{cameraEntrada.placaLidaEntrada} & \id{controladorEntrada.placaEntrada} \\ \hline
+\id{passagemParaControleEntrada} & \id{sensorPassagemEntrada.passagemDetectadaEntrada} & \id{controladorEntrada.passagemEntrada} \\ \hline
+\id{abrirCancelaEntrada} & \id{controladorEntrada.comandoCancelaEntrada} & \id{cancelaEntrada.cmdCancelaEntrada} \\ \hline
+\id{ticketParaImpressora} & \id{controladorEntrada.ticketEmitido} & \id{impressoraTicket.ticketImpressao} \\ \hline
+\grp{3}{Delegações (porta interna \seta\ porta proxy)} \\* \hline
+delegação & \id{controladorEntrada.vagasDisponiveis} & \id{vagasEntrada} \\ \hline
+delegação & \id{controladorEntrada.entradaRegistrada} & \id{infoEntrada} \\ \hline
+delegação & \id{controladorEntrada.ticketEmitido} & \id{novaSessao} \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}
+
+\subsection{Módulo de Saída (ModuloSaidaCP)}
+
+Portas proxy: \id{sessaoSaida} (\id{ConsultaSessaoO2I}), \id{emergenciaSaida} (\id{ComandoEmergenciaIPT}) e \id{infoSaida} (\id{InformacoesSaidaOPT}).
+
+A câmera lê a placa e o ControladorSaidaCP consulta a sessão no banco. Se o pagamento estiver dentro da tolerância, ele abre a cancela; depois da passagem do veículo, registra a saída. Em emergência, a cancela é aberta independentemente do pagamento.
+
+\begin{figure}[H]
+  \caption{IBD de ModuloSaidaCP}
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/ibd-saida.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|}
+\caption{Conexões e delegações de ModuloSaidaCP}\\
+\hline
+\cabtab\cab{Ligação} & \cab{Origem} & \cab{Destino} \\ \hline
+\endfirsthead
+\hline
+\cabtab\cab{Ligação} & \cab{Origem} & \cab{Destino} \\ \hline
+\endhead
+\hline
+\endfoot
+\grp{3}{Conectores internos} \\* \hline
+\id{placaParaControleSaida} & \id{cameraSaida.placaLidaSaida} & \id{controladorSaida.placaSaida} \\ \hline
+\id{passagemParaControleSaida} & \id{sensorPassagemSaida.passagemDetectadaSaida} & \id{controladorSaida.passagemSaida} \\ \hline
+\id{abrirCancelaSaida} & \id{controladorSaida.comandoCancelaSaida} & \id{cancelaSaida.cmdCancelaSaida} \\ \hline
+\grp{3}{Delegações (porta interna \seta\ porta proxy)} \\* \hline
+delegação & \id{controladorSaida.consultaSessaoSaida} & \id{sessaoSaida} \\ \hline
+delegação & \id{controladorSaida.emergencia} & \id{emergenciaSaida} \\ \hline
+delegação & \id{controladorSaida.saidaRegistrada} & \id{infoSaida} \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}
+
+\subsection{Módulo de Pagamento (ModuloPagamentoCP)}
+
+Portas proxy: \id{sessaoTotem} (\id{ConsultaSessaoO2I}), \id{configuracaoTotem} (\id{ConfiguracaoEstacionamentoIPT}) e \id{registroPagamento} (\id{RegistroPagamentoOPT}).
+
+O usuário lê o QR Code ou digita a placa. O ControladorPagamentoCP consulta a sessão no banco, calcula o valor com a tarifa vigente recebida da administração e envia o resultado para a tela. O usuário paga com cartão ou Pix no próprio totem; a tela envia a confirmação e o controlador grava o pagamento no banco, com o limite de saída, e emite o comprovante.
+
+\begin{figure}[H]
+  \caption{IBD de ModuloPagamentoCP}
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/ibd-pagamento.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|}
+\caption{Conexões e delegações de ModuloPagamentoCP}\\
+\hline
+\cabtab\cab{Ligação} & \cab{Origem} & \cab{Destino} \\ \hline
+\endfirsthead
+\hline
+\cabtab\cab{Ligação} & \cab{Origem} & \cab{Destino} \\ \hline
+\endhead
+\hline
+\endfoot
+\grp{3}{Conectores internos} \\* \hline
+\id{qrParaControlePagamento} & \id{leitorQRTotem.qrLido} & \id{controladorPagamento.qrTotem} \\ \hline
+\id{placaParaControlePagamento} & \id{interfaceTotem.placaDigitada} & \id{controladorPagamento.placaTotem} \\ \hline
+\id{tarifaParaTela} & \id{controladorPagamento.tarifaCalculada} & \id{interfaceTotem.exibirTarifa} \\ \hline
+\id{confirmarPagamento} & \id{interfaceTotem.confirmacaoPagamento} & \id{controladorPagamento.pagamentoRealizado} \\ \hline
+\id{comprovanteParaTela} & \id{controladorPagamento.comprovanteEmitido} & \id{interfaceTotem.exibirComprovante} \\ \hline
+\grp{3}{Delegações (porta interna \seta\ porta proxy)} \\* \hline
+delegação & \id{controladorPagamento.consultaSessaoTotem} & \id{sessaoTotem} \\ \hline
+delegação & \id{controladorPagamento.configuracaoVigente} & \id{configuracaoTotem} \\ \hline
+delegação & \id{controladorPagamento.registroPagamentoEmitido} & \id{registroPagamento} \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}
+
+\subsection{Módulo de Vagas (ModuloVagasCP)}
+
+Portas proxy: \id{entradasVagas} (\id{InformacoesEntradaIPT}), \id{saidasVagas} (\id{InformacoesSaidaIPT}) e \id{ocupacaoVagas} (\id{ControleVagasOPT}).
+
+O GerenciadorVagasCP combina os sensores de vaga com os eventos de entrada e saída para calcular vagas livres e ocupadas e as entradas e saídas do dia. O resultado (ControleVagas) é exibido no painel e enviado aos módulos de entrada e de administração.
+
+\begin{figure}[H]
+  \caption{IBD de ModuloVagasCP}
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/ibd-vagas.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|}
+\caption{Conexões e delegações de ModuloVagasCP}\\
+\hline
+\cabtab\cab{Ligação} & \cab{Origem} & \cab{Destino} \\ \hline
+\endfirsthead
+\hline
+\cabtab\cab{Ligação} & \cab{Origem} & \cab{Destino} \\ \hline
+\endhead
+\hline
+\endfoot
+\grp{3}{Conectores internos} \\* \hline
+\id{sensorParaGerenciador} & \id{sensorVaga.statusVaga} & \id{gerenciadorVagas.deteccaoVaga} \\ \hline
+\id{ocupacaoParaPainel} & \id{gerenciadorVagas.ocupacao} & \id{painelVagas.exibirVagas} \\ \hline
+\grp{3}{Delegações (porta interna \seta\ porta proxy)} \\* \hline
+delegação & \id{gerenciadorVagas.entradaContabilizada} & \id{entradasVagas} \\ \hline
+delegação & \id{gerenciadorVagas.saidaContabilizada} & \id{saidasVagas} \\ \hline
+delegação & \id{gerenciadorVagas.ocupacao} & \id{ocupacaoVagas} \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}
+
+\subsection{Módulo de Administração (ModuloAdministracaoCP)}
+
+Portas proxy: \id{ocupacaoAdm} (\id{ControleVagasIPT}), \id{configuracaoAdm} (\id{ConfiguracaoEstacionamentoOPT}) e \id{emergenciaAdm} (\id{ComandoEmergenciaOPT}).
+
+O ControladorAdministracaoCP valida a configuração digitada pelo operador antes de enviá-la ao banco e ao módulo de pagamento, e gera as estatísticas a partir da ocupação recebida do módulo de vagas. O comando de emergência sai do painel do operador direto para a porta do módulo.
+
+\begin{figure}[H]
+  \caption{IBD de ModuloAdministracaoCP}
+  \centering
+  \includegraphics[width=\textwidth,height=0.45\textheight,keepaspectratio]{figuras/ibd-administracao.pdf}
+  \fonte{Elaborado pelos autores no SysADL Studio (2026).}
+\end{figure}
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|>{\raggedright\arraybackslash}p{0.33\textwidth}|}
+\caption{Conexões e delegações de ModuloAdministracaoCP}\\
+\hline
+\cabtab\cab{Ligação} & \cab{Origem} & \cab{Destino} \\ \hline
+\endfirsthead
+\hline
+\cabtab\cab{Ligação} & \cab{Origem} & \cab{Destino} \\ \hline
+\endhead
+\hline
+\endfoot
+\grp{3}{Conectores internos} \\* \hline
+\id{configParaControle} & \id{painelOperador.configuracaoDefinida} & \id{controladorAdministracao.configuracaoRecebida} \\ \hline
+\id{estatParaPainel} & \id{controladorAdministracao.estatisticasGeradas} & \id{painelOperador.exibirEstatisticas} \\ \hline
+\grp{3}{Delegações (porta interna \seta\ porta proxy)} \\* \hline
+delegação & \id{controladorAdministracao.ocupacaoMonitorada} & \id{ocupacaoAdm} \\ \hline
+delegação & \id{controladorAdministracao.configuracaoValidada} & \id{configuracaoAdm} \\ \hline
+delegação & \id{painelOperador.comandoEmergenciaOp} & \id{emergenciaAdm} \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

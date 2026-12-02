@@ -394,6 +394,29 @@ def estrutura():
     return nalt, len(novos)
 
 
+def faixas(v, itens):
+    """itens = [(nome, tipo ou None)]. Junta base2..baseN (N >= 3, todos presentes) em "base2 a baseN"; sem isso a
+    linha da raiz (cancelas 2 a 6) passa de uma pagina e o longtable corta o texto."""
+    por = {}
+    for n, t in itens:
+        m = re.fullmatch(r"(.*\D)(\d)", n)
+        if m and m.group(2) != "1":
+            por.setdefault((m.group(1), t), []).append((int(m.group(2)), n))
+    juntos, saida = set(), []
+    for n, t in itens:
+        suf = (": " + i(v, t)) if t else ""
+        m = re.fullmatch(r"(.*\D)(\d)", n)
+        chave = (m.group(1), t) if m and m.group(2) != "1" else None
+        g = por.get(chave, [])
+        if chave and [d for d, _ in sorted(g)] == list(range(2, 2 + len(g))) and len(g) >= 3:
+            if chave not in juntos:
+                juntos.add(chave)
+                saida.append(i(v, sorted(g)[0][1]) + " a " + i(v, sorted(g)[-1][1]) + suf)
+        else:
+            saida.append(i(v, n) + suf)
+    return saida
+
+
 def alterados():
     """Componentes que existem nas duas versoes e mudaram (portas, instancias, conectores, delegacoes)."""
     def pares(v, xs):
@@ -426,12 +449,12 @@ def alterados():
         cont["inst_rem"] += len(rem_i)
         dl = lambda v, xs: [i(v, x) + r" \seta{} " + i(v, y) for x, y in sorted(xs)]
         inst_rem = [i("e2", k) + ": " + i("e2", ia[k][0]) for k in rem_i]
-        inst_add = [i("fin", k) + ": " + i("fin", ib[k][0]) for k in add_i]
+        inst_add = faixas("fin", [(k, ib[k][0]) for k in add_i])
         inst_add += [i("fin", k) + " (portas usadas)" for k in mud_i]
         linhas.append([i("fin", n),
                        celula(pares("e2", pa - pb), pares("fin", pb - pa)),
                        celula(inst_rem, inst_add),
-                       celula([i("e2", x) for x in sorted(ca - cb)], [i("fin", x) for x in sorted(cb - ca)]),
+                       celula(faixas("e2", [(x, None) for x in sorted(ca - cb)]), faixas("fin", [(x, None) for x in sorted(cb - ca)])),
                        celula(dl("e2", da - db), dl("fin", db - da))])
     tabela("alterados.tex", "Componentes alterados da Entrega 2 para a versão final (portas, instâncias, conectores e delegações)",
            "tab:alterados", [0.15, 0.20, 0.22, 0.16, 0.18],
@@ -509,15 +532,26 @@ def comportamento():
 
 
 def cenarios():
-    assert len(CENARIOS) == 6
+    assert len(CENARIOS) == 8
     linhas = []
     for k, sc in enumerate(CENARIOS, 1):
         assert sc["name"].startswith("C%d " % k)
         inp = {ch.split(".", 1)[1]: v for ch, v in sc["inputs"].items()}
-        exp = {ch.split(".")[-1]: v for ch, v in sc["expected"].items()}
-        ent, sai = exp["cmdCancelaEntrada"], exp["cmdCancelaSaida"]
-        m = re.search(r"(?m)^C%d\s.*?(Abrir|Fechar) / (Abrir|Fechar)\s+Aprovado" % k, FINAL_TXT)
-        assert m and (m.group(1), m.group(2)) == (ent, sai), (k, m and m.groups(), ent, sai)
+        # comandos esperados por cancela (C7 e C8 tem 6 entradas e 6 saidas)
+        ents = [v for ch, v in sc["expected"].items() if ch.endswith("cmdCancelaEntrada")]
+        sais = [v for ch, v in sc["expected"].items() if ch.endswith("cmdCancelaSaida")]
+        multi = k >= 7
+        assert len(ents) == len(sais) == (6 if multi else 1) and len(sc["expected"]) == len(ents) + len(sais)
+        assert len(set(ents)) == len(set(sais)) == 1
+        ent, sai = ents[0], sais[0]
+        n = len(ents)
+        pref = "%d × " % n if multi else ""
+        if multi:  # o relatorio quebra a celula em duas linhas: "6 × Fechar / 6 ×" + "Abrir"
+            m2 = re.search(r"(?m)^C%d\s.*?%d × (Abrir|Fechar) / %d ×\s+Aprovado" % (k, n, n), FINAL_TXT)
+            assert m2 and m2.group(1) == ent and sai in ("Abrir", "Fechar"), (k, ent, sai)
+        else:
+            m = re.search(r"(?m)^C%d\s.*?(Abrir|Fechar) / (Abrir|Fechar)\s+Aprovado" % k, FINAL_TXT)
+            assert m and (m.group(1), m.group(2)) == (ent, sai), (k, m and m.groups(), ent, sai)
         vaga = inp["vagas.sensorVaga.statusVaga"]["status"]
         emer = inp["administracao.painelOperador.comandoEmergenciaOp"]
         ident = inp["pagamento.interfaceTotem.identificacaoSessao"]
@@ -527,10 +561,18 @@ def cenarios():
         sit = "%s no sensor de vaga; emergência %s; totem identifica por %s e recebe R\\$ %d; sessão na saída: %s" % (
             i("fin", vaga), i("fin", emer), i("fin", por), pago,
             i("fin", saida["statusPagamento"]) if saida["encontrada"] else "não encontrada")
+        if multi:
+            placas = sorted({v["valor"] for ch, v in inp.items() if ch.endswith("placaLidaEntrada")})
+            assert len(placas) == 6 and placas == sorted({v["valor"] for ch, v in inp.items() if ch.endswith("placaLidaSaida")}) \
+                or k == 8
+            inst = sorted({ch.split(".")[0] for ch in inp if ch.startswith(("entrada", "saida"))})
+            assert len(inst) == 12, inst
+            sit = "12 cancelas (%s a %s e %s a %s), placas %s a %s; " % (
+                i("fin", "entrada"), i("fin", "entrada6"), i("fin", "saida"), i("fin", "saida6"), placas[0], placas[-1]) + sit
         for x in (vaga, emer, saida["statusPagamento"], ent, sai):
             assert x in F["tokens"], x
         linhas.append([sc["name"],
-                       sit, "%s / %s" % (i("fin", ent), i("fin", sai)), "Aprovado"])
+                       sit, "%s%s / %s%s" % (pref, i("fin", ent), pref, i("fin", sai)), "Aprovado"])
     tabela("cenarios.tex", "Cenários de \\texttt{execution/scenarios.json} e resultado informado no relatório final (seção 9.1)",
            "tab:cenarios", [0.20, 0.42, 0.14, 0.11], ["Cenário", "Entradas que o definem", "Esperado (entrada / saída)", "Resultado"], linhas)
     return len(linhas)
@@ -582,6 +624,17 @@ def execucao():
     assert "emergencia" in F["executaveis"]["VerificarLiberacaoSaidaEX"]["corpo"]
     assert rf["1.2.6"]["sat"][1] == "EstacionamentoComportamento.VerificarLiberacaoSaidaEQ"
 
+    # (9) cancelas como instancias explicitas: 6 + 6, com apelidos de porta com sufixo e ligacoes proprias
+    raiz2, raizf = c2["SistemaEstacionamentoCP"], cf["SistemaEstacionamentoCP"]
+    assert [x[0] for x in raiz2["inst"] if x[1] in ("ModuloEntradaCP", "ModuloSaidaCP")] == ["entrada", "saida"]
+    ents = [x for x in raizf["inst"] if x[1] == "ModuloEntradaCP"]
+    sais = [x for x in raizf["inst"] if x[1] == "ModuloSaidaCP"]
+    assert [x[0] for x in ents] == ["entrada"] + ["entrada%d" % k for k in range(2, 7)]
+    assert [x[0] for x in sais] == ["saida"] + ["saida%d" % k for k in range(2, 7)]
+    assert ents[1][3] == ["vagasEntrada2", "infoEntrada2", "novaSessao2"] and sais[2][3][0] == "sessaoSaida3"
+    assert len(raiz2["conn"]) == 12 and len(raizf["conn"]) == 47
+    assert len(F["comps"]) == len(E2["comps"])
+
     linhas = [
         ["Ciclo Entrada $\\leftrightarrow$ Vagas",
          "Estrutura com ciclo: %s e %s ligavam os dois módulos nos dois sentidos; %s tinha as portas %s e %s e %s as contagens do dia."
@@ -621,6 +674,12 @@ def execucao():
          "Sem visão comportamental.",
          "Nenhuma das 15 ações trata só de emergência; a regra está em %s (parâmetro %s), que satisfaz %s."
          % (i("fin", "VerificarLiberacaoSaidaEQ"), i("fin", "emergencia"), rq("fin", "1.2.6"))],
+        ["Cancelas como instâncias explícitas",
+         "%s e %s, uma instância de cada, e %d conectores na raiz; sem cenário de várias cancelas." % (
+             i("e2", "entrada"), i("e2", "saida"), len(raiz2["conn"])),
+         "%s a %s e %s a %s, cada uma com apelidos de porta com sufixo (como %s e %s) e ligações próprias: %d conectores na raiz. O pagamento e os sensores seguem por cardinalidade."
+         % (i("fin", "entrada"), i("fin", "entrada6"), i("fin", "saida"), i("fin", "saida6"),
+            i("fin", "vagasEntrada2"), i("fin", "sessaoSaida3"), len(raizf["conn"]))],
     ]
     tabela("execucao.tex", "Alterações feitas a partir da execução (seção 9.2 do relatório final) e o que o modelo mostra",
            "tab:execucao", [0.17, 0.35, 0.35], ["Alteração", "Entrega 2", "Versão final"], linhas)
@@ -667,15 +726,20 @@ def aq():
                 m[n + "." + nome] = mu(mm)
         for p, mm in c["pmult"].items():
             m[n + "." + p] = mu(mm)
-    assert m["SistemaEstacionamentoCP.entrada"] == "1..6" and m["SistemaEstacionamentoCP.saida"] == "1..6"
+    # cancelas: 6 + 6 instancias explicitas, sem multiplicidade (o simulador ignora a cardinalidade)
+    sis = {x[0]: x for x in F["comps"]["SistemaEstacionamentoCP"]["inst"]}
+    for pre, tipo in (("entrada", "ModuloEntradaCP"), ("saida", "ModuloSaidaCP")):
+        nomes = [pre] + [pre + str(k) for k in range(2, 7)]
+        assert all(n in sis and sis[n][1] == tipo and not sis[n][2] for n in nomes), pre
+        assert all("SistemaEstacionamentoCP." + n not in m for n in nomes)
     assert m["SistemaEstacionamentoCP.pagamento"] == "1..4" and m["ModuloVagasCP.sensorVaga"] == "1..100"
     assert m["ModuloVagasCP.painelVagas"] == "1..6"
     sat = lambda num: il("fin", [curto(x) for x in rf[num]["sat"]])
     linhas = [
         [rq("fin", "2.6") + " " + i("fin", "EscalabilidadeNFR"),
-         "6 cancelas de entrada, 6 de saída, 4 totens e 100 vagas monitoradas, por cardinalidade (%d multiplicidades; Tabela \\ref{tab:mult}): %s, %s, %s, %s e %s."
-         % (len(m), i("fin", "entrada") + " [1..6]", i("fin", "saida") + " [1..6]", i("fin", "pagamento") + " [1..4]",
-            i("fin", "sensorVaga") + " [1..100]", i("fin", "painelVagas") + " [1..6]"), sat("2.6")],
+         "6 cancelas de entrada e 6 de saída como instâncias explícitas (%s a %s e %s a %s); 4 totens e 100 vagas monitoradas por cardinalidade (%d multiplicidades; Tabela \\ref{tab:mult}): %s, %s e %s."
+         % (i("fin", "entrada"), i("fin", "entrada6"), i("fin", "saida"), i("fin", "saida6"), len(m),
+            i("fin", "pagamento") + " [1..4]", i("fin", "sensorVaga") + " [1..100]", i("fin", "painelVagas") + " [1..6]"), sat("2.6")],
         [rq("fin", "2.7") + " " + i("fin", "ToleranciaFalhasNFR"),
          "Emergência: o operador abre as cancelas de saída (parâmetro %s de %s); falha na leitura do QR Code: a sessão é identificada pela placa (%s)."
          % (i("fin", "emergencia"), i("fin", "VerificarLiberacaoSaidaEQ"), i("fin", "IdentificarSessaoEQ")), sat("2.7")],
@@ -860,6 +924,8 @@ def main():
         "adm_proxy_e2": len(E2["comps"]["ModuloAdministracaoCP"]["portas"]), "adm_proxy_f": len(F["comps"]["ModuloAdministracaoCP"]["portas"]),
         "dt_alt": n_dt, "alt_comps": alt["comps"], "n_cen": n_cen, "n_exec_alt": n_exec,
         "paginasfinal": paginas(V / "final-relatorio.pdf"),
+        "raiz_inst_e2": len(E2["comps"]["SistemaEstacionamentoCP"]["inst"]), "raiz_inst_f": len(F["comps"]["SistemaEstacionamentoCP"]["inst"]),
+        "raiz_conn_e2": len(E2["comps"]["SistemaEstacionamentoCP"]["conn"]), "raiz_conn_f": len(F["comps"]["SistemaEstacionamentoCP"]["conn"]),
     }
     (SAIDA / "fatos.tex").write_text(CAB + "\n".join(
         r"\expandafter\def\csname fato@%s\endcsname{%s}" % (k, v) for k, v in fatos.items()) + "\n", encoding="utf-8")

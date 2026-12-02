@@ -14,7 +14,7 @@ window.MODELO = {
   "acoes": 15,
   "restricoes": 19,
   "executaveis": 15,
-  "cenarios": 6,
+  "cenarios": 8,
   "cEntrada": 6,
   "cSaida": 6,
   "cPagamento": 4,
@@ -110,6 +110,18 @@ window.MODELO = {
    "nome": "Saida sem pagamento bloqueada",
    "entrada": "Abrir",
    "saida": "Fechar"
+  },
+  {
+   "id": "C7",
+   "nome": "Pico de movimento - 6 cancelas",
+   "entrada": "Abrir",
+   "saida": "Abrir"
+  },
+  {
+   "id": "C8",
+   "nome": "Lotado no pico - 6 cancelas",
+   "entrada": "Fechar",
+   "saida": "Abrir"
   }
  ],
  "derivacoes": {

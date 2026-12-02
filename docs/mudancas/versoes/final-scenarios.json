@@ -85,7 +85,7 @@
               "tempoPermanencia": 3
             }
           },
-          "updatedAt": "2026-12-02T02:16:08.088Z",
+          "updatedAt": "2026-12-02T11:11:01.334Z",
           "expected": {
             "SistemaEstacionamentoCP.entrada.cancelaEntrada.cmdCancelaEntrada": "Abrir",
             "SistemaEstacionamentoCP.saida.cancelaSaida.cmdCancelaSaida": "Abrir"
@@ -530,16 +530,292 @@
             "SistemaEstacionamentoCP.entrada.cancelaEntrada.cmdCancelaEntrada": "Abrir",
             "SistemaEstacionamentoCP.saida.cancelaSaida.cmdCancelaSaida": "Fechar"
           }
+        },
+        {
+          "id": "sc-mx5i1c7a-6can",
+          "name": "C7 Pico de movimento - 6 cancelas",
+          "inputs": {
+            "SistemaEstacionamentoCP.entrada.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D21"
+            },
+            "SistemaEstacionamentoCP.entrada.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D21"
+            },
+            "SistemaEstacionamentoCP.saida.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.entrada2.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D22"
+            },
+            "SistemaEstacionamentoCP.entrada2.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida2.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D22"
+            },
+            "SistemaEstacionamentoCP.saida2.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.entrada3.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.entrada3.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida3.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.saida3.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.entrada4.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D24"
+            },
+            "SistemaEstacionamentoCP.entrada4.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida4.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D24"
+            },
+            "SistemaEstacionamentoCP.saida4.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.entrada5.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D25"
+            },
+            "SistemaEstacionamentoCP.entrada5.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida5.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D25"
+            },
+            "SistemaEstacionamentoCP.saida5.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.entrada6.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D26"
+            },
+            "SistemaEstacionamentoCP.entrada6.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida6.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D26"
+            },
+            "SistemaEstacionamentoCP.saida6.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.identificacaoSessao": {
+              "qrCode": {
+                "codigo": "QR-0001"
+              },
+              "placa": {
+                "valor": ""
+              }
+            },
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.confirmacaoPagamento": {
+              "ticketId": "T-0001",
+              "valor": 15
+            },
+            "SistemaEstacionamentoCP.vagas.sensorVaga.statusVaga": {
+              "id": "V001",
+              "status": "Ausente"
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.configuracaoDefinida": {
+              "capacidade": 100,
+              "tipoOperacao": "Publico",
+              "tarifaPorHora": 5,
+              "toleranciaPagamento": 15
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.comandoEmergenciaOp": "Desativar",
+            "SistemaEstacionamentoCP.bancoDados.sessaoTotemDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "NaoPago",
+              "valorPago": 0,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 3
+            },
+            "SistemaEstacionamentoCP.bancoDados.sessaoSaidaDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "PagoDentroTolerancia",
+              "valorPago": 15,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 3
+            }
+          },
+          "updatedAt": "2026-12-02T11:28:03.000Z",
+          "expected": {
+            "SistemaEstacionamentoCP.entrada.cancelaEntrada.cmdCancelaEntrada": "Abrir",
+            "SistemaEstacionamentoCP.saida.cancelaSaida.cmdCancelaSaida": "Abrir",
+            "SistemaEstacionamentoCP.entrada2.cancelaEntrada.cmdCancelaEntrada": "Abrir",
+            "SistemaEstacionamentoCP.saida2.cancelaSaida.cmdCancelaSaida": "Abrir",
+            "SistemaEstacionamentoCP.entrada3.cancelaEntrada.cmdCancelaEntrada": "Abrir",
+            "SistemaEstacionamentoCP.saida3.cancelaSaida.cmdCancelaSaida": "Abrir",
+            "SistemaEstacionamentoCP.entrada4.cancelaEntrada.cmdCancelaEntrada": "Abrir",
+            "SistemaEstacionamentoCP.saida4.cancelaSaida.cmdCancelaSaida": "Abrir",
+            "SistemaEstacionamentoCP.entrada5.cancelaEntrada.cmdCancelaEntrada": "Abrir",
+            "SistemaEstacionamentoCP.saida5.cancelaSaida.cmdCancelaSaida": "Abrir",
+            "SistemaEstacionamentoCP.entrada6.cancelaEntrada.cmdCancelaEntrada": "Abrir",
+            "SistemaEstacionamentoCP.saida6.cancelaSaida.cmdCancelaSaida": "Abrir"
+          }
+        },
+        {
+          "id": "sc-mx61zk97-9sp3",
+          "name": "C8 Lotado no pico - 6 cancelas",
+          "inputs": {
+            "SistemaEstacionamentoCP.entrada.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D21"
+            },
+            "SistemaEstacionamentoCP.entrada.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.entrada2.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D22"
+            },
+            "SistemaEstacionamentoCP.entrada2.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.entrada3.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.entrada3.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.entrada4.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D24"
+            },
+            "SistemaEstacionamentoCP.entrada4.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.entrada5.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D25"
+            },
+            "SistemaEstacionamentoCP.entrada5.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.entrada6.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D26"
+            },
+            "SistemaEstacionamentoCP.entrada6.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D21"
+            },
+            "SistemaEstacionamentoCP.saida.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.saida2.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D22"
+            },
+            "SistemaEstacionamentoCP.saida2.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.saida3.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.saida3.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.saida4.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D24"
+            },
+            "SistemaEstacionamentoCP.saida4.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.saida5.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D25"
+            },
+            "SistemaEstacionamentoCP.saida5.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.saida6.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D26"
+            },
+            "SistemaEstacionamentoCP.saida6.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.identificacaoSessao": {
+              "qrCode": {
+                "codigo": "QR-0001"
+              },
+              "placa": {
+                "valor": ""
+              }
+            },
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.confirmacaoPagamento": {
+              "ticketId": "T-0001",
+              "valor": 15
+            },
+            "SistemaEstacionamentoCP.vagas.sensorVaga.statusVaga": {
+              "id": "V001",
+              "status": "Presenca"
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.configuracaoDefinida": {
+              "capacidade": 100,
+              "tipoOperacao": "Publico",
+              "tarifaPorHora": 5,
+              "toleranciaPagamento": 15
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.comandoEmergenciaOp": "Desativar",
+            "SistemaEstacionamentoCP.bancoDados.sessaoTotemDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "NaoPago",
+              "valorPago": 0,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 3
+            },
+            "SistemaEstacionamentoCP.bancoDados.sessaoSaidaDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "PagoDentroTolerancia",
+              "valorPago": 15,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 3
+            }
+          },
+          "updatedAt": "2026-12-02T11:39:38.381Z",
+          "expected": {
+            "SistemaEstacionamentoCP.entrada.cancelaEntrada.cmdCancelaEntrada": "Fechar",
+            "SistemaEstacionamentoCP.saida.cancelaSaida.cmdCancelaSaida": "Abrir",
+            "SistemaEstacionamentoCP.entrada2.cancelaEntrada.cmdCancelaEntrada": "Fechar",
+            "SistemaEstacionamentoCP.saida2.cancelaSaida.cmdCancelaSaida": "Abrir",
+            "SistemaEstacionamentoCP.entrada3.cancelaEntrada.cmdCancelaEntrada": "Fechar",
+            "SistemaEstacionamentoCP.saida3.cancelaSaida.cmdCancelaSaida": "Abrir",
+            "SistemaEstacionamentoCP.entrada4.cancelaEntrada.cmdCancelaEntrada": "Fechar",
+            "SistemaEstacionamentoCP.saida4.cancelaSaida.cmdCancelaSaida": "Abrir",
+            "SistemaEstacionamentoCP.entrada5.cancelaEntrada.cmdCancelaEntrada": "Fechar",
+            "SistemaEstacionamentoCP.saida5.cancelaSaida.cmdCancelaSaida": "Abrir",
+            "SistemaEstacionamentoCP.entrada6.cancelaEntrada.cmdCancelaEntrada": "Fechar",
+            "SistemaEstacionamentoCP.saida6.cancelaSaida.cmdCancelaSaida": "Abrir"
+          }
         }
       ],
       "watched": [],
       "decimals": 2,
       "layout": {
         "SistemaEstacionamentoCP": {
-          "x": -1535,
-          "y": 347,
-          "w": 4926,
-          "h": 1056
+          "x": -9899,
+          "y": 1409,
+          "w": 7688,
+          "h": 1869
         },
         "SistemaEstacionamentoCP.entrada": {
           "x": 1258,
@@ -567,6 +843,136 @@
           "x": 470,
           "y": 114
         },
+        "SistemaEstacionamentoCP.entrada2": {
+          "x": 1258,
+          "y": 402,
+          "w": 1170,
+          "h": 318
+        },
+        "SistemaEstacionamentoCP.entrada2.cameraEntrada": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada2.sensorPassagemEntrada": {
+          "x": 170,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.entrada2.cancelaEntrada": {
+          "x": 770,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada2.impressoraTicket": {
+          "x": 770,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.entrada2.controladorEntrada": {
+          "x": 470,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada3": {
+          "x": 1258,
+          "y": 742,
+          "w": 1170,
+          "h": 318
+        },
+        "SistemaEstacionamentoCP.entrada3.cameraEntrada": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada3.sensorPassagemEntrada": {
+          "x": 170,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.entrada3.cancelaEntrada": {
+          "x": 770,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada3.impressoraTicket": {
+          "x": 770,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.entrada3.controladorEntrada": {
+          "x": 470,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada4": {
+          "x": 1258,
+          "y": 1082,
+          "w": 1170,
+          "h": 318
+        },
+        "SistemaEstacionamentoCP.entrada4.cameraEntrada": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada4.sensorPassagemEntrada": {
+          "x": 170,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.entrada4.cancelaEntrada": {
+          "x": 770,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada4.impressoraTicket": {
+          "x": 770,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.entrada4.controladorEntrada": {
+          "x": 470,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada5": {
+          "x": 2498,
+          "y": 62,
+          "w": 1170,
+          "h": 318
+        },
+        "SistemaEstacionamentoCP.entrada5.cameraEntrada": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada5.sensorPassagemEntrada": {
+          "x": 170,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.entrada5.cancelaEntrada": {
+          "x": 770,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada5.impressoraTicket": {
+          "x": 770,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.entrada5.controladorEntrada": {
+          "x": 470,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada6": {
+          "x": 2498,
+          "y": 402,
+          "w": 1170,
+          "h": 318
+        },
+        "SistemaEstacionamentoCP.entrada6.cameraEntrada": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada6.sensorPassagemEntrada": {
+          "x": 170,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.entrada6.cancelaEntrada": {
+          "x": 770,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada6.impressoraTicket": {
+          "x": 770,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.entrada6.controladorEntrada": {
+          "x": 470,
+          "y": 114
+        },
         "SistemaEstacionamentoCP.saida": {
           "x": 3738,
           "y": 62,
@@ -586,6 +992,116 @@
           "y": 114
         },
         "SistemaEstacionamentoCP.saida.controladorSaida": {
+          "x": 470,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida2": {
+          "x": 5278,
+          "y": 424,
+          "w": 1170,
+          "h": 340
+        },
+        "SistemaEstacionamentoCP.saida2.cameraSaida": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida2.sensorPassagemSaida": {
+          "x": 170,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.saida2.cancelaSaida": {
+          "x": 770,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida2.controladorSaida": {
+          "x": 470,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida3": {
+          "x": 5278,
+          "y": 786,
+          "w": 1170,
+          "h": 340
+        },
+        "SistemaEstacionamentoCP.saida3.cameraSaida": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida3.sensorPassagemSaida": {
+          "x": 170,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.saida3.cancelaSaida": {
+          "x": 770,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida3.controladorSaida": {
+          "x": 470,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida4": {
+          "x": 5304,
+          "y": 1233,
+          "w": 1170,
+          "h": 340
+        },
+        "SistemaEstacionamentoCP.saida4.cameraSaida": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida4.sensorPassagemSaida": {
+          "x": 170,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.saida4.cancelaSaida": {
+          "x": 770,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida4.controladorSaida": {
+          "x": 470,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida5": {
+          "x": 6518,
+          "y": 62,
+          "w": 1170,
+          "h": 340
+        },
+        "SistemaEstacionamentoCP.saida5.cameraSaida": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida5.sensorPassagemSaida": {
+          "x": 170,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.saida5.cancelaSaida": {
+          "x": 770,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida5.controladorSaida": {
+          "x": 470,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida6": {
+          "x": 6518,
+          "y": 424,
+          "w": 1170,
+          "h": 340
+        },
+        "SistemaEstacionamentoCP.saida6.cameraSaida": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida6.sensorPassagemSaida": {
+          "x": 170,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.saida6.cancelaSaida": {
+          "x": 770,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida6.controladorSaida": {
           "x": 470,
           "y": 114
         },

@@ -16,6 +16,8 @@ C3 Pagamento pela placa no totem & \idf{Ausente} no sensor de vaga; emergência 
 C4 Tolerancia expirada bloqueia saida e cobra excedente & \idf{Ausente} no sensor de vaga; emergência \idf{Desativar}; totem identifica por \idf{placa} e recebe R\$ 5; sessão na saída: \idf{PagoToleranciaExpirada} & \idf{Abrir} / \idf{Fechar} & Aprovado \\ \hline
 C5 Emergencia libera saida sem pagamento & \idf{Ausente} no sensor de vaga; emergência \idf{Ativar}; totem identifica por \idf{placa} e recebe R\$ 5; sessão na saída: não encontrada & \idf{Abrir} / \idf{Abrir} & Aprovado \\ \hline
 C6 Saida sem pagamento bloqueada & \idf{Ausente} no sensor de vaga; emergência \idf{Desativar}; totem identifica por \idf{placa} e recebe R\$ 5; sessão na saída: \idf{NaoPago} & \idf{Abrir} / \idf{Fechar} & Aprovado \\ \hline
+C7 Pico de movimento - 6 cancelas & 12 cancelas (\idf{entrada} a \idf{entrada6} e \idf{saida} a \idf{saida6}), placas ABC1D21 a ABC1D26; \idf{Ausente} no sensor de vaga; emergência \idf{Desativar}; totem identifica por \idf{qrCode} e recebe R\$ 15; sessão na saída: \idf{PagoDentroTolerancia} & 6 × \idf{Abrir} / 6 × \idf{Abrir} & Aprovado \\ \hline
+C8 Lotado no pico - 6 cancelas & 12 cancelas (\idf{entrada} a \idf{entrada6} e \idf{saida} a \idf{saida6}), placas ABC1D21 a ABC1D26; \idf{Presenca} no sensor de vaga; emergência \idf{Desativar}; totem identifica por \idf{qrCode} e recebe R\$ 15; sessão na saída: \idf{PagoDentroTolerancia} & 6 × \idf{Fechar} / 6 × \idf{Abrir} & Aprovado \\ \hline
 \end{longtable}
 \end{tabelaabnt}
 \fonte{Elaborado pelos autores (2026).}

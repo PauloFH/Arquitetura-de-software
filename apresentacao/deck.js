@@ -21,7 +21,7 @@
   });
   $$('[data-cen]').forEach(tr => {
     const c = (M.cenarios || []).find(x => x.id === tr.dataset.cen);
-    $('.esp', tr).textContent = c ? `${c.entrada} / ${c.saida}` : '?';
+    $('.esp', tr).textContent = c ? `${c.entrada} / ${c.saida}${tr.dataset.mult ? ' ' + tr.dataset.mult : ''}` : '?';
   });
 
   // quebra a equacao so em operadores logicos/aritmeticos; o texto e o do modelo

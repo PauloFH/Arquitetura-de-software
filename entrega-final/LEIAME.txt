@@ -1,48 +1,34 @@
 ARQUITETURA DE SOFTWARE - SISTEMA DE CONTROLE DE ESTACIONAMENTO (ENTREGA FINAL)
 UFRN - Bacharelado em Engenharia de Software - Dezembro de 2026
-Autores: Luis Eduardo Fernandes Cândido e Paulo Roberto Fernandes Holanda
+Autores: Luis Eduardo Fernandes Candido e Paulo Roberto Fernandes Holanda
 
 CONTEUDO DA PASTA
 -----------------
-Relatorio_Arquitetura_Estacionamento.docx
-    Relatorio final (editavel no Word). Os quadros "[Inserir aqui a imagem
-    exportada do SysADL Studio]" devem receber as imagens dos diagramas.
-
-Relatorio_Arquitetura_Estacionamento.pdf
-    Mesmo relatorio em PDF (30 paginas).
+relatorio_final.pdf
+    Relatorio final em PDF (36 paginas).
 
 EstacionamentoSystemRevisado.sysadl
     Codigo SysADL final do modelo: tipos, portas, conectores, componentes,
     modulos, visao comportamental (6 atividades, 15 acoes, 19 restricoes),
-    visao de execucao (15 executaveis), requisitos e alocacoes.
+    visao de execucao (15 executaveis), requisitos e alocacoes. As 6 cancelas de
+    entrada e as 6 de saida sao instancias explicitas no sistema raiz.
 
-execution/scenarios.json e diagrams/
-    Cenarios de teste e diagramas usados quando a pasta EstacionamentoShopping2 e
-    importada no SysADL Studio (os diagramas sao gerados pelo proprio Studio).
+execution/scenarios.json
+    8 cenarios de teste com saidas esperadas (C1 a C8), para o SysADL Studio Web.
 
-sysadl_studio_projeto/
-    Copia do projeto pronta para o SysADL Studio Web
-    (https://sysadl.imd.ufrn.br/sysadlstudio-web/):
-      EstacionamentoShopping.sysadl   mesmo codigo do arquivo acima
-      execution/scenarios.json        6 cenarios de teste com saidas esperadas
+imagens/
+    Diagramas exportados do SysADL Studio, usados no relatorio e nos slides.
 
 COMO EXECUTAR NO SYSADL STUDIO WEB
 ----------------------------------
-1. Abrir o site e entrar (Sign in) ou usar "Use without an account".
-2. Na tela inicial, "Import a folder" > "Choose folder..." e escolher a propria
-   pasta EstacionamentoShopping2 (ela ja tem execution/scenarios.json para o arquivo
-   EstacionamentoSystemRevisado.sysadl). Tambem funciona escolher a subpasta
-   sysadl_studio_projeto, que traz o mesmo modelo com o nome
-   EstacionamentoShopping.sysadl.
-   - Funciona no Chrome ou no Edge (usa a File System Access API; Firefox e
-     Safari nao tem esse recurso).
-   - O Studio trabalha direto na pasta: le o .sysadl e o execution/scenarios.json
-     e grava ali o project.json, os diagramas e os cenarios editados. Para manter
-     a entrega intacta, importe uma copia da pasta.
-   (Alternativa: criar um projeto novo e colar o conteudo do .sysadl no editor;
-   nesse caso os 6 cenarios precisam ser recriados na aba Run.)
+1. Abrir https://sysadl.imd.ufrn.br/sysadlstudio-web/ (Chrome ou Edge) e entrar
+   (Sign in) ou usar "Use without an account".
+2. Criar uma pasta de projeto com uma copia de EstacionamentoSystemRevisado.sysadl e
+   de execution/scenarios.json (mesma estrutura desta pasta) e usar "Import a folder"
+   > "Choose folder...". O Studio grava na pasta importada o project.json, os
+   diagramas e os cenarios editados; por isso importe uma copia.
 3. Aba "Run" > "Open the execution view" > "Build".
-4. "Validate all scenarios": resultado esperado 6 aprovados, 0 reprovados.
+4. "Validate all scenarios": resultado esperado 8 aprovados, 0 reprovados.
 
 CENARIOS DE TESTE
 -----------------
@@ -52,3 +38,17 @@ C3 Pagamento pela placa no totem             entrada Abrir / saida Abrir
 C4 Tolerancia expirada (cobra excedente)     entrada Abrir / saida Fechar
 C5 Emergencia libera saida sem pagamento     entrada Abrir / saida Abrir
 C6 Saida sem pagamento bloqueada             entrada Abrir / saida Fechar
+C7 Pico de movimento - 6 cancelas            12 cancelas: 6 entradas Abrir / 6 saidas Abrir
+C8 Lotado no pico - 6 cancelas               6 entradas Fechar / 6 saidas Abrir
+
+Observacoes sobre C7 e C8 (limitacoes conhecidas):
+ - As 6 cancelas de entrada e as 6 de saida sao instancias explicitas
+   (entrada, entrada2..entrada6; saida, saida2..saida6), porque o simulador cria
+   uma instancia por uso de componente e ignora a cardinalidade [1,6].
+ - O id da cancela vem de datastores de valor fixo: as 6 instancias tem o mesmo id.
+ - Ha uma unica entrada de sessao do banco (sessaoSaidaDB) para as 6 saidas: no C7
+   as 6 saidas abrem com a mesma sessao (T-0001, placa ABC1D23), enquanto as
+   cameras leem ABC1D21 a ABC1D26.
+ - A lotacao vem dos sensores de vaga; no simulador ha 1 sensor, entao "Presenca"
+   nele significa todas as vagas (1 de 1) ocupadas. A capacidade 100 configurada nao
+   entra nesse calculo (o C8 nao mostra 100 vagas ocupadas).

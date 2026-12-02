@@ -18,6 +18,7 @@ Ocupação sem acumular & Sem visão comportamental (a ocupação vinha de conta
 Horários e tempo de permanência & \idb{SessaoEstacionamento} sem tempo de permanência; \idb{RegistroPagamento} sem tolerância. & \idf{SessaoEstacionamento} ganhou \idf{tempoPermanencia} e \idf{RegistroPagamento} ganhou \idf{tolerancia}; \idf{CalcularTarifaEX} usa o tempo da sessão. \\ \hline
 Executáveis compatíveis com a ferramenta & Sem visão de execução. & Nenhum dos 15 executáveis usa \texttt{new}; os valores são declarados com \texttt{let}. \\ \hline
 Emergência simplificada & Sem visão comportamental. & Nenhuma das 15 ações trata só de emergência; a regra está em \idf{VerificarLiberacaoSaidaEQ} (parâmetro \idf{emergencia}), que satisfaz \rqf{1.2.6}. \\ \hline
+Cancelas como instâncias explícitas & \idb{entrada} e \idb{saida}, uma instância de cada, e 12 conectores na raiz; sem cenário de várias cancelas. & \idf{entrada} a \idf{entrada6} e \idf{saida} a \idf{saida6}, cada uma com apelidos de porta com sufixo (como \idf{vagasEntrada2} e \idf{sessaoSaida3}) e ligações próprias: 47 conectores na raiz. O pagamento e os sensores seguem por cardinalidade. \\ \hline
 \end{longtable}
 \end{tabelaabnt}
 \fonte{Elaborado pelos autores (2026).}

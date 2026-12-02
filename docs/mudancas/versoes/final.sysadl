@@ -15,8 +15,8 @@ Model SysADLModel ;
 //
 //  Hierarquia (com cardinalidades do shopping):
 //    SistemaEstacionamentoCP (raiz, sem portas)
-//      |- entrada       : ModuloEntradaCP       [1,6]  (6 cancelas de entrada)
-//      |- saida         : ModuloSaidaCP         [1,6]  (6 cancelas de saida)
+//      |- entrada..entrada6 : ModuloEntradaCP          (6 cancelas de entrada, instancias explicitas)
+//      |- saida..saida6     : ModuloSaidaCP            (6 cancelas de saida, instancias explicitas)
 //      |- pagamento     : ModuloPagamentoCP     [1,4]  (4 totens)
 //      |- vagas         : ModuloVagasCP                (100 sensores de vaga)
 //      |- administracao : ModuloAdministracaoCP
@@ -25,8 +25,10 @@ Model SysADLModel ;
 //  Regra geral: cada modulo tem dispositivos (boundary) que so captam
 //  ou atuam, e controladores que tomam as decisoes do modulo.
 //  Como cada modulo de entrada/saida encapsula uma cancela COMPLETA
-//  (camera + sensor + cancela + controlador), escalar o shopping e so
-//  aumentar a cardinalidade do modulo e das portas que recebem dele.
+//  (camera + sensor + cancela + controlador), as 6 cancelas de entrada e as 6
+//  de saida sao instancias EXPLICITAS na configuracao do sistema (a simulacao
+//  ignora a cardinalidade); totens e vagas seguem por cardinalidade
+//  (pagamento [1,4], sensorVaga [1,100]), bem como as portas que recebem deles.
 //
 //  MUDANCAS EM RELACAO A VERSAO ANTERIOR (EstacionamentoSystem.sysadl):
 //   [E1] Escala de shopping: entrada [1,6], saida [1,6], pagamento [1,4],
@@ -60,8 +62,7 @@ Model SysADLModel ;
 
 
 package SysADL.types {
-
-    // Tipos primitivos
+// Tipos primitivos
 // sysadl-studio:structural:SysADL_types:valuetype:Int
 value type Int {}
 // sysadl-studio:structural:SysADL_types:valuetype:Boolean
@@ -222,9 +223,9 @@ datatype Comprovante {
 
 
 package EstacionamentoPorts {
-    import SysADL.types ;
+    import SysADL.types;
 
-    // =================== PORTAS SIMPLES (IPT = entrada, OPT = saida) ===================
+// =================== PORTAS SIMPLES (IPT = entrada, OPT = saida) ===================
 
 // sysadl-studio:structural:EstacionamentoPorts:port:PlacaIPT
 port def PlacaIPT {
@@ -396,10 +397,10 @@ port def ConsultaSessaoI2O {
 
 
 package EstacionamentoConnectors {
-    import SysADL.types ;
-    import EstacionamentoPorts ;
+    import SysADL.types;
+    import EstacionamentoPorts;
 
-    // =================== CONECTORES SIMPLES ===================
+// =================== CONECTORES SIMPLES ===================
 
 // sysadl-studio:structural:EstacionamentoConnectors:connector:PlacaCN
 connector def PlacaCN {
@@ -574,10 +575,10 @@ connector def ConsultaSessaoCN {
 //  COMPONENTES SIMPLES
 // =====================================================================
 package EstacionamentoComponents {
-    import SysADL.types ;
-    import EstacionamentoPorts ;
+    import SysADL.types;
+    import EstacionamentoPorts;
 
-    // ---------------- Dispositivos fisicos (boundary) ----------------
+// ---------------- Dispositivos fisicos (boundary) ----------------
     // Apenas captam dados ou executam comandos; nao tomam decisoes.
 
     // Camera de leitura de placa (usada em cada cancela de entrada e de saida)
@@ -735,12 +736,12 @@ component def MonitorOperacaoCP {
 //  ligadas aos componentes internos por delegations.
 // =====================================================================
 package EstacionamentoModulos {
-    import SysADL.types ;
-    import EstacionamentoPorts ;
-    import EstacionamentoConnectors ;
-    import EstacionamentoComponents ;
+    import SysADL.types;
+    import EstacionamentoPorts;
+    import EstacionamentoConnectors;
+    import EstacionamentoComponents;
 
-    // ---------------- MODULO DE ENTRADA (uma cancela de entrada completa) ----------------
+// ---------------- MODULO DE ENTRADA (uma cancela de entrada completa) ----------------
 // sysadl-studio:structural:EstacionamentoModulos:component:ModuloEntradaCP
 component def ModuloEntradaCP {
     ports:
@@ -896,17 +897,54 @@ component def ModuloAdministracaoCP {
 
     // ---------------- SISTEMA RAIZ (nivel 0, sem portas) ----------------
     // [E1] Shopping de grande porte: 6 cancelas de entrada, 6 de saida e 4 totens.
-    //      Cada instancia de modulo e uma cancela/totem completo; os conectores
-    //      abaixo valem para todas as instancias (como RoomAccessCP [1,80] no hotel).
+    //      Cada instancia de modulo e uma cancela/totem completo.
+    // [E3] As 6 cancelas de entrada (entrada, entrada2..6) e as 6 de saida
+    //      (saida, saida2..6) sao instancias EXPLICITAS, para a simulacao mostrar
+    //      as 12 operando (ela cria uma instancia por uso de componente e ignora
+    //      a cardinalidade). Os totens seguem por cardinalidade (pagamento [1,4]).
+    //      Cada instancia tem seus proprios apelidos de porta (sufixo 2..6) e
+    //      suas proprias ligacoes (conectores com o mesmo sufixo).
+    //      Limitacao conhecida: o id da cancela vem do datastore idCancelaEntrada /
+    //      idCancelaSaida, de valor fixo na atividade; as 6 instancias tem o mesmo id.
 // sysadl-studio:structural:EstacionamentoModulos:component:SistemaEstacionamentoCP
 component def SistemaEstacionamentoCP {
     configuration {
         components:
-        entrada : ModuloEntradaCP [1,6] {
+        entrada : ModuloEntradaCP {
             using ports: vagasEntrada : ControleVagasIPT; infoEntrada : InformacoesEntradaOPT; novaSessao : TicketOPT;
         }
-        saida : ModuloSaidaCP [1,6] {
+        entrada2 : ModuloEntradaCP {
+            using ports: vagasEntrada2 : ControleVagasIPT; infoEntrada2 : InformacoesEntradaOPT; novaSessao2 : TicketOPT;
+        }
+        entrada3 : ModuloEntradaCP {
+            using ports: vagasEntrada3 : ControleVagasIPT; infoEntrada3 : InformacoesEntradaOPT; novaSessao3 : TicketOPT;
+        }
+        entrada4 : ModuloEntradaCP {
+            using ports: vagasEntrada4 : ControleVagasIPT; infoEntrada4 : InformacoesEntradaOPT; novaSessao4 : TicketOPT;
+        }
+        entrada5 : ModuloEntradaCP {
+            using ports: vagasEntrada5 : ControleVagasIPT; infoEntrada5 : InformacoesEntradaOPT; novaSessao5 : TicketOPT;
+        }
+        entrada6 : ModuloEntradaCP {
+            using ports: vagasEntrada6 : ControleVagasIPT; infoEntrada6 : InformacoesEntradaOPT; novaSessao6 : TicketOPT;
+        }
+        saida : ModuloSaidaCP {
             using ports: sessaoSaida : ConsultaSessaoO2I; emergenciaSaida : ComandoEmergenciaIPT; infoSaida : InformacoesSaidaOPT;
+        }
+        saida2 : ModuloSaidaCP {
+            using ports: sessaoSaida2 : ConsultaSessaoO2I; emergenciaSaida2 : ComandoEmergenciaIPT; infoSaida2 : InformacoesSaidaOPT;
+        }
+        saida3 : ModuloSaidaCP {
+            using ports: sessaoSaida3 : ConsultaSessaoO2I; emergenciaSaida3 : ComandoEmergenciaIPT; infoSaida3 : InformacoesSaidaOPT;
+        }
+        saida4 : ModuloSaidaCP {
+            using ports: sessaoSaida4 : ConsultaSessaoO2I; emergenciaSaida4 : ComandoEmergenciaIPT; infoSaida4 : InformacoesSaidaOPT;
+        }
+        saida5 : ModuloSaidaCP {
+            using ports: sessaoSaida5 : ConsultaSessaoO2I; emergenciaSaida5 : ComandoEmergenciaIPT; infoSaida5 : InformacoesSaidaOPT;
+        }
+        saida6 : ModuloSaidaCP {
+            using ports: sessaoSaida6 : ConsultaSessaoO2I; emergenciaSaida6 : ComandoEmergenciaIPT; infoSaida6 : InformacoesSaidaOPT;
         }
         pagamento : ModuloPagamentoCP [1,4] {
             using ports: sessaoTotem : ConsultaSessaoO2I; configuracaoTotem : ConfiguracaoEstacionamentoIPT; registroPagamento : RegistroPagamentoOPT;
@@ -933,6 +971,43 @@ component def SistemaEstacionamentoCP {
         configuracaoParaBD : ConfiguracaoEstacionamentoCN bindings configuracaoAdm = configuracaoDB;
         sessaoSaidaBD : ConsultaSessaoCN bindings sessaoSaida = sessaoSaidaDB;
         sessaoTotemBD : ConsultaSessaoCN bindings sessaoTotem = sessaoTotemDB;
+        // Cancelas 2 a 6 (entrada2..6 / saida2..6): mesmas ligacoes das cancelas 1, com
+        // apelidos de porta unicos por instancia (sufixo = numero da cancela).
+        vagasParaEntrada2 : ControleVagasCN bindings ocupacaoVagas = vagasEntrada2;
+        entradaParaAdm2 : InformacoesEntradaCN bindings infoEntrada2 = entradasAdm;
+        saidaParaAdm2 : InformacoesSaidaCN bindings infoSaida2 = saidasAdm;
+        emergenciaParaSaida2 : ComandoEmergenciaCN bindings emergenciaAdm = emergenciaSaida2;
+        entradaParaBD2 : TicketCN bindings novaSessao2 = novaSessaoDB;
+        saidaParaBD2 : InformacoesSaidaCN bindings infoSaida2 = saidaDB;
+        sessaoSaidaBD2 : ConsultaSessaoCN bindings sessaoSaida2 = sessaoSaidaDB;
+        vagasParaEntrada3 : ControleVagasCN bindings ocupacaoVagas = vagasEntrada3;
+        entradaParaAdm3 : InformacoesEntradaCN bindings infoEntrada3 = entradasAdm;
+        saidaParaAdm3 : InformacoesSaidaCN bindings infoSaida3 = saidasAdm;
+        emergenciaParaSaida3 : ComandoEmergenciaCN bindings emergenciaAdm = emergenciaSaida3;
+        entradaParaBD3 : TicketCN bindings novaSessao3 = novaSessaoDB;
+        saidaParaBD3 : InformacoesSaidaCN bindings infoSaida3 = saidaDB;
+        sessaoSaidaBD3 : ConsultaSessaoCN bindings sessaoSaida3 = sessaoSaidaDB;
+        vagasParaEntrada4 : ControleVagasCN bindings ocupacaoVagas = vagasEntrada4;
+        entradaParaAdm4 : InformacoesEntradaCN bindings infoEntrada4 = entradasAdm;
+        saidaParaAdm4 : InformacoesSaidaCN bindings infoSaida4 = saidasAdm;
+        emergenciaParaSaida4 : ComandoEmergenciaCN bindings emergenciaAdm = emergenciaSaida4;
+        entradaParaBD4 : TicketCN bindings novaSessao4 = novaSessaoDB;
+        saidaParaBD4 : InformacoesSaidaCN bindings infoSaida4 = saidaDB;
+        sessaoSaidaBD4 : ConsultaSessaoCN bindings sessaoSaida4 = sessaoSaidaDB;
+        vagasParaEntrada5 : ControleVagasCN bindings ocupacaoVagas = vagasEntrada5;
+        entradaParaAdm5 : InformacoesEntradaCN bindings infoEntrada5 = entradasAdm;
+        saidaParaAdm5 : InformacoesSaidaCN bindings infoSaida5 = saidasAdm;
+        emergenciaParaSaida5 : ComandoEmergenciaCN bindings emergenciaAdm = emergenciaSaida5;
+        entradaParaBD5 : TicketCN bindings novaSessao5 = novaSessaoDB;
+        saidaParaBD5 : InformacoesSaidaCN bindings infoSaida5 = saidaDB;
+        sessaoSaidaBD5 : ConsultaSessaoCN bindings sessaoSaida5 = sessaoSaidaDB;
+        vagasParaEntrada6 : ControleVagasCN bindings ocupacaoVagas = vagasEntrada6;
+        entradaParaAdm6 : InformacoesEntradaCN bindings infoEntrada6 = entradasAdm;
+        saidaParaAdm6 : InformacoesSaidaCN bindings infoSaida6 = saidasAdm;
+        emergenciaParaSaida6 : ComandoEmergenciaCN bindings emergenciaAdm = emergenciaSaida6;
+        entradaParaBD6 : TicketCN bindings novaSessao6 = novaSessaoDB;
+        saidaParaBD6 : InformacoesSaidaCN bindings infoSaida6 = saidaDB;
+        sessaoSaidaBD6 : ConsultaSessaoCN bindings sessaoSaida6 = sessaoSaidaDB;
     }
 }
 }
@@ -951,9 +1026,9 @@ component def SistemaEstacionamentoCP {
 //  dados de que realmente precisa ([S1], [S2], [S3]).
 // =====================================================================
 package EstacionamentoComportamento {
-    import SysADL.types ;
+    import SysADL.types;
 
-    // ---------------------------------------------------------------
+// ---------------------------------------------------------------
     //  Entrada (ControladorEntradaCP)
     // ---------------------------------------------------------------
 // sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:activity:EntradaAC
@@ -1673,7 +1748,7 @@ Requirement QualidadeNFR ( 2.0 ) {
 	}
 
 	Requirement EscalabilidadeNFR ( 2.6 ) {
-		text = "O sistema deve suportar um shopping de grande porte, com pelo menos 6 cancelas de entrada, 6 cancelas de saída, 4 totens de pagamento e 100 vagas monitoradas; novas cancelas ou totens são adicionados aumentando a cardinalidade dos módulos, sem alterar a arquitetura"
+		text = "O sistema deve suportar um shopping de grande porte, com pelo menos 6 cancelas de entrada, 6 cancelas de saída, 4 totens de pagamento e 100 vagas monitoradas; as 6 cancelas de entrada e as 6 de saída são instâncias explícitas dos módulos de entrada e de saída; os totens e as vagas escalam pela cardinalidade, sem alterar a arquitetura dos módulos"
 		satisfied by EstacionamentoModulos.SistemaEstacionamentoCP , EstacionamentoModulos.ModuloVagasCP ;
 	}
 

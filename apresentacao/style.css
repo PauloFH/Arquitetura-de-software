@@ -228,3 +228,12 @@ body.on-dark #hud-n{color:#CFD8E1;background:rgba(13,24,36,.7)}
 .zoom-hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);margin:0;font-size:20px;color:#CFD8E1;background:rgba(13,24,36,.8);padding:4px 14px;border-radius:4px}
 
 @media (prefers-reduced-motion:reduce){.state{transition:none}}
+
+/* slide 7 (IBD denso, quase quadrado) e slide 13 com 8 cenarios */
+.ibd{gap:56px;align-items:flex-start}
+.ibd .side{flex:1;min-width:0}
+.ibd ul.side li{font-size:31px;margin-bottom:26px}
+.val table.cen td{padding:9px 10px}
+.val table.cen small{font-size:21px;margin-top:2px}
+.val table.cen td b{font-size:30px}
+.val .total{margin-top:14px;font-size:46px}

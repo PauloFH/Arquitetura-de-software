@@ -32,6 +32,9 @@ modulos = [n for b, n in comps if not b and n.startswith("Modulo")]
 
 # ---- cardinalidades das instancias (nome : Tipo [1,N] { ... })
 card = {n: int(c) for n, c in re.findall(r"^\s*(\w+)\s*:\s*\w+\s*\[1,(\d+)\]\s*\{", src, re.M)}
+# cancelas: instancias EXPLICITAS no SistemaEstacionamentoCP (entrada, entrada2..6 / saida, saida2..6), nao cardinalidade
+card["entrada"] = len(re.findall(r"^\s*entrada\d*\s*:\s*ModuloEntradaCP\s*\{", src, re.M))
+card["saida"] = len(re.findall(r"^\s*saida\d*\s*:\s*ModuloSaidaCP\s*\{", src, re.M))
 
 # ---- alocacao atividade -> controlador -> modulo
 aloc = re.findall(r"^\s*activity\s+(\w+)\s+to\s+(\w+)", src, re.M)
@@ -76,12 +79,12 @@ contagens = {
 }
 
 # ---- conferencia com o relatorio final (relatorio_final.pdf)
-esperado = dict(reqTotal=31, atividades=6, acoes=15, restricoes=19, executaveis=15, cenarios=6,
+esperado = dict(reqTotal=31, atividades=6, acoes=15, restricoes=19, executaveis=15, cenarios=8,
                 cEntrada=6, cSaida=6, cPagamento=4, cSensorVaga=100)
 for k, v in esperado.items():
     assert contagens[k] == v, (k, contagens[k], v)
 assert len(alocacoes) == 6 and alocacoes[-1] == {"atividade": "MonitorOperacaoAC", "controlador": "MonitorOperacaoCP", "modulo": "ModuloAdministracaoCP"}, alocacoes
-assert [(c["entrada"], c["saida"]) for c in cenarios] == [("Abrir", "Abrir"), ("Fechar", "Abrir"), ("Abrir", "Abrir"), ("Abrir", "Fechar"), ("Abrir", "Abrir"), ("Abrir", "Fechar")]
+assert [(c["entrada"], c["saida"]) for c in cenarios] == [("Abrir", "Abrir"), ("Fechar", "Abrir"), ("Abrir", "Abrir"), ("Abrir", "Fechar"), ("Abrir", "Abrir"), ("Abrir", "Fechar"), ("Abrir", "Abrir"), ("Fechar", "Abrir")]
 assert derivacoes == {"ExibirVagasFR": ["AtualizarVagasFR"], "CobrarExcedenteToleranciaFR": ["LiberarSaidaFR"]}, derivacoes
 for k in ("CalcularTarifaEQ", "VerificarLiberacaoEntradaEQ", "VerificarLiberacaoSaidaEQ", "RegistrarPagamentoEQ",
           "IdentificarSessaoEQ", "RegistrarSaidaEQ", "AtualizarOcupacaoEQ"):

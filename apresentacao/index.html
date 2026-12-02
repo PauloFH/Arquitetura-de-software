@@ -16,13 +16,13 @@
    4 Evolucao                          3
    5 Pacotes                           0
    6 Hierarquia estrutural             1
-   7 IBD do sistema                    3
+   7 IBD do sistema                    4
    8 Visao comportamental              1
    9 Entrada                           5
   10 Pagamento                         5
   11 Saida e emergencia                6
   12 Tolerancia                        3
-  13 Execucao e validacao no Studio    7
+  13 Execucao e validacao no Studio    9
   14 Decisoes de projeto               5
   15 Fechamento                        4
   Numeros, nomes e equacoes vem de equacoes.js (gerado de ../entrega-final/ por gerar-equacoes.py).
@@ -107,7 +107,7 @@
       <p class="fact" data-step="1"><b data-n="reqSatisfied"></b><span>com <code>satisfied by</code>: todos, exceto o 2.0, que só agrupa os não funcionais</span></p>
       <p class="fact" data-step="2"><b data-n="reqComRestricao"></b><span>chegam a uma restrição (<code>EQ</code>) da visão comportamental</span></p>
       <p class="fact small" data-step="3"><span>Derivações:<br><code>ExibirVagasFR</code> deriva de <code>AtualizarVagasFR</code><br><code>CobrarExcedenteToleranciaFR</code> deriva de <code>LiberarSaidaFR</code></span></p>
-      <p class="fact small" data-step="4"><span>Segurança (2.3) e tolerância a falhas (2.7) chegam a <code>VerificarLiberacaoSaidaEQ</code>; escalabilidade (2.6), às cardinalidades</span></p>
+      <p class="fact small" data-step="4"><span>Segurança (2.3) e tolerância a falhas (2.7) chegam a <code>VerificarLiberacaoSaidaEQ</code>; escalabilidade (2.6), às instâncias e cardinalidades</span></p>
     </div>
     <figure class="dia zoomable pop" data-zoom="img/fig01_requisitos.png" style="height:820px;aspect-ratio:4890/4898">
       <img src="img/fig01_requisitos.png" alt="Diagrama de requisitos">
@@ -199,7 +199,7 @@
 <section class="slide" id="s6" data-steps="1">
   <h2>Hierarquia estrutural</h2>
   <div class="swap" style="height:575px">
-    <figure class="dia zoomable pop layer" data-hide-at="1" data-zoom="img/fig06_modulos.png" style="width:1728px;aspect-ratio:7655/1181;left:0;top:150px">
+    <figure class="dia zoomable pop layer" data-hide-at="1" data-zoom="img/fig06_modulos.png" style="width:1728px;aspect-ratio:7322/1514;left:0;top:110px">
       <img src="img/fig06_modulos.png" alt="BDD de módulos">
       <figcaption>cinco módulos compõem o sistema raiz &middot; clique para ampliar</figcaption>
     </figure>
@@ -213,34 +213,29 @@
     <p class="rise"><b>Controladores</b> decidem</p>
     <p class="rise"><b>O banco</b> é caixa-preta</p>
   </div>
-  <p class="foot rise"><span data-n="modulos"></span> módulos, <span data-n="controladores"></span> controladores, <span data-n="boundary"></span> boundary &middot; entrada [1,<span data-n="cEntrada"></span>], saída [1,<span data-n="cSaida"></span>], pagamento [1,<span data-n="cPagamento"></span>], sensorVaga [1,<span data-n="cSensorVaga"></span>]</p>
+  <p class="foot rise"><span data-n="modulos"></span> módulos, <span data-n="controladores"></span> controladores, <span data-n="boundary"></span> boundary &middot; <span data-n="cEntrada"></span> entradas e <span data-n="cSaida"></span> saídas explícitas, pagamento [1,<span data-n="cPagamento"></span>], sensorVaga [1,<span data-n="cSensorVaga"></span>]</p>
 </section>
 
 <!-- 7. IBD -->
-<section class="slide" id="s7" data-steps="3">
+<section class="slide" id="s7" data-steps="4">
   <h2>IBD do sistema</h2>
-  <figure class="dia zoomable pop" data-zoom="img/fig07_ibd_sistema.png" style="width:1728px;aspect-ratio:2446/716">
-    <img src="img/fig07_ibd_sistema.png" alt="IBD do sistema">
-    <svg class="ov" viewBox="0 0 1728 506">
-        <circle class="hl" data-step="1" cx="251" cy="90" r="22"/>
-        <circle class="hl" data-step="1" cx="546" cy="67" r="22"/>
-        <circle class="hl" data-step="1" cx="546" cy="112" r="22"/>
-        <circle class="hl" data-step="2" cx="702" cy="67" r="22"/>
-        <circle class="hl" data-step="2" cx="1154" cy="67" r="22"/>
-        <rect class="hl" data-step="2" x="1130" y="372" width="48" height="45" rx="8"/>
-        <rect class="hl" data-step="3" x="937" y="215" width="301" height="25" rx="8"/>
-        <g class="bd" data-step="1"><circle cx="235" cy="74" r="16"/><text x="235" y="81">1</text></g>
-        <g class="bd" data-step="2"><circle cx="686" cy="52" r="16"/><text x="686" y="59">2</text></g>
-        <g class="bd" data-step="3"><circle cx="937" cy="215" r="16"/><text x="937" y="222">3</text></g>
-    </svg>
-    <figcaption>clique para ampliar</figcaption>
-  </figure>
-  <ul class="side row">
-    <li class="rise">Nível 0: cinco módulos e o banco. O interior de cada um fica oculto.</li>
-    <li data-step="1"><b>Proxy e delegação.</b> A porta do módulo delega ao componente interno.</li>
-    <li data-step="2"><b>Porta composta</b> <code>ConsultaSessaoO2I</code> e <code>ConsultaSessaoI2O</code>.</li>
-    <li data-step="3"><b>Conector</b> <code>ConsultaSessaoCN</code>: pergunta e resposta em um único par.</li>
-  </ul>
+  <div class="two ibd">
+    <figure class="dia zoomable pop" data-zoom="img/fig07_ibd_sistema.png" style="height:800px;aspect-ratio:4717/3812">
+      <img src="img/fig07_ibd_sistema.png" alt="IBD do sistema">
+      <svg class="ov" viewBox="0 0 990 800">
+        <rect class="hl" data-step="4" x="124" y="39" width="737" height="461" rx="8"/>
+        <g class="bd" data-step="4"><circle cx="124" cy="39" r="16"/><text x="124" y="46">4</text></g>
+      </svg>
+      <figcaption>clique para ampliar</figcaption>
+    </figure>
+    <ul class="side col-r">
+      <li class="rise">Nível 0: <span data-n="cEntrada"></span> entradas, <span data-n="cSaida"></span> saídas, pagamento, vagas, administração e o banco. O interior de cada módulo fica oculto.</li>
+      <li data-step="1"><b>Proxy e delegação.</b> A porta do módulo delega ao componente interno.</li>
+      <li data-step="2"><b>Porta composta</b> <code>ConsultaSessaoO2I</code> e <code>ConsultaSessaoI2O</code>.</li>
+      <li data-step="3"><b>Conector</b> <code>ConsultaSessaoCN</code>: pergunta e resposta em um único par.</li>
+      <li data-step="4"><b>Instâncias explícitas.</b> <code>entrada</code>, <code>entrada2</code>..<code>6</code> e <code>saida</code>..<code>saida6</code>: o simulador cria uma instância por uso e ignora o <code>[1,6]</code>.</li>
+    </ul>
+  </div>
 </section>
 
 <!-- 8. COMPORTAMENTAL -->
@@ -434,11 +429,11 @@
 </section>
 
 <!-- 13. EXECUCAO E VALIDACAO -->
-<section class="slide" id="s13" data-steps="7">
+<section class="slide" id="s13" data-steps="9">
   <h2>Execução e validação no SysADL Studio</h2>
   <div class="two val">
     <div class="swap" style="flex:1 1 auto;min-width:0;height:760px">
-      <div class="layer" data-hide-at="7" style="left:0;width:100%">
+      <div class="layer" data-hide-at="9" style="left:0;width:100%">
         <table class="cen">
           <thead class="rise"><tr><th>Cenário e situação</th><th>Entrada / saída</th><th></th></tr></thead>
           <tbody>
@@ -448,11 +443,13 @@
             <tr data-cen="C4" data-step="4"><td><b>C4</b> Tolerância expirada<small>4 h, R$&nbsp;15,00 já pagos: cobra o excedente de R$&nbsp;5,00</small></td><td class="esp"></td><td class="ok">Aprovado</td></tr>
             <tr data-cen="C5" data-step="5"><td><b>C5</b> Emergência<small>emergência ativada, sessão não encontrada</small></td><td class="esp"></td><td class="ok">Aprovado</td></tr>
             <tr data-cen="C6" data-step="6"><td><b>C6</b> Saída sem pagamento<small>sessão encontrada com status NaoPago</small></td><td class="esp"></td><td class="ok">Aprovado</td></tr>
+            <tr data-cen="C7" data-step="7" data-mult="×6"><td><b>C7</b> Pico de movimento, 6 cancelas<small>6 placas, 12 sensores, vaga livre: 12 cancelas Abrir</small></td><td class="esp"></td><td class="ok">Aprovado</td></tr>
+            <tr data-cen="C8" data-step="8" data-mult="×6"><td><b>C8</b> Lotado no pico, 6 cancelas<small>sensor de vaga ocupado (1 de 1): 6 entradas Fechar</small></td><td class="esp"></td><td class="ok">Aprovado</td></tr>
           </tbody>
         </table>
-        <p class="total" data-step="6"><b data-n="cenarios"></b> aprovados, <b>0</b> reprovados</p>
+        <p class="total" data-step="8"><b data-n="cenarios"></b> aprovados, <b>0</b> reprovados</p>
       </div>
-      <div class="layer fix" data-step="7" style="left:0;width:100%">
+      <div class="layer fix" data-step="9" style="left:0;width:100%">
         <p class="lead">O que a execução revelou</p>
         <ul>
           <li><b>Ciclo Entrada e Vagas</b><span>a ocupação passou a depender só dos sensores</span></li>
@@ -460,11 +457,12 @@
           <li><b>Identificação única no totem</b><span>QR Code ou placa, em uma só porta</span></li>
           <li><b>Pré-condições nos executáveis</b><span>o Studio só verifica as pós-condições</span></li>
           <li><b>Ocupação sem acumular</b><span>calculada do estado dos sensores</span></li>
+          <li><b>Cancelas em instâncias explícitas</b><span>o simulador ignora a cardinalidade <code>[1,6]</code></span></li>
           <li><b>Horários</b><span>o banco devolve <code>tempoPermanencia</code> e grava o <code>limiteSaida</code></span></li>
         </ul>
       </div>
     </div>
-    <figure class="dia zoomable pop" data-zoom="img/fig18_validacao.png" style="height:760px;aspect-ratio:1040/1064">
+    <figure class="dia zoomable pop" data-zoom="img/fig18_validacao.png" style="width:680px;aspect-ratio:1066/462;margin-top:44px">
       <img src="img/fig18_validacao.png" alt="Validação dos cenários no SysADL Studio">
       <figcaption>clique para ampliar</figcaption>
     </figure>
@@ -488,8 +486,8 @@
       <p class="ctx">A saída dependia do totem.</p>
       <p class="dcs">O ticket é impresso e gravado como sessão na entrada; a saída identifica o veículo pela câmera.</p></article>
     <article data-step="5"><span class="n">5</span>
-      <p class="ctx">Escala de shopping, sem mudar a arquitetura.</p>
-      <p class="dcs">Cardinalidade nos módulos e portas: entrada [1,<span data-n="cEntrada"></span>], saída [1,<span data-n="cSaida"></span>], pagamento [1,<span data-n="cPagamento"></span>], sensorVaga [1,<span data-n="cSensorVaga"></span>].</p></article>
+      <p class="ctx">Escala de shopping, sem mudar a arquitetura. O simulador ignora a cardinalidade.</p>
+      <p class="dcs">Cancelas como instâncias explícitas (<span data-n="cEntrada"></span> + <span data-n="cSaida"></span>); totens e vagas por cardinalidade: pagamento [1,<span data-n="cPagamento"></span>], sensorVaga [1,<span data-n="cSensorVaga"></span>].</p></article>
   </div>
 </section>
 
@@ -500,7 +498,7 @@
     <li data-step="1"><b>Legibilidade</b><span>um IBD por módulo; BDDs separados por pacote</span></li>
     <li data-step="2"><b>Rastreabilidade e nomes</b><span>todo requisito com <code>satisfied by</code>, agora também às restrições; nomes únicos</span></li>
     <li data-step="3"><b>Visão comportamental e execução</b><span><span data-n="atividades"></span> atividades, <span data-n="restricoes"></span> restrições, <span data-n="executaveis"></span> executáveis; <span data-n="cenarios"></span> cenários aprovados</span></li>
-    <li data-step="4"><b>Atributos de qualidade</b><span>escalabilidade (cardinalidades) e tolerância a falhas (emergência, placa)</span></li>
+    <li data-step="4"><b>Atributos de qualidade</b><span>escalabilidade (cancelas explícitas, totens e vagas por cardinalidade) e tolerância a falhas (emergência, placa)</span></li>
   </ul>
   <p class="perguntas rise">Perguntas?</p>
 </section>

@@ -222,8 +222,8 @@ def pags(p):
     s = subprocess.run(["pdfinfo", str(p)], capture_output=True, text=True).stdout
     return int(re.search(r"Pages:\s+(\d+)", s).group(1))
 
-if pags(V / "final-relatorio.pdf") != 35:
-    falha("Final deveria ter 35 paginas")
+if pags(V / "final-relatorio.pdf") != 37:
+    falha("Final deveria ter 37 paginas")
 if pags(RAIZ / "aq_software_2026_2.pdf") != 23:
     falha("E2 deveria ter 23 paginas")
 e1pdf = Path("/home/paulorh/projetos/Projeto_AQ_S/projeto/Arquitetura_software_entrega_1.pdf (1)_organized.pdf")

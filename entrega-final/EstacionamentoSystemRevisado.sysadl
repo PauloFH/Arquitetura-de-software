@@ -29,35 +29,6 @@ Model SysADLModel ;
 //  de saida sao instancias EXPLICITAS na configuracao do sistema (a simulacao
 //  ignora a cardinalidade); totens e vagas seguem por cardinalidade
 //  (pagamento [1,4], sensorVaga [1,100]), bem como as portas que recebem deles.
-//
-//  MUDANCAS EM RELACAO A VERSAO ANTERIOR (EstacionamentoSystem.sysadl):
-//   [E1] Escala de shopping: entrada [1,6], saida [1,6], pagamento [1,4],
-//        sensorVaga [1,100], painelVagas [1,6] (um painel por entrada) e
-//        multiplicidade das portas do banco e da administracao ajustada.
-//   [E2] InformacoesEntrada/InformacoesSaida ganharam cancelaId, para saber
-//        por qual das 6 cancelas o veiculo passou (o controlador guarda o
-//        proprio id num datastore, como o SavedConfiguredRoomId do hotel).
-//   [S1] Ciclo Entrada <-> Vagas removido (encontrado na execucao no
-//        SysADL Studio): a entrada precisava da ocupacao e a ocupacao
-//        precisava das entradas, e nenhuma das duas atividades executava.
-//        Agora a ocupacao vem so dos sensores de vaga (medida fisica) e a
-//        contagem de entradas/saidas do dia foi para a administracao.
-//   [S2] Administracao com dois controladores: ControladorAdministracaoCP
-//        (configuracao) e MonitorOperacaoCP (estatisticas). Assim a
-//        configuracao chega ao totem sem esperar o fluxo de veiculos.
-//   [S3] Totem: o QR Code e lido pelo leitor integrado a tela; a tela envia
-//        ao controlador uma unica identificacao (QR Code OU placa), senao
-//        o controlador ficaria esperando os dois dados.
-//   [C1] GerenciadorVagas conta as vagas ocupadas a partir do estado dos
-//        100 sensores (sem acumular), entao repetir um evento nao duplica.
-//   [C2] Pagamento: RegistrarPagamentoAN recebe a tarifa calculada e tem
-//        pre-condicao de valor suficiente; o comprovante recebe a sessao.
-//   [C3] Tarifa usa o tempo de permanencia devolvido pelo banco na sessao;
-//        o registro de pagamento leva a tolerancia (o banco grava
-//        limiteSaida = horario do pagamento + tolerancia).
-//   [C4] Parametros de acao/restricao que repetiam nomes de instancias
-//        (entrada, saida, pagamento, vagas) foram renomeados (GoodHabits 2).
-//   [C5] Visao de execucao: um executable (EX) por acao, alocado a acao.
 // =====================================================================
 
 
@@ -136,7 +107,7 @@ datatype DataHorario {
 }
 
     // Entrada e saida
-    // [E2] cancelaId identifica qual das cancelas de entrada registrou o veiculo
+    // cancelaId identifica qual das cancelas de entrada registrou o veiculo
 // sysadl-studio:structural:SysADL_types:datatype:InformacoesEntrada
 datatype InformacoesEntrada {
     attributes: placa : Placa; horario : DataHorario; cancelaId : String;
@@ -148,7 +119,7 @@ datatype Ticket {
     attributes: id : String; qrCode : QRCode; placa : Placa; horarioEntrada : DataHorario;
 }
 
-    // [E2] cancelaId identifica qual das cancelas de saida liberou o veiculo
+    // cancelaId identifica qual das cancelas de saida liberou o veiculo
 // sysadl-studio:structural:SysADL_types:datatype:InformacoesSaida
 datatype InformacoesSaida {
     attributes: ticketId : String; placa : Placa; horario : DataHorario; cancelaId : String;
@@ -160,13 +131,13 @@ datatype Vaga {
     attributes: id : String; status : DeteccaoVeiculo;
 }
 
-    // [S1] So a ocupacao fisica, medida pelos sensores de vaga
+    // So a ocupacao fisica, medida pelos sensores de vaga
 // sysadl-studio:structural:SysADL_types:datatype:ControleVagas
 datatype ControleVagas {
     attributes: vagasOcupadas : Int; vagasLivres : Int; lotado : Boolean;
 }
 
-    // [S1] Fluxo de veiculos do dia (contado pela administracao);
+    // Fluxo de veiculos do dia (contado pela administracao);
     // ultimaEntrada/ultimaSaida guardam a ultima placa contada, para o
     // mesmo evento nao ser contado duas vezes
 // sysadl-studio:structural:SysADL_types:datatype:FluxoVeiculos
@@ -191,7 +162,7 @@ datatype ConsultaSessao {
     attributes: qrCode : QRCode; placa : Placa;
 }
 
-    // [C3] O banco devolve a sessao ja com o tempo de permanencia ate a
+    // O banco devolve a sessao ja com o tempo de permanencia ate a
     // consulta e o status do pagamento avaliado naquele momento
 // sysadl-studio:structural:SysADL_types:datatype:SessaoEstacionamento
 datatype SessaoEstacionamento {
@@ -209,7 +180,7 @@ datatype EfetuarPagamento {
     attributes: ticketId : String; valor : Money;
 }
 
-    // [C3] tolerancia: o banco grava limiteSaida = horarioPagamento + tolerancia
+    // O registro leva a tolerancia: o banco grava limiteSaida = horarioPagamento + tolerancia
 // sysadl-studio:structural:SysADL_types:datatype:RegistroPagamento
 datatype RegistroPagamento {
     attributes: ticketId : String; valorPago : Money; horarioPagamento : DataHorario; limiteSaida : DataHorario; tolerancia : Duration; status : StatusPagamento;
@@ -608,7 +579,7 @@ boundary component def ImpressoraTicketCP {
         ticketImpressao : TicketIPT;
 }
 
-    // [S3] Tela do totem com leitor de QR Code e leitor de cartao/Pix
+    // Tela do totem com leitor de QR Code e leitor de cartao/Pix
     // integrados: envia a identificacao da sessao (QR Code lido OU placa
     // digitada), mostra a tarifa, confirma o pagamento e mostra o comprovante
 // sysadl-studio:structural:EstacionamentoComponents:component:InterfaceTotemCP
@@ -644,8 +615,8 @@ boundary component def PainelOperadorCP {
 
     // ---------------- Banco de dados (boundary, caixa-preta) ----------------
     // So a interface e especificada; o funcionamento interno esta fora do escopo.
-    // [E1] Multiplicidade das portas = quantidade de modulos ligados a elas:
-    //      6 entradas, 6 saidas e 4 totens.
+    // Multiplicidade das portas = quantidade de modulos ligados a elas:
+    // 6 entradas, 6 saidas e 4 totens.
     //  ENTRA (gravacao): Ticket, RegistroPagamento, InformacoesSaida,
     //                    ConfiguracaoEstacionamento
     //  ENTRA / VOLTA   : ConsultaSessao -> SessaoEstacionamento
@@ -709,7 +680,7 @@ component def GerenciadorVagasCP {
         ocupacao : ControleVagasOPT;
 }
 
-    // [S2] Administracao (configuracao): valida a configuracao do operador
+    // Administracao (configuracao): valida a configuracao do operador
 // sysadl-studio:structural:EstacionamentoComponents:component:ControladorAdministracaoCP
 component def ControladorAdministracaoCP {
     ports:
@@ -717,7 +688,7 @@ component def ControladorAdministracaoCP {
         configuracaoValidada : ConfiguracaoEstacionamentoOPT;
 }
 
-    // [S1][S2] Administracao (monitoramento): conta entradas e saidas do dia
+    // Administracao (monitoramento): conta entradas e saidas do dia
     // das 6 cancelas de cada tipo e gera as estatisticas do painel do operador
 // sysadl-studio:structural:EstacionamentoComponents:component:MonitorOperacaoCP
 component def MonitorOperacaoCP {
@@ -837,8 +808,8 @@ component def ModuloPagamentoCP {
 }
 
     // ---------------- MODULO DE VAGAS ----------------
-    // [E1] 100 sensores de vaga; um painel de vagas livres em cada uma das 6 entradas
-    // [S1] A ocupacao depende so dos sensores (sem ciclo com a entrada)
+    // 100 sensores de vaga; um painel de vagas livres em cada uma das 6 entradas
+    // A ocupacao depende so dos sensores (sem ciclo com a entrada)
 // sysadl-studio:structural:EstacionamentoModulos:component:ModuloVagasCP
 component def ModuloVagasCP {
     ports:
@@ -863,7 +834,7 @@ component def ModuloVagasCP {
 }
 
     // ---------------- MODULO DE ADMINISTRACAO ----------------
-    // [S2] Dois controladores independentes: configuracao e monitoramento
+    // Dois controladores independentes: configuracao e monitoramento
 // sysadl-studio:structural:EstacionamentoModulos:component:ModuloAdministracaoCP
 component def ModuloAdministracaoCP {
     ports:
@@ -896,16 +867,16 @@ component def ModuloAdministracaoCP {
 }
 
     // ---------------- SISTEMA RAIZ (nivel 0, sem portas) ----------------
-    // [E1] Shopping de grande porte: 6 cancelas de entrada, 6 de saida e 4 totens.
-    //      Cada instancia de modulo e uma cancela/totem completo.
-    // [E3] As 6 cancelas de entrada (entrada, entrada2..6) e as 6 de saida
-    //      (saida, saida2..6) sao instancias EXPLICITAS, para a simulacao mostrar
-    //      as 12 operando (ela cria uma instancia por uso de componente e ignora
-    //      a cardinalidade). Os totens seguem por cardinalidade (pagamento [1,4]).
-    //      Cada instancia tem seus proprios apelidos de porta (sufixo 2..6) e
-    //      suas proprias ligacoes (conectores com o mesmo sufixo).
-    //      Limitacao conhecida: o id da cancela vem do datastore idCancelaEntrada /
-    //      idCancelaSaida, de valor fixo na atividade; as 6 instancias tem o mesmo id.
+    // Shopping de grande porte: 6 cancelas de entrada, 6 de saida e 4 totens.
+    // Cada instancia de modulo e uma cancela/totem completo.
+    // As 6 cancelas de entrada (entrada, entrada2..6) e as 6 de saida
+    // (saida, saida2..6) sao instancias EXPLICITAS, para a simulacao mostrar
+    // as 12 operando (ela cria uma instancia por uso de componente e ignora
+    // a cardinalidade). Os totens seguem por cardinalidade (pagamento [1,4]).
+    // Cada instancia tem seus proprios apelidos de porta (sufixo 2..6) e
+    // suas proprias ligacoes (conectores com o mesmo sufixo).
+    // Limitacao conhecida: o id da cancela vem do datastore idCancelaEntrada /
+    // idCancelaSaida, de valor fixo na atividade; as 6 instancias tem o mesmo id.
 // sysadl-studio:structural:EstacionamentoModulos:component:SistemaEstacionamentoCP
 component def SistemaEstacionamentoCP {
     configuration {
@@ -1023,7 +994,7 @@ component def SistemaEstacionamentoCP {
 //  componente executa quando todas as suas portas de entrada ja tem
 //  valor, e executa de novo a cada valor novo; uma acao executa quando
 //  todos os seus pinos tem dado. Por isso cada controlador recebe so os
-//  dados de que realmente precisa ([S1], [S2], [S3]).
+//  dados de que realmente precisa (, , ).
 // =====================================================================
 package EstacionamentoComportamento {
     import SysADL.types;
@@ -1288,7 +1259,7 @@ constraint RegistrarSaidaEQ ( placa : Placa, sessaoRS : SessaoEstacionamento, id
 
     // ---------------------------------------------------------------
     //  Vagas (GerenciadorVagasCP)
-    //  [C1] A ocupacao e calculada a partir do estado atual dos 100
+    //  A ocupacao e calculada a partir do estado atual dos 100
     //  sensores (a porta deteccaoVaga [1,100] entrega um valor por sensor)
     // ---------------------------------------------------------------
 // sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:activity:VagasAC

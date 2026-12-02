@@ -27,43 +27,43 @@ Sumário
     2.1 Requisitos Funcionais.................................................................................................5
     2.2 Requisitos Não Funcionais......................................................................................... 5
     2.3 Diagrama de Requisitos e Rastreabilidade.................................................................6
- 3. Pacotes.............................................................................................................................8
+ 3. Pacotes.............................................................................................................................9
     3.1 Tipos de Dados...........................................................................................................9
     3.2 Portas........................................................................................................................11
     3.3 Conectores................................................................................................................12
-    3.4 Componentes e Hierarquia.......................................................................................13
- 4. Banco de Dados como Caixa-Preta...............................................................................17
- 5. Visão Interna (IBD).........................................................................................................18
-    5.1 IBD do Sistema (Nível 0) .......................................................................................... 18
-    5.2 Módulo de Entrada (ModuloEntradaCP)...................................................................20
-    5.3 Módulo de Saída (ModuloSaidaCP) ......................................................................... 21
-    5.4 Módulo de Pagamento (ModuloPagamentoCP).......................................................22
-    5.5 Módulo de Vagas (ModuloVagasCP)........................................................................23
-    5.6 Módulo de Administração (ModuloAdministracaoCP) .............................................. 23
- 6. Visão Comportamental...................................................................................................24
-    6.1 Entrada (EntradaAC) ................................................................................................ 26
-    6.2 Pagamento (PagamentoAC).....................................................................................27
-    6.3 Saída (SaidaAC).......................................................................................................28
-    6.4 Vagas (VagasAC) ..................................................................................................... 29
-    6.5 Administração (AdministracaoAC e MonitorOperacaoAC).......................................29
-    6.6 Visão de Execução (Executáveis) ............................................................................ 30
- 7. Fluxos.............................................................................................................................30
-    7.1 Entrada ..................................................................................................................... 30
-    7.2 Pagamento................................................................................................................31
-    7.3 Saída.........................................................................................................................31
-    7.4 Vagas........................................................................................................................31
-    7.5 Emergência...............................................................................................................31
- 8. Tolerância de Pagamento .............................................................................................. 31
- 9. Execução e Validação no SysADL Studio......................................................................32
-    9.1 Cenários de teste......................................................................................................32
+    3.4 Componentes e Hierarquia.......................................................................................12
+ 4. Banco de Dados como Caixa-Preta...............................................................................16
+ 5. Visão Interna (IBD).........................................................................................................17
+    5.1 IBD do Sistema (Nível 0) .......................................................................................... 17
+    5.2 Módulo de Entrada (ModuloEntradaCP)...................................................................19
+    5.3 Módulo de Saída (ModuloSaidaCP) ......................................................................... 20
+    5.4 Módulo de Pagamento (ModuloPagamentoCP).......................................................21
+    5.5 Módulo de Vagas (ModuloVagasCP)........................................................................22
+    5.6 Módulo de Administração (ModuloAdministracaoCP) .............................................. 22
+ 6. Visão Comportamental...................................................................................................23
+    6.1 Entrada (EntradaAC) ................................................................................................ 24
+    6.2 Pagamento (PagamentoAC).....................................................................................25
+    6.3 Saída (SaidaAC).......................................................................................................26
+    6.4 Vagas (VagasAC) ..................................................................................................... 28
+    6.5 Administração (AdministracaoAC e MonitorOperacaoAC).......................................28
+    6.6 Visão de Execução (Executáveis) ............................................................................ 29
+ 7. Fluxos.............................................................................................................................29
+    7.1 Entrada ..................................................................................................................... 29
+    7.2 Pagamento................................................................................................................30
+    7.3 Saída.........................................................................................................................30
+    7.4 Vagas........................................................................................................................30
+    7.5 Emergência...............................................................................................................30
+ 8. Tolerância de Pagamento .............................................................................................. 30
+ 9. Execução e Validação no SysADL Studio......................................................................31
+    9.1 Cenários de teste......................................................................................................31
                                                                                                                            3
 
 
 
 
-   9.2 Alterações feitas a partir da execução......................................................................34
-10. Decisões de Projeto e Evolução do Modelo.................................................................35
-11. Considerações Finais...................................................................................................36
+   9.2 Alterações feitas a partir da execução......................................................................33
+10. Decisões de Projeto e Evolução do Modelo.................................................................34
+11. Considerações Finais...................................................................................................35
                                                                                      4
 
 
@@ -181,77 +181,73 @@ derivações:       ExibirVagasFR        deriva         de     AtualizarVagasFR,
 CobrarExcedenteToleranciaFR deriva de LiberarSaidaFR. Pela relação satisfied by,
 cada requisito aponta para o componente que o atende e, quando expressa uma
 regra de negócio, para a restrição que a formaliza.
-                                                                                              7
+                                                          7
 
 
 
 
-                                 Figura 1 – Diagrama de Requisitos
+        Figura 1 – Diagrama de Requisitos
 
 
 
 
-                        Fonte: Elaborado pelos autores no SysADL Studio (2026).
+Fonte: Elaborado pelos autores no SysADL Studio (2026).
+                                                                                                         8
+
+
+
 
                Tabela 1 – Rastreabilidade entre requisitos, componentes e restrições
 
-      ID             Requisito                     Componente                     Restrição
-1.0        SistemaGestaoControleEstaciona   SistemaEstacionamentoCP      —
+      ID              Requisito                      Componente                      Restrição
+1.0        SistemaGestaoControleEstaciona     SistemaEstacionamentoCP      —
            mento
-                                                                                                           8
+1.1        ConfigurarEstacionamentoFR         ControladorAdministracaoC    ConfiguracaoValidaEQ
+                                              P
+1.2        ControlarEntradaSaidaFR            ModuloEntradaCP,             —
+                                              ModuloSaidaCP
+1.2.1      RegistrarEntradaFR                 ControladorEntradaCP         RegistrarEntradaEQ
+1.2.2      GerarTicketQRCodeFR                ControladorEntradaCP         GerarTicketEQ
+1.2.3      RegistrarSaidaFR                   ControladorSaidaCP           RegistrarSaidaEQ
+1.2.4      LiberarSaidaFR                     ControladorSaidaCP           VerificarLiberacaoSaidaEQ
+1.2.5      ControleFluxoCancelaFR             SensorPassagemCP             VerificarLiberacaoEntradaEQ
+1.2.6      AcionarEmergenciaFR                PainelOperadorCP             VerificarLiberacaoSaidaEQ
+1.3        ControlarPagamentoFR               ModuloPagamentoCP            —
+1.3.1      CalculoTarifaFR                    ControladorPagamentoCP       CalcularTarifaEQ
+1.3.2 e    PagamentoQRCodeTotemFR,            InterfaceTotemCP             IdentificarSessaoEQ
+1.3.3      PagamentoPlacaTotemFR
+1.3.4      VisualizarPrecificacaoFR           InterfaceTotemCP             PagamentoSuficienteEQ
+1.3.5      EmitirComprovanteFR                ControladorPagamentoCP       EmitirComprovanteEQ
+1.3.6      StatusPagamentoFR                  ControladorPagamentoCP       RegistrarPagamentoEQ
+1.3.7      CobrarExcedenteToleranciaFR        ControladorPagamentoCP       CalcularTarifaEQ
+1.4        ControlarVagasFR                   ModuloVagasCP                —
+1.4.1      AtualizarVagasFR                   GerenciadorVagasCP           AtualizarOcupacaoEQ
+1.4.2      ExibirVagasFR                      PainelVagasCP                —
+1.4.3      BloquearEntradaFR                  ControladorEntradaCP         VerificarLiberacaoEntradaEQ
+1.5        MonitorarOperacaoFR                MonitorOperacaoCP            GerarEstatisticasEQ
+1.6        PersistirDadosFR                   BancoDadosCP                 —
+2.1        DisponibilidadeNFR                 SistemaEstacionamentoCP      —
+2.2        DesempenhoNFR                      ControladorEntradaCP,        —
+                                              ControladorSaidaCP,
+                                              BancoDadosCP
+2.3        SegurancaNFR                       ControladorSaidaCP           VerificarLiberacaoSaidaEQ
+2.4        UsabilidadeNFR                     InterfaceTotemCP             —
+2.5        ModularidadeNFR                    SistemaEstacionamentoCP      —
+2.6        EscalabilidadeNFR                  SistemaEstacionamentoCP,     —
+                                              ModuloVagasCP
+2.7        ToleranciaFalhasNFR                ControladorSaidaCP           VerificarLiberacaoSaidaEQ,
+                                                                           IdentificarSessaoEQ
+                                  Fonte: Elaborado pelos autores (2026).
+                                                                                                  9
 
-
-
-
-      ID                Requisito                      Componente                      Restrição
-1.1          ConfigurarEstacionamentoFR         ControladorAdministracaoC    ConfiguracaoValidaEQ
-                                                P
-1.2          ControlarEntradaSaidaFR            ModuloEntradaCP,             —
-                                                ModuloSaidaCP
-1.2.1        RegistrarEntradaFR                 ControladorEntradaCP         RegistrarEntradaEQ
-1.2.2        GerarTicketQRCodeFR                ControladorEntradaCP         GerarTicketEQ
-1.2.3        RegistrarSaidaFR                   ControladorSaidaCP           RegistrarSaidaEQ
-1.2.4        LiberarSaidaFR                     ControladorSaidaCP           VerificarLiberacaoSaidaEQ
-1.2.5        ControleFluxoCancelaFR             SensorPassagemCP             VerificarLiberacaoEntradaEQ
-1.2.6        AcionarEmergenciaFR                PainelOperadorCP             VerificarLiberacaoSaidaEQ
-1.3          ControlarPagamentoFR               ModuloPagamentoCP            —
-1.3.1        CalculoTarifaFR                    ControladorPagamentoCP       CalcularTarifaEQ
-1.3.2 e      PagamentoQRCodeTotemFR,            InterfaceTotemCP             IdentificarSessaoEQ
-1.3.3        PagamentoPlacaTotemFR
-1.3.4        VisualizarPrecificacaoFR           InterfaceTotemCP             PagamentoSuficienteEQ
-1.3.5        EmitirComprovanteFR                ControladorPagamentoCP       EmitirComprovanteEQ
-1.3.6        StatusPagamentoFR                  ControladorPagamentoCP       RegistrarPagamentoEQ
-1.3.7        CobrarExcedenteToleranciaFR        ControladorPagamentoCP       CalcularTarifaEQ
-1.4          ControlarVagasFR                   ModuloVagasCP                —
-1.4.1        AtualizarVagasFR                   GerenciadorVagasCP           AtualizarOcupacaoEQ
-1.4.2        ExibirVagasFR                      PainelVagasCP                —
-1.4.3        BloquearEntradaFR                  ControladorEntradaCP         VerificarLiberacaoEntradaEQ
-1.5          MonitorarOperacaoFR                MonitorOperacaoCP            GerarEstatisticasEQ
-1.6          PersistirDadosFR                   BancoDadosCP                 —
-2.1          DisponibilidadeNFR                 SistemaEstacionamentoCP      —
-2.2          DesempenhoNFR                      ControladorEntradaCP,        —
-                                                ControladorSaidaCP,
-                                                BancoDadosCP
-2.3          SegurancaNFR                       ControladorSaidaCP           VerificarLiberacaoSaidaEQ
-2.4          UsabilidadeNFR                     InterfaceTotemCP             —
-2.5          ModularidadeNFR                    SistemaEstacionamentoCP      —
-2.6          EscalabilidadeNFR                  SistemaEstacionamentoCP,     —
-                                                ModuloVagasCP
-2.7          ToleranciaFalhasNFR                ControladorSaidaCP           VerificarLiberacaoSaidaEQ,
-                                                                             IdentificarSessaoEQ
-                                    Fonte: Elaborado pelos autores (2026).
 
 
 
 3. Pacotes
 
-           Tipos, portas e conectores ficam em pacotes próprios, como recomenda o
+       Tipos, portas e conectores ficam em pacotes próprios, como recomenda o
 manual do SysADL Studio. Os componentes estão em dois pacotes (componentes
 simples e módulos), e a visão comportamental em um terceiro.
-                                                                                                  9
-
-
-
 
                                   Figura 2 – Diagrama de Pacotes
 
@@ -284,60 +280,60 @@ e Moeda, com os value types DataType, HorarioStandardTimeType, Duration e
 Money. Datatypes básicos: Placa, QRCode, DataHorario e Vaga. Enumerações:
 
    ●   ComandoCancela: Abrir, Fechar.
-
-   ●   ComandoEmergencia: Ativar, Desativar.
-
-   ●   DeteccaoVeiculo: Presenca, Ausente.
-                                                                                                    10
+                                                                                                     10
 
 
 
 
-   ●     StatusPagamento:                      NaoPago,                  PagoDentroTolerancia,
+   ●     ComandoEmergencia: Ativar, Desativar.
+
+   ●     DeteccaoVeiculo: Presenca, Ausente.
+
+   ●     StatusPagamento:                       NaoPago,                  PagoDentroTolerancia,
          PagoToleranciaExpirada.
 
    ●     TipoOperacao: Publico, Privado.
 
-                            Figura 3 – BDD de tipos (SysADL.types)
+                             Figura 3 – BDD de tipos (SysADL.types)
 
 
 
 
-                      Fonte: Elaborado pelos autores no SysADL Studio (2026).
+                       Fonte: Elaborado pelos autores no SysADL Studio (2026).
 
-                                 Tabela 3 – Principais datatypes
+                                  Tabela 3 – Principais datatypes
 
-           Datatype                            Atributos                        Onde é usado
-Ticket                       id, qrCode, placa, horarioEntrada           Entrada → Impressora e
-                                                                         Banco
-InformacoesEntrada           placa, horario, cancelaId                   Entrada → Administração
-InformacoesSaida             ticketId, placa, horario, cancelaId         Saída → Administração e
-                                                                         Banco
-ConsultaSessao               qrCode, placa                               Totem, Saída e Pagamento
-                                                                         → Banco
-                                                                                                     11
+           Datatype                             Atributos                        Onde é usado
+Ticket                        id, qrCode, placa, horarioEntrada           Entrada → Impressora e
+                                                                          Banco
+InformacoesEntrada            placa, horario, cancelaId                   Entrada → Administração
+InformacoesSaida              ticketId, placa, horario, cancelaId         Saída → Administração e
+                                                                          Banco
+ConsultaSessao                qrCode, placa                               Totem, Saída e Pagamento
+                                                                          → Banco
+SessaoEstacionamento          encontrada, ticket, statusPagamento,        Banco → Saída e Pagamento
+                              valorPago, limiteSaida, tempoPermanencia
+CalculoTarifa                 ticketId, tempoPermanencia, valorDevido     Controlador → Tela do totem
+                                                                                                           11
 
 
 
 
-          Datatype                             Atributos                       Onde é usado
-SessaoEstacionamento         encontrada, ticket, statusPagamento,       Banco → Saída e Pagamento
-                             valorPago, limiteSaida, tempoPermanencia
-CalculoTarifa                ticketId, tempoPermanencia, valorDevido    Controlador → Tela do totem
-EfetuarPagamento             ticketId, valor                            Tela do totem → Controlador
-RegistroPagamento            ticketId, valorPago, horarioPagamento,     Pagamento → Banco
-                             limiteSaida, tolerancia, status
-Comprovante                  ticketId, placa, horarioEntrada,           Controlador → Tela do totem
-                             horarioPagamento, valorPago, limiteSaida
-ControleVagas                vagasOcupadas, vagasLivres, lotado         Vagas → Entrada, Painéis e
-                                                                        Administração
-FluxoVeiculos                entradasDia, saidasDia, ultimaEntrada,     Interno ao
-                             ultimaSaida                                MonitorOperacaoCP
-EstatisticasOperacionais     taxaOcupacao, vagasLivres, entradasDia,    Administração → Painel do
-                             saidasDia                                  operador
-ConfiguracaoEstacionamento   capacidade, tipoOperacao, tarifaPorHora,   Administração → Banco e
-                             toleranciaPagamento                        Pagamento
-                               Fonte: Elaborado pelos autores (2026).
+          Datatype                                  Atributos                        Onde é usado
+EfetuarPagamento                  ticketId, valor                             Tela do totem → Controlador
+RegistroPagamento                 ticketId, valorPago, horarioPagamento,      Pagamento → Banco
+                                  limiteSaida, tolerancia, status
+Comprovante                       ticketId, placa, horarioEntrada,            Controlador → Tela do totem
+                                  horarioPagamento, valorPago, limiteSaida
+ControleVagas                     vagasOcupadas, vagasLivres, lotado          Vagas → Entrada, Painéis e
+                                                                              Administração
+FluxoVeiculos                     entradasDia, saidasDia, ultimaEntrada,      Interno ao
+                                  ultimaSaida                                 MonitorOperacaoCP
+EstatisticasOperacionais          taxaOcupacao, vagasLivres, entradasDia,     Administração → Painel do
+                                  saidasDia                                   operador
+ConfiguracaoEstacionamento        capacidade, tipoOperacao, tarifaPorHora,    Administração → Banco e
+                                  toleranciaPagamento                         Pagamento
+                                    Fonte: Elaborado pelos autores (2026).
 
 
 3.2 Portas
@@ -346,33 +342,28 @@ ConfiguracaoEstacionamento   capacidade, tipoOperacao, tarifaPorHora,   Administ
 (saída), como PlacaIPT e PlacaOPT. A única porta composta é a de consulta ao
 banco: ConsultaSessaoO2I, do lado de quem consulta, envia ConsultaSessao e
 recebe SessaoEstacionamento; ConsultaSessaoI2O, do lado do banco, faz o inverso.
-                                                                                           12
+
+                            Figura 4 – BDD de portas (EstacionamentoPorts)
 
 
 
 
-                     Figura 4 – BDD de portas (EstacionamentoPorts)
+                           Fonte: Elaborado pelos autores no SysADL Studio (2026).
+                                                                                               12
 
 
-
-
-                    Fonte: Elaborado pelos autores no SysADL Studio (2026).
 
 
 3.3 Conectores
 
-      Há   um    conector    simples      por    tipo    de    dado     (PlacaCN,   TicketCN,
+      Há   um    conector    simples      por    tipo    de    dado     (PlacaCN,       TicketCN,
 ComandoCancelaCN etc.), sempre de uma porta de saída para uma de entrada. Para
 ligar as portas compostas de consulta foi criado o conector composto
 ConsultaSessaoCN, formado pelo conector de ida (ConsultaSessaoReqCN) e pelo
 de volta (SessaoEstacionamentoCN). O ConsultaSessaoReqCN também liga a tela
 do totem ao controlador.
-                                                                                               13
 
-
-
-
-                Figura 5 – BDD de conectores (EstacionamentoConnectors)
+                 Figura 5 – BDD de conectores (EstacionamentoConnectors)
 
 
 
@@ -389,7 +380,7 @@ compostos que reúnem dispositivos e controladores. No nível 0, o sistema raiz 
 portas) contém os cinco módulos e o banco de dados; a cardinalidade entre colchetes
 indica o número de instâncias, exceto nas cancelas de entrada e de saída, que são
 declaradas uma a uma:
-                                                                                                        14
+                                                                                                        13
 
 
 
@@ -439,7 +430,7 @@ entrada e as 6 de saída foram declaradas como instâncias explícitas (entrada,
 entrada2 a entrada6; saida, saida2 a saida6), cada uma com apelidos de porta
 próprios (sufixo 2 a 6, como vagasEntrada2 e sessaoSaida3) e as próprias ligações,
 num total de 35 conectores a mais (104 no simulador, eram 69). O pagamento ([1,4])
-                                                                               15
+                                                                               14
 
 
 
@@ -459,7 +450,7 @@ consultam a mesma sessão.
 
 
                     Fonte: Elaborado pelos autores no SysADL Studio (2026).
-                                                                                    16
+                                                                                    15
 
 
 
@@ -470,7 +461,7 @@ Figura 7 – BDD dos módulos com a hierarquia de composição (EstacionamentoMo
 
 
                 Fonte: Elaborado pelos autores no SysADL Studio (2026).
-                                                                                                            17
+                                                                                                            16
 
 
 
@@ -520,7 +511,7 @@ interno. As gravações usam portas simples de entrada; a consulta usa a porta
 composta I2O, que devolve a SessaoEstacionamento com o tempo de permanência
 e o status do pagamento calculados no momento da consulta. Ao gravar um
 RegistroPagamento, o banco calcula limiteSaida = horário do pagamento + tolerância.
-                                                                                                    18
+                                                                                                    17
 
 
 
@@ -556,7 +547,7 @@ a uma, Seção 3.4), o pagamento, as vagas, a administração e o banco. Cada ca
 tem seus apelidos de porta (sufixo 2 a 6) e as mesmas ligações da cancela 1: por
 exemplo, as 6 entradas recebem a mesma ocupação do módulo de vagas e enviam
 suas entradas à administração. O nível 0 tem 47 conectores.
-                                                                                                          19
+                                                                                                          18
 
 
 
@@ -588,7 +579,7 @@ entradaParaBD              TicketCN                    entrada.novaSessao       
                                                                                    oDB
 pagamentoParaBD            RegistroPagamentoCN         pagamento.registroPaga      bancoDados.pagamento
                                                        mento                       DB
-                                                                                                           20
+                                                                                                           19
 
 
 
@@ -632,14 +623,14 @@ e informa a entrada à administração.
            Ligação                              Origem                               Destino
 Conectores internos
 placaParaControleEntrada          cameraEntrada.placaLidaEntrada         controladorEntrada.placaEntrada
-                                                                                                              21
+passagemParaControleEntrada       sensorPassagemEntrada.passage          controladorEntrada.passagemEntr
+                                  mDetectadaEntrada                      ada
+                                                                                                              20
 
 
 
 
             Ligação                              Origem                                  Destino
-passagemParaControleEntrada         sensorPassagemEntrada.passage          controladorEntrada.passagemEntr
-                                    mDetectadaEntrada                      ada
 abrirCancelaEntrada                 controladorEntrada.comandoCanc         cancelaEntrada.cmdCancelaEntra
                                     elaEntrada                             da
 ticketParaImpressora                controladorEntrada.ticketEmitido       impressoraTicket.ticketImpressao
@@ -678,22 +669,21 @@ passagemParaControleSaida           sensorPassagemSaida.passagem           contr
 abrirCancelaSaida                   controladorSaida.comandoCancela        cancelaSaida.cmdCancelaSaida
                                     Saida
 Delegações (porta interna → porta proxy)
-                                                                                                             22
+delegação                           controladorSaida.consultaSessaoS       sessaoSaida
+                                    aida
+delegação                           controladorSaida.emergencia            emergenciaSaida
+delegação                           controladorSaida.saidaRegistrada       infoSaida
+                                                                                                             21
 
 
 
 
-             Ligação                               Origem                                  Destino
-delegação                             controladorSaida.consultaSessaoS       sessaoSaida
-                                      aida
-delegação                             controladorSaida.emergencia            emergenciaSaida
-delegação                             controladorSaida.saidaRegistrada       infoSaida
                                     Fonte: Elaborado pelos autores (2026).
 
 
 5.4 Módulo de Pagamento (ModuloPagamentoCP)
 
-       Portas      proxy:        sessaoTotem         (ConsultaSessaoO2I),                configuracaoTotem
+       Portas      proxy:        sessaoTotem         (ConsultaSessaoO2I),              configuracaoTotem
 (ConfiguracaoEstacionamentoIPT) e registroPagamento (RegistroPagamentoOPT).
 
        A tela do totem envia ao controlador uma única identificação (QR Code lido ou
@@ -710,7 +700,7 @@ pagamento no banco e emite o comprovante.
 
                    Tabela 10 – Conexões e delegações de ModuloPagamentoCP
 
-             Ligação                               Origem                                  Destino
+             Ligação                               Origem                                 Destino
 Conectores internos
 identificacaoParaControle             interfaceTotem.identificacaoSessa      controladorPagamento.identificaca
                                       o                                      oTotem
@@ -725,15 +715,12 @@ delegação                             controladorPagamento.consultaSe        s
                                       ssaoTotem
 delegação                             controladorPagamento.configuraca       configuracaoTotem
                                       oVigente
-                                                                                                          23
+delegação                             controladorPagamento.registroPag       registroPagamento
+                                      amentoEmitido
+                                    Fonte: Elaborado pelos autores (2026).
+                                                                                                          22
 
 
-
-
-            Ligação                             Origem                                Destino
-delegação                          controladorPagamento.registroPag       registroPagamento
-                                   amentoEmitido
-                                 Fonte: Elaborado pelos autores (2026).
 
 
 5.5 Módulo de Vagas (ModuloVagasCP)
@@ -774,7 +761,7 @@ configuracaoAdm           (ConfiguracaoEstacionamentoOPT)                       
 e a envia ao banco e aos totens. O MonitorOperacaoCP conta as entradas e saídas
 do dia e gera as estatísticas com a ocupação atual. O comando de emergência vai do
 painel do operador direto para a porta do módulo.
-                                                                                                             24
+                                                                                                             23
 
 
 
@@ -817,17 +804,16 @@ alocada.
 
        Cada atividade é formada por ações (AN) com uma única saída, ligadas às
 portas por delegação e entre si por fluxo. Cada ação é regida por uma restrição (EQ)
-                                                                                                    25
-
-
-
-
 em ALF que formaliza a regra do requisito. Dados mantidos entre execuções ficam
 em datastores.
+                                                                                                    24
+
+
+
 
                         Tabela 13 – Alocação das atividades aos controladores
 
-            Atividade                         Controlador                                   Ações
+            Atividade                          Controlador                                  Ações
 EntradaAC                          ControladorEntradaCP                   vle, re, gt
 PagamentoAC                        ControladorPagamentoCP                 ics, ct, rp, ec
 SaidaAC                            ControladorSaidaCP                     cs, vls, rs
@@ -835,17 +821,13 @@ VagasAC                            GerenciadorVagasCP                     ao
 AdministracaoAC                    ControladorAdministracaoCP             vc
 MonitorOperacaoAC                  MonitorOperacaoCP                      cte, cts, ge
                                  Fonte: Elaborado pelos autores (2026).
-                                                                               26
+
+                Figura 14 – BDD comportamental (EstacionamentoComportamento)
 
 
 
 
-             Figura 14 – BDD comportamental (EstacionamentoComportamento)
-
-
-
-
-                    Fonte: Elaborado pelos autores no SysADL Studio (2026).
+                         Fonte: Elaborado pelos autores no SysADL Studio (2026).
 
 
 6.1 Entrada (EntradaAC)
@@ -853,7 +835,7 @@ MonitorOperacaoAC                  MonitorOperacaoCP                      cte, c
       vle decide o comando da cancela a partir do sensor de passagem e da
 ocupação; re registra a entrada somente com a cancela aberta; gt gera o ticket. O
 identificador da cancela fica no datastore idCancelaEntrada.
-                                                                                                              27
+                                                                                                              25
 
 
 
@@ -884,21 +866,19 @@ GerarTicketAN (gt)              InformacoesEntrada → Ticket      GerarTicketEQ
        ics envia ao banco a identificação recebida da tela; ct calcula a tarifa com a
 sessão e a configuração vigente; rp registra o pagamento se o valor cobrir a tarifa; ec
 emite o comprovante.
-
-                          Figura 16 – Diagrama de atividade de PagamentoAC
-
+                                                                                                            26
 
 
 
-                          Fonte: Elaborado pelos autores no SysADL Studio (2026).
 
-                           Tabela 15 – Ações e restrições de PagamentoAC
-
-           Ação                       Entradas → Saída                       Restrição (regra)
-                                                                                                            28
+                            Figura 16 – Diagrama de atividade de PagamentoAC
 
 
 
+
+                            Fonte: Elaborado pelos autores no SysADL Studio (2026).
+
+                             Tabela 15 – Ações e restrições de PagamentoAC
 
             Ação                        Entradas → Saída                       Restrição (regra)
 IdentificarSessaoAN (ics)        identificação → ConsultaSessao    IdentificarSessaoEQ: a consulta usa o QR
@@ -924,35 +904,36 @@ EmitirComprovanteAN (ec)         registro, sessão →                EmitirComp
        cs monta a consulta pela placa lida; vls decide o comando da cancela, abrindo-
 a em emergência independentemente do pagamento; rs registra a saída somente
 com a cancela aberta.
-
-                              Figura 17 – Diagrama de atividade de SaidaAC
-
-
-
-
-                            Fonte: Elaborado pelos autores no SysADL Studio (2026).
-
-                                Tabela 16 – Ações e restrições de SaidaAC
-
-            Ação                        Entradas → Saída                       Restrição (regra)
-ConsultarSessaoPorPlacaAN        placa → ConsultaSessao            ConsultarSessaoPorPlacaEQ: a consulta
-(cs)                                                               usa a placa lida (req. 1.2.3).
-                                                                                                             29
+                                                                                                       27
 
 
 
 
-           Ação                        Entradas → Saída                       Restrição (regra)
-VerificarLiberacaoSaidaAN       sessão, passagem, emergência      VerificarLiberacaoSaidaEQ: Abrir se
-(vls)                           → ComandoCancela                  emergência ativada, ou se há veículo, a
-                                                                  sessão existe e o status é
-                                                                  PagoDentroTolerancia; senão Fechar (req.
-                                                                  1.2.4, 1.2.6, 2.3 e 2.7).
-RegistrarSaidaAN (rs)           placa, comando, sessão,           pré: CancelaAbertaEQ; pós:
-                                idCancela → InformacoesSaida      RegistrarSaidaEQ (placa, cancela e ticket
-                                                                  da sessão, quando encontrada) (req.
-                                                                  1.2.3).
-                                   Fonte: Elaborado pelos autores (2026).
+                            Figura 17 – Diagrama de atividade de SaidaAC
+
+
+
+
+                        Fonte: Elaborado pelos autores no SysADL Studio (2026).
+
+                             Tabela 16 – Ações e restrições de SaidaAC
+
+           Ação                     Entradas → Saída                       Restrição (regra)
+ConsultarSessaoPorPlacaAN      placa → ConsultaSessao          ConsultarSessaoPorPlacaEQ: a consulta
+(cs)                                                           usa a placa lida (req. 1.2.3).
+VerificarLiberacaoSaidaAN      sessão, passagem, emergência    VerificarLiberacaoSaidaEQ: Abrir se
+(vls)                          → ComandoCancela                emergência ativada, ou se há veículo, a
+                                                               sessão existe e o status é
+                                                               PagoDentroTolerancia; senão Fechar (req.
+                                                               1.2.4, 1.2.6, 2.3 e 2.7).
+RegistrarSaidaAN (rs)          placa, comando, sessão,         pré: CancelaAbertaEQ; pós:
+                               idCancela → InformacoesSaida    RegistrarSaidaEQ (placa, cancela e ticket
+                                                               da sessão, quando encontrada) (req.
+                                                               1.2.3).
+                                 Fonte: Elaborado pelos autores (2026).
+                                                                                                            28
+
+
 
 
 6.4 Vagas (VagasAC)
@@ -963,10 +944,10 @@ e não um contador, leituras repetidas não alteram a ocupação.
 
                                Tabela 17 – Ações e restrições de VagasAC
 
-           Ação                        Entradas → Saída                       Restrição (regra)
-AtualizarOcupacaoAN (ao)        estado dos sensores →             AtualizarOcupacaoEQ: ocupadas + livres
-                                ControleVagas                     = número de sensores; livres ≥ 0; lotado
-                                                                  quando livres = 0 (req. 1.4.1 e 1.4.3).
+           Ação                       Entradas → Saída                       Restrição (regra)
+AtualizarOcupacaoAN (ao)        estado dos sensores →            AtualizarOcupacaoEQ: ocupadas + livres
+                                ControleVagas                    = número de sensores; livres ≥ 0; lotado
+                                                                 quando livres = 0 (req. 1.4.1 e 1.4.3).
                                    Fonte: Elaborado pelos autores (2026).
 
 
@@ -978,33 +959,35 @@ guardando a última placa contada para não contar o mesmo evento duas vezes, e 
 monta as estatísticas. VagasAC e AdministracaoAC têm uma única ação cada, por
 isso seus diagramas de atividade foram omitidos.
 
-                        Figura 18 – Diagrama de atividade de MonitorOperacaoAC
+                    Figura 18 – Diagrama de atividade de MonitorOperacaoAC
 
 
 
 
-                           Fonte: Elaborado pelos autores no SysADL Studio (2026).
-                                                                                                            30
+                        Fonte: Elaborado pelos autores no SysADL Studio (2026).
+
+                             Tabela 18 – Ações e restrições da administração
+
+           Ação                       Entradas → Saída                       Restrição (regra)
+ValidarConfiguracaoAN (vc)      configuração → configuração      pré: ConfiguracaoValidaEQ (capacidade >
+                                                                 0 e tarifa ≥ 0); pós:
+                                                                 ValidarConfiguracaoEQ (req. 1.1).
+                                                                                                         29
 
 
 
 
-                              Tabela 18 – Ações e restrições da administração
-
-           Ação                        Entradas → Saída                       Restrição (regra)
-ValidarConfiguracaoAN (vc)       configuração → configuração      pré: ConfiguracaoValidaEQ (capacidade >
-                                                                  0 e tarifa ≥ 0); pós:
-                                                                  ValidarConfiguracaoEQ (req. 1.1).
-ContabilizarEntradaAN (cte)      entrada, fluxo anterior →        ContabilizarEntradaEQ: após uma entrada
-                                 FluxoVeiculos                    registrada, o dia tem ao menos uma
-                                                                  entrada (req. 1.5).
-ContabilizarSaidaAN (cts)        saída, fluxo → FluxoVeiculos     ContabilizarSaidaEQ: soma a saída sem
-                                                                  alterar as entradas (req. 1.5).
-GerarEstatisticasAN (ge)         ocupação, fluxo →                GerarEstatisticasEQ: taxaOcupacao =
-                                 EstatisticasOperacionais         ocupadas ÷ (ocupadas + livres), mais
-                                                                  vagas livres e entradas e saídas do dia
-                                                                  (req. 1.5).
-                                    Fonte: Elaborado pelos autores (2026).
+           Ação                     Entradas → Saída                       Restrição (regra)
+ContabilizarEntradaAN (cte)   entrada, fluxo anterior →        ContabilizarEntradaEQ: após uma entrada
+                              FluxoVeiculos                    registrada, o dia tem ao menos uma
+                                                               entrada (req. 1.5).
+ContabilizarSaidaAN (cts)     saída, fluxo → FluxoVeiculos     ContabilizarSaidaEQ: soma a saída sem
+                                                               alterar as entradas (req. 1.5).
+GerarEstatisticasAN (ge)      ocupação, fluxo →                GerarEstatisticasEQ: taxaOcupacao =
+                              EstatisticasOperacionais         ocupadas ÷ (ocupadas + livres), mais
+                                                               vagas livres e entradas e saídas do dia
+                                                               (req. 1.5).
+                                 Fonte: Elaborado pelos autores (2026).
 
 
 6.6 Visão de Execução (Executáveis)
@@ -1036,23 +1019,22 @@ executável verifica a pré-condição no início e não produz saída quando el
 
    2. O controlador de entrada verifica, pela ocupação calculada a partir dos
        sensores, se há vaga.
-                                                                                   31
-
-
-
 
    3. Havendo vaga, a cancela abre e o ticket com QR Code é impresso e gravado
-      no banco.
+       no banco.
 
    4. A entrada, com a identificação da cancela, é enviada à administração, que a
-      soma ao fluxo do dia.
+       soma ao fluxo do dia.
+                                                                                   30
+
+
 
 
 7.2 Pagamento
    1. Em um dos 4 totens, o usuário lê o QR Code ou digita a placa.
 
    2. O controlador consulta a sessão no banco e calcula o valor com o tempo de
-      permanência e a tarifa vigente.
+       permanência e a tarifa vigente.
 
    3. A tela mostra o valor e o usuário paga com cartão ou Pix no próprio totem.
 
@@ -1063,40 +1045,39 @@ executável verifica a pré-condição no início e não produz saída quando el
    1. A câmera lê a placa e o controlador consulta a sessão no banco.
 
    2. Se o pagamento estiver dentro da tolerância, a cancela abre; se não houver
-      pagamento ou a tolerância tiver expirado, a cancela permanece fechada e o
-      usuário volta ao totem para pagar o excedente.
+       pagamento ou a tolerância tiver expirado, a cancela permanece fechada e o
+       usuário volta ao totem para pagar o excedente.
 
    3. A saída é gravada no banco e enviada à administração.
 
 
 7.4 Vagas
 
-      Cada mudança de um dos 100 sensores atualiza a ocupação, que é exibida
+       Cada mudança de um dos 100 sensores atualiza a ocupação, que é exibida
 nos painéis das entradas e enviada às cancelas de entrada e à administração.
 
 
 7.5 Emergência
 
-      O operador aciona a emergência no painel e os controladores de saída abrem
+       O operador aciona a emergência no painel e os controladores de saída abrem
 as cancelas independentemente do pagamento, mesmo que a sessão não seja
 encontrada.
 
 
 8. Tolerância de Pagamento
 
-      A tolerância impede que o usuário pague e continue estacionado
+       A tolerância impede que o usuário pague e continue estacionado
 indefinidamente. Ao registrar o pagamento, o banco grava limiteSaida = horário do
-                                                                                                             32
-
-
-
-
 pagamento + tolerância e, em cada consulta, devolve o status avaliado naquele
 momento:
 
    ●   NaoPago: a saída é bloqueada.
 
    ●   PagoDentroTolerancia: a saída é liberada.
+                                                                                                             31
+
+
+
 
    ●   PagoToleranciaExpirada: a saída é bloqueada e, no totem, é cobrado apenas
        o valor excedente (tempo total × tarifa − valor já pago).
@@ -1104,7 +1085,7 @@ momento:
 
 9. Execução e Validação no SysADL Studio
 
-       O       modelo         foi       executado             no           SysADL            Studio        Web
+       O        modelo        foi       executado             no           SysADL            Studio        Web
 (sysadl.imd.ufrn.br/sysadlstudio-web), que converte o .sysadl em JavaScript, permite
 definir valores para as portas de saída dos componentes boundary, salvá-los como
 cenários com saídas esperadas e validar todos os cenários. O build final resolveu
@@ -1124,7 +1105,7 @@ os comandos das cancelas de entrada e de saída.
 
                             Tabela 19 – Cenários de teste e resultados
 
-        Cenário                             Situação                           Esperado          Resultado
+         Cenário                            Situação                           Esperado          Resultado
                                                                             (entrada / saída)
 C1 Jornada completa QR     3 h de permanência, pagamento por QR             Abrir / Abrir       Aprovado
 pago                       Code de R$ 15,00, saída dentro da
@@ -1133,21 +1114,21 @@ C2 Estacionamento lotado   O sensor de vaga indica ocupação total. A        Fe
                            entrada não gera ticket nem registro.
 C3 Pagamento pela placa    Identificação pela placa digitada no totem,      Abrir / Abrir       Aprovado
                            sem QR Code.
-                                                                                                          33
+C4 Tolerância expirada     4 h com R$ 15,00 já pagos: o totem cobra         Abrir / Fechar      Aprovado
+                           só o excedente de R$ 5,00 e a saída é
+                           bloqueada.
+C5 Emergência              Emergência ativada e sessão não                  Abrir / Abrir       Aprovado
+                           encontrada: a saída abre e é registrada
+                           sem ticket.
+C6 Saída sem pagamento     Sessão encontrada com status NaoPago:            Abrir / Fechar      Aprovado
+                           a saída é bloqueada e não é registrada.
+                                                                                                          32
 
 
 
 
          Cenário                             Situação                       Esperado          Resultado
                                                                          (entrada / saída)
-C4 Tolerância expirada       4 h com R$ 15,00 já pagos: o totem cobra    Abrir / Fechar      Aprovado
-                             só o excedente de R$ 5,00 e a saída é
-                             bloqueada.
-C5 Emergência                Emergência ativada e sessão não             Abrir / Abrir       Aprovado
-                             encontrada: a saída abre e é registrada
-                             sem ticket.
-C6 Saída sem pagamento       Sessão encontrada com status NaoPago:       Abrir / Fechar      Aprovado
-                             a saída é bloqueada e não é registrada.
 C7 Pico de movimento (6      6 placas (ABC1D21 a ABC1D26) e os 12        6 × Abrir / 6 ×     Aprovado
 cancelas)                    sensores de passagem em Presenca, com       Abrir
                              vaga livre: as 6 entradas e as 6 saídas
@@ -1176,17 +1157,16 @@ então as 6 instâncias têm o mesmo id; há uma única entrada de sessão do ba
 a mesma sessão enquanto as câmeras leem placas diferentes; e, no C8, a lotação
 vem do único sensor de vaga do simulador, de modo que o cenário não representa
 100 vagas ocupadas.
-                                                                                   34
+
+                       Figura 19 – Validação dos cenários no SysADL Studio
 
 
 
 
-                      Figura 19 – Validação dos cenários no SysADL Studio
+                          Fonte: Elaborado pelos autores no SysADL Studio (2026).
+                                                                                    33
 
 
-
-
-                       Fonte: Elaborado pelos autores no SysADL Studio (2026).
 
 
 9.2 Alterações feitas a partir da execução
@@ -1214,24 +1194,23 @@ feitas:
    ●      Pré-condições nos executáveis: com o estacionamento lotado, a cancela
           fechava, mas o ticket era gerado, porque o SysADL Studio ignora pré-
           condições e só verifica pós-condições. Os executáveis de registro de entrada
-                                                                                   35
+          e saída, cálculo de tarifa, registro de pagamento e validação de configuração
+          passaram a verificar a pré-condição.
+
+   ●      Ocupação sem acumular: a ocupação passou a vir do estado de todos os
+          sensores, e os contadores do dia guardam a última placa contada, para que
+          leituras repetidas não alterem os valores.
+
+   ●      Tempo de permanência: contas com DataHorario falhavam por falta de
+          relógio. O banco passou a devolver o tempoPermanencia na sessão e a
+          calcular o limiteSaida com a tolerância enviada no pagamento.
+
+   ●      Criação de valores: new Tipo não é suportado na execução; os executáveis
+          passaram a usar let x : Tipo e preencher os atributos.
+                                                                                   34
 
 
 
-
-       e saída, cálculo de tarifa, registro de pagamento e validação de configuração
-       passaram a verificar a pré-condição.
-
-   ●   Ocupação sem acumular: a ocupação passou a vir do estado de todos os
-       sensores, e os contadores do dia guardam a última placa contada, para que
-       leituras repetidas não alterem os valores.
-
-   ●   Tempo de permanência: contas com DataHorario falhavam por falta de
-       relógio. O banco passou a devolver o tempoPermanencia na sessão e a
-       calcular o limiteSaida com a tolerância enviada no pagamento.
-
-   ●   Criação de valores: new Tipo não é suportado na execução; os executáveis
-       passaram a usar let x : Tipo e preencher os atributos.
 
    ●   Emergência: a ação separada de emergência gerava um segundo comando
        para a mesma cancela; a regra ficou apenas em VerificarLiberacaoSaidaEQ.
@@ -1257,10 +1236,6 @@ mantidas nesta versão:
 
    ●   Dispositivos não tomam decisões: câmeras, sensores, cancelas e telas são
        boundary e apenas captam dados ou executam comandos.
-                                                                                    36
-
-
-
 
    ●   Controladores por módulo: o antigo GerenciadorEstacionamentoCP, que
        centralizava as decisões, foi substituído por um controlador em cada módulo.
@@ -1276,6 +1251,10 @@ mantidas nesta versão:
        por entrada; as portas que recebem dados desses módulos têm a
        multiplicidade correspondente. As informações de entrada e saída passaram
        a indicar a cancela utilizada.
+                                                                                  35
+
+
+
 
    ●   Visão comportamental e de execução: 6 atividades, 15 ações, 19 restrições
        e 15 executáveis, alocados a controladores e ações, com os requisitos ligados
@@ -1300,12 +1279,7 @@ revelou um ciclo de dependência, uma porta que bloqueava o totem e regras não
 aplicadas, todos corrigidos no modelo.
 
        Ficam fora do escopo o aplicativo móvel, um gateway de pagamento e o
-funcionamento     interno   do   banco.   O   código   completo   está    no   arquivo
-                                                                         37
-
-
-
-
+funcionamento    interno   do   banco.   O   código   completo   está   no   arquivo
 EstacionamentoSystemRevisado.sysadl, e a pasta sysadl_studio_projeto traz o
 modelo e os cenários prontos para importação no SysADL Studio.
 

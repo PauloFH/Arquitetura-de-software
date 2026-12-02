@@ -5,7 +5,7 @@ Autores: Luis Eduardo Fernandes Candido e Paulo Roberto Fernandes Holanda
 CONTEUDO DA PASTA
 -----------------
 relatorio_final.pdf
-    Relatorio final em PDF (37 paginas).
+    Relatorio final em PDF (35 paginas).
 
 EstacionamentoSystemRevisado.sysadl
     Codigo SysADL final do modelo: tipos, portas, conectores, componentes,

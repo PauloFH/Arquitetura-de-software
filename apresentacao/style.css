@@ -237,3 +237,6 @@ body.on-dark #hud-n{color:#CFD8E1;background:rgba(13,24,36,.7)}
 .val table.cen small{font-size:21px;margin-top:2px}
 .val table.cen td b{font-size:30px}
 .val .total{margin-top:14px;font-size:46px}
+.ent{gap:56px}
+.ent ol.legend{flex:1;min-width:0;padding-top:6px}
+.ent ol.legend li{font-size:30px;margin-bottom:16px}

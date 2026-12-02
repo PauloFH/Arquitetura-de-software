@@ -1,0 +1,1323 @@
+{
+  "name": "SysADL_types",
+  "type": "BDD Structural",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "package": "SysADL.types",
+  "sysadlPackage": "SysADL.types",
+  "structuralKind": "types",
+  "nodes": [
+    {
+      "id": "valuetype_Int",
+      "type": "valuetype",
+      "position": {
+        "x": 60,
+        "y": 60
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "Int",
+        "name": "Int",
+        "width": 170,
+        "height": 84,
+        "extendsType": null,
+        "unit": null,
+        "dimension": null,
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "valuetype_Boolean",
+      "type": "valuetype",
+      "position": {
+        "x": 290,
+        "y": 60
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "Boolean",
+        "name": "Boolean",
+        "width": 170,
+        "height": 84,
+        "extendsType": null,
+        "unit": null,
+        "dimension": null,
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "valuetype_String",
+      "type": "valuetype",
+      "position": {
+        "x": 520,
+        "y": 60
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "String",
+        "name": "String",
+        "width": 170,
+        "height": 84,
+        "extendsType": null,
+        "unit": null,
+        "dimension": null,
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "valuetype_Void",
+      "type": "valuetype",
+      "position": {
+        "x": 750,
+        "y": 60
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "Void",
+        "name": "Void",
+        "width": 170,
+        "height": 84,
+        "extendsType": null,
+        "unit": null,
+        "dimension": null,
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "valuetype_Real",
+      "type": "valuetype",
+      "position": {
+        "x": 980,
+        "y": 60
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "Real",
+        "name": "Real",
+        "width": 170,
+        "height": 84,
+        "extendsType": null,
+        "unit": null,
+        "dimension": null,
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "valuetype_DataType",
+      "type": "valuetype",
+      "position": {
+        "x": 1210,
+        "y": 60
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "DataType",
+        "name": "DataType",
+        "width": 170,
+        "height": 84,
+        "extendsType": null,
+        "unit": null,
+        "dimension": "Data",
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "valuetype_HorarioStandardTimeType",
+      "type": "valuetype",
+      "position": {
+        "x": 1440,
+        "y": 60
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "HorarioStandardTimeType",
+        "name": "HorarioStandardTimeType",
+        "width": 170,
+        "height": 84,
+        "extendsType": null,
+        "unit": "HorarioStandardTime",
+        "dimension": "Horario",
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "valuetype_Duration",
+      "type": "valuetype",
+      "position": {
+        "x": 1670,
+        "y": 60
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "Duration",
+        "name": "Duration",
+        "width": 170,
+        "height": 84,
+        "extendsType": null,
+        "unit": "TempoStandard",
+        "dimension": "Tempo",
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "valuetype_Money",
+      "type": "valuetype",
+      "position": {
+        "x": 1900,
+        "y": 60
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "Money",
+        "name": "Money",
+        "width": 170,
+        "height": 84,
+        "extendsType": null,
+        "unit": "MoedaBRL",
+        "dimension": "Moeda",
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "datatype_Placa",
+      "type": "datatype",
+      "position": {
+        "x": 60,
+        "y": 600
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "Placa",
+        "name": "Placa",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "valor",
+            "type": "String"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_QRCode",
+      "type": "datatype",
+      "position": {
+        "x": 390,
+        "y": 600
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "QRCode",
+        "name": "QRCode",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "codigo",
+            "type": "String"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_DataHorario",
+      "type": "datatype",
+      "position": {
+        "x": 720,
+        "y": 600
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "DataHorario",
+        "name": "DataHorario",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "data",
+            "type": "DataType"
+          },
+          {
+            "name": "hora",
+            "type": "HorarioStandardTimeType"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_InformacoesEntrada",
+      "type": "datatype",
+      "position": {
+        "x": 1050,
+        "y": 600
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "InformacoesEntrada",
+        "name": "InformacoesEntrada",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "placa",
+            "type": "Placa"
+          },
+          {
+            "name": "horario",
+            "type": "DataHorario"
+          },
+          {
+            "name": "cancelaId",
+            "type": "String"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_Ticket",
+      "type": "datatype",
+      "position": {
+        "x": 1380,
+        "y": 600
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "Ticket",
+        "name": "Ticket",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "id",
+            "type": "String"
+          },
+          {
+            "name": "qrCode",
+            "type": "QRCode"
+          },
+          {
+            "name": "placa",
+            "type": "Placa"
+          },
+          {
+            "name": "horarioEntrada",
+            "type": "DataHorario"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_InformacoesSaida",
+      "type": "datatype",
+      "position": {
+        "x": 1710,
+        "y": 600
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "InformacoesSaida",
+        "name": "InformacoesSaida",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "ticketId",
+            "type": "String"
+          },
+          {
+            "name": "placa",
+            "type": "Placa"
+          },
+          {
+            "name": "horario",
+            "type": "DataHorario"
+          },
+          {
+            "name": "cancelaId",
+            "type": "String"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_Vaga",
+      "type": "datatype",
+      "position": {
+        "x": 2040,
+        "y": 600
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "Vaga",
+        "name": "Vaga",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "id",
+            "type": "String"
+          },
+          {
+            "name": "status",
+            "type": "DeteccaoVeiculo"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_ControleVagas",
+      "type": "datatype",
+      "position": {
+        "x": 60,
+        "y": 900
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "ControleVagas",
+        "name": "ControleVagas",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "vagasOcupadas",
+            "type": "Int"
+          },
+          {
+            "name": "vagasLivres",
+            "type": "Int"
+          },
+          {
+            "name": "lotado",
+            "type": "Boolean"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_FluxoVeiculos",
+      "type": "datatype",
+      "position": {
+        "x": 390,
+        "y": 900
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "FluxoVeiculos",
+        "name": "FluxoVeiculos",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "entradasDia",
+            "type": "Int"
+          },
+          {
+            "name": "saidasDia",
+            "type": "Int"
+          },
+          {
+            "name": "ultimaEntrada",
+            "type": "String"
+          },
+          {
+            "name": "ultimaSaida",
+            "type": "String"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_EstatisticasOperacionais",
+      "type": "datatype",
+      "position": {
+        "x": 720,
+        "y": 900
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "EstatisticasOperacionais",
+        "name": "EstatisticasOperacionais",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "taxaOcupacao",
+            "type": "Real"
+          },
+          {
+            "name": "vagasLivres",
+            "type": "Int"
+          },
+          {
+            "name": "entradasDia",
+            "type": "Int"
+          },
+          {
+            "name": "saidasDia",
+            "type": "Int"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_ConfiguracaoEstacionamento",
+      "type": "datatype",
+      "position": {
+        "x": 1050,
+        "y": 900
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "ConfiguracaoEstacionamento",
+        "name": "ConfiguracaoEstacionamento",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "capacidade",
+            "type": "Int"
+          },
+          {
+            "name": "tipoOperacao",
+            "type": "TipoOperacao"
+          },
+          {
+            "name": "tarifaPorHora",
+            "type": "Money"
+          },
+          {
+            "name": "toleranciaPagamento",
+            "type": "Duration"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_ConsultaSessao",
+      "type": "datatype",
+      "position": {
+        "x": 1380,
+        "y": 900
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "ConsultaSessao",
+        "name": "ConsultaSessao",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "qrCode",
+            "type": "QRCode"
+          },
+          {
+            "name": "placa",
+            "type": "Placa"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_SessaoEstacionamento",
+      "type": "datatype",
+      "position": {
+        "x": 1710,
+        "y": 900
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "SessaoEstacionamento",
+        "name": "SessaoEstacionamento",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "encontrada",
+            "type": "Boolean"
+          },
+          {
+            "name": "ticket",
+            "type": "Ticket"
+          },
+          {
+            "name": "statusPagamento",
+            "type": "StatusPagamento"
+          },
+          {
+            "name": "valorPago",
+            "type": "Money"
+          },
+          {
+            "name": "limiteSaida",
+            "type": "DataHorario"
+          },
+          {
+            "name": "tempoPermanencia",
+            "type": "Duration"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_CalculoTarifa",
+      "type": "datatype",
+      "position": {
+        "x": 2040,
+        "y": 900
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "CalculoTarifa",
+        "name": "CalculoTarifa",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "ticketId",
+            "type": "String"
+          },
+          {
+            "name": "tempoPermanencia",
+            "type": "Duration"
+          },
+          {
+            "name": "valorDevido",
+            "type": "Money"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_EfetuarPagamento",
+      "type": "datatype",
+      "position": {
+        "x": 60,
+        "y": 1200
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "EfetuarPagamento",
+        "name": "EfetuarPagamento",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "ticketId",
+            "type": "String"
+          },
+          {
+            "name": "valor",
+            "type": "Money"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_RegistroPagamento",
+      "type": "datatype",
+      "position": {
+        "x": 390,
+        "y": 1200
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "RegistroPagamento",
+        "name": "RegistroPagamento",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "ticketId",
+            "type": "String"
+          },
+          {
+            "name": "valorPago",
+            "type": "Money"
+          },
+          {
+            "name": "horarioPagamento",
+            "type": "DataHorario"
+          },
+          {
+            "name": "limiteSaida",
+            "type": "DataHorario"
+          },
+          {
+            "name": "tolerancia",
+            "type": "Duration"
+          },
+          {
+            "name": "status",
+            "type": "StatusPagamento"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "datatype_Comprovante",
+      "type": "datatype",
+      "position": {
+        "x": 720,
+        "y": 1200
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "Comprovante",
+        "name": "Comprovante",
+        "width": 280,
+        "height": 110,
+        "superType": null,
+        "attributes": [
+          {
+            "name": "ticketId",
+            "type": "String"
+          },
+          {
+            "name": "placa",
+            "type": "Placa"
+          },
+          {
+            "name": "horarioEntrada",
+            "type": "DataHorario"
+          },
+          {
+            "name": "horarioPagamento",
+            "type": "DataHorario"
+          },
+          {
+            "name": "valorPago",
+            "type": "Money"
+          },
+          {
+            "name": "limiteSaida",
+            "type": "DataHorario"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "enumeration_ComandoCancela",
+      "type": "enumeration",
+      "position": {
+        "x": 60,
+        "y": 1520
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "ComandoCancela",
+        "name": "ComandoCancela",
+        "width": 280,
+        "height": 110,
+        "literals": [
+          "Abrir",
+          "Fechar"
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "enumeration_ComandoEmergencia",
+      "type": "enumeration",
+      "position": {
+        "x": 390,
+        "y": 1520
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "ComandoEmergencia",
+        "name": "ComandoEmergencia",
+        "width": 280,
+        "height": 110,
+        "literals": [
+          "Ativar",
+          "Desativar"
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "enumeration_DeteccaoVeiculo",
+      "type": "enumeration",
+      "position": {
+        "x": 720,
+        "y": 1520
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "DeteccaoVeiculo",
+        "name": "DeteccaoVeiculo",
+        "width": 280,
+        "height": 110,
+        "literals": [
+          "Presenca",
+          "Ausente"
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "enumeration_StatusPagamento",
+      "type": "enumeration",
+      "position": {
+        "x": 1050,
+        "y": 1520
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "StatusPagamento",
+        "name": "StatusPagamento",
+        "width": 280,
+        "height": 110,
+        "literals": [
+          "NaoPago",
+          "PagoDentroTolerancia",
+          "PagoToleranciaExpirada"
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "enumeration_TipoOperacao",
+      "type": "enumeration",
+      "position": {
+        "x": 1380,
+        "y": 1520
+      },
+      "width": 280,
+      "height": 110,
+      "style": {
+        "width": 280,
+        "height": 110
+      },
+      "data": {
+        "label": "TipoOperacao",
+        "name": "TipoOperacao",
+        "width": 280,
+        "height": 110,
+        "literals": [
+          "Publico",
+          "Privado"
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 280,
+        "height": 110
+      }
+    },
+    {
+      "id": "dimension_Data",
+      "type": "dimension",
+      "position": {
+        "x": 60,
+        "y": 400
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "Data",
+        "name": "Data",
+        "width": 170,
+        "height": 84,
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "dimension_Horario",
+      "type": "dimension",
+      "position": {
+        "x": 290,
+        "y": 400
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "Horario",
+        "name": "Horario",
+        "width": 170,
+        "height": 84,
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "dimension_Tempo",
+      "type": "dimension",
+      "position": {
+        "x": 520,
+        "y": 400
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "Tempo",
+        "name": "Tempo",
+        "width": 170,
+        "height": 84,
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "dimension_Moeda",
+      "type": "dimension",
+      "position": {
+        "x": 750,
+        "y": 400
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "Moeda",
+        "name": "Moeda",
+        "width": 170,
+        "height": 84,
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "unit_DataUnit",
+      "type": "unit",
+      "position": {
+        "x": 60,
+        "y": 230
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "DataUnit",
+        "name": "DataUnit",
+        "width": 170,
+        "height": 84,
+        "dimension": "Data",
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "unit_HorarioStandardTime",
+      "type": "unit",
+      "position": {
+        "x": 290,
+        "y": 230
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "HorarioStandardTime",
+        "name": "HorarioStandardTime",
+        "width": 170,
+        "height": 84,
+        "dimension": null,
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "unit_TempoStandard",
+      "type": "unit",
+      "position": {
+        "x": 520,
+        "y": 230
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "TempoStandard",
+        "name": "TempoStandard",
+        "width": 170,
+        "height": 84,
+        "dimension": null,
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    },
+    {
+      "id": "unit_MoedaBRL",
+      "type": "unit",
+      "position": {
+        "x": 750,
+        "y": 230
+      },
+      "width": 170,
+      "height": 84,
+      "style": {
+        "width": 170,
+        "height": 84
+      },
+      "data": {
+        "label": "MoedaBRL",
+        "name": "MoedaBRL",
+        "width": 170,
+        "height": 84,
+        "dimension": null,
+        "orphan": false
+      },
+      "measured": {
+        "width": 170,
+        "height": 84
+      }
+    }
+  ],
+  "edges": [],
+  "isDiagram": true,
+  "viewport": {
+    "x": 252.38114754098365,
+    "y": -34.92418032786884,
+    "zoom": 0.6008196721311475
+  }
+}

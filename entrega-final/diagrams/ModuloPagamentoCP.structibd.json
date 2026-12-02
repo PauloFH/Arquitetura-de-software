@@ -1,0 +1,91 @@
+{
+  "name": "ModuloPagamentoCP",
+  "type": "IBD Structural",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "nodes": [
+    {
+      "id": "proxy:configuracaoTotem",
+      "type": "ibdProxy",
+      "position": {
+        "x": 200,
+        "y": 120
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "proxy:sessaoTotem",
+      "type": "ibdProxy",
+      "position": {
+        "x": 200,
+        "y": 280
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "proxy:registroPagamento",
+      "type": "ibdProxy",
+      "position": {
+        "x": 2000,
+        "y": 170
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:interfaceTotem",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1450,
+        "y": 600
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:controladorPagamento",
+      "type": "ibdInstance",
+      "position": {
+        "x": 950,
+        "y": 150
+      },
+      "data": {
+        "orphan": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "route:conn:conn_ModuloPagamentoCP_tarifaParaTela_1_0",
+      "type": "sysadl-route",
+      "source": "inst:controladorPagamento",
+      "target": "inst:interfaceTotem",
+      "hidden": true,
+      "selectable": false,
+      "focusable": false,
+      "deletable": false,
+      "data": {
+        "routeFor": "conn:conn_ModuloPagamentoCP_tarifaParaTela_1_0",
+        "bendpoints": [
+          {
+            "x": 1105.5291666666667,
+            "y": 529.0951388888889
+          }
+        ]
+      }
+    }
+  ],
+  "package": "EstacionamentoModulos",
+  "componentName": "ModuloPagamentoCP",
+  "isDiagram": true,
+  "viewport": {
+    "x": -95.6367869615832,
+    "y": 69.52095459837017,
+    "zoom": 0.8381839348079162
+  }
+}

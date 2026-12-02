@@ -1,0 +1,104 @@
+{
+  "name": "ModuloEntradaCP",
+  "type": "IBD Structural",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "nodes": [
+    {
+      "id": "proxy:vagasEntrada",
+      "type": "ibdProxy",
+      "position": {
+        "x": 40,
+        "y": 250
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "proxy:infoEntrada",
+      "type": "ibdProxy",
+      "position": {
+        "x": 2150,
+        "y": 215
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "proxy:novaSessao",
+      "type": "ibdProxy",
+      "position": {
+        "x": 2150,
+        "y": 315
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:cameraEntrada",
+      "type": "ibdInstance",
+      "position": {
+        "x": 450,
+        "y": 80
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:sensorPassagemEntrada",
+      "type": "ibdInstance",
+      "position": {
+        "x": 450,
+        "y": 380
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:cancelaEntrada",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1750,
+        "y": 80
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:impressoraTicket",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1750,
+        "y": 380
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:controladorEntrada",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1100,
+        "y": 230
+      },
+      "data": {
+        "orphan": false
+      }
+    }
+  ],
+  "edges": [],
+  "package": "EstacionamentoModulos",
+  "componentName": "ModuloEntradaCP",
+  "isDiagram": true,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.6
+  }
+}

@@ -1,0 +1,212 @@
+{
+  "name": "SistemaEstacionamentoCP",
+  "type": "IBD Structural",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "nodes": [
+    {
+      "id": "inst:entrada",
+      "type": "ibdInstance",
+      "position": {
+        "x": 400,
+        "y": 80
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:entrada2",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1150,
+        "y": 80
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:entrada3",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1900,
+        "y": 80
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:entrada4",
+      "type": "ibdInstance",
+      "position": {
+        "x": 400,
+        "y": 410
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:entrada5",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1150,
+        "y": 410
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:entrada6",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1900,
+        "y": 410
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:saida",
+      "type": "ibdInstance",
+      "position": {
+        "x": 400,
+        "y": 740
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:saida2",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1150,
+        "y": 740
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:saida3",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1900,
+        "y": 740
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:saida4",
+      "type": "ibdInstance",
+      "position": {
+        "x": 400,
+        "y": 1070
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:saida5",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1150,
+        "y": 1070
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:saida6",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1900,
+        "y": 1070
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:pagamento",
+      "type": "ibdInstance",
+      "position": {
+        "x": 400,
+        "y": 1400
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:vagas",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1150,
+        "y": 1400
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:administracao",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1900,
+        "y": 1400
+      },
+      "data": {
+        "orphan": false
+      }
+    },
+    {
+      "id": "inst:bancoDados",
+      "type": "ibdInstance",
+      "position": {
+        "x": 400,
+        "y": 1730
+      },
+      "data": {
+        "orphan": false
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "route:conn:conn_SistemaEstacionamentoCP_configuracaoParaBD_9_0",
+      "type": "sysadl-route",
+      "source": "inst:administracao",
+      "target": "inst:bancoDados",
+      "hidden": true,
+      "selectable": false,
+      "focusable": false,
+      "deletable": false,
+      "data": {
+        "routeFor": "conn:conn_SistemaEstacionamentoCP_configuracaoParaBD_9_0",
+        "bendpoints": [
+          {
+            "x": 977.8112715059575,
+            "y": 1587.9326346076555
+          }
+        ]
+      }
+    }
+  ],
+  "package": "EstacionamentoModulos",
+  "componentName": "SistemaEstacionamentoCP",
+  "isDiagram": true,
+  "viewport": {
+    "x": -273.88949167134024,
+    "y": -1414.725537991672,
+    "zoom": 1.2483305489016119
+  }
+}

@@ -1,0 +1,1983 @@
+{
+  "name": "EstacionamentoSystemRevisado_FR",
+  "type": "Requirements Diagram",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "nodes": [
+    {
+      "id": "req_SistemaGestaoControleEstacionamento_0",
+      "type": "requirement",
+      "position": {
+        "x": 3113,
+        "y": 50
+      },
+      "width": 300,
+      "height": 338,
+      "style": {
+        "width": 300,
+        "height": 338
+      },
+      "data": {
+        "label": "SistemaGestaoControleEstacionamento",
+        "name": "SistemaGestaoControleEstacionamento",
+        "reqId": "1.0",
+        "text": "O sistema deve oferecer uma solu\u00e7\u00e3o eficiente e segura para o gerenciamento do estacionamento de um shopping de grande porte, controlando o fluxo de ve\u00edculos em v\u00e1rias entradas e sa\u00eddas, calculando tarifas, registrando entradas e sa\u00eddas e mantendo a ocupa\u00e7\u00e3o das vagas em tempo real",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 338
+      }
+    },
+    {
+      "id": "req_ConfigurarEstacionamentoFR_1",
+      "type": "requirement",
+      "position": {
+        "x": 53,
+        "y": 588
+      },
+      "width": 300,
+      "height": 275,
+      "style": {
+        "width": 300,
+        "height": 275
+      },
+      "data": {
+        "label": "ConfigurarEstacionamentoFR",
+        "name": "ConfigurarEstacionamentoFR",
+        "reqId": "1.1",
+        "text": "O sistema deve permitir a configura\u00e7\u00e3o do estacionamento: capacidade total de vagas, tipo de opera\u00e7\u00e3o (p\u00fablico ou privado), tarifa por hora e tempo de toler\u00e2ncia ap\u00f3s o pagamento",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 275
+      }
+    },
+    {
+      "id": "req_ControlarEntradaSaidaFR_2",
+      "type": "requirement",
+      "position": {
+        "x": 1243,
+        "y": 588
+      },
+      "width": 300,
+      "height": 254,
+      "style": {
+        "width": 300,
+        "height": 254
+      },
+      "data": {
+        "label": "ControlarEntradaSaidaFR",
+        "name": "ControlarEntradaSaidaFR",
+        "reqId": "1.2",
+        "text": "O sistema deve garantir os requisitos funcionais relacionados ao controle de entrada e sa\u00edda de ve\u00edculos em todas as cancelas do estacionamento",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 254
+      }
+    },
+    {
+      "id": "req_RegistrarEntradaFR_3",
+      "type": "requirement",
+      "position": {
+        "x": 393,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 233,
+      "style": {
+        "width": 300,
+        "height": 233
+      },
+      "data": {
+        "label": "RegistrarEntradaFR",
+        "name": "RegistrarEntradaFR",
+        "reqId": "1.2.1",
+        "text": "O sistema deve registrar a entrada do ve\u00edculo, capturando placa, hor\u00e1rio e a cancela de entrada utilizada",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 233
+      }
+    },
+    {
+      "id": "req_GerarTicketQRCodeFR_4",
+      "type": "requirement",
+      "position": {
+        "x": 733,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 254,
+      "style": {
+        "width": 300,
+        "height": 254
+      },
+      "data": {
+        "label": "GerarTicketQRCodeFR",
+        "name": "GerarTicketQRCodeFR",
+        "reqId": "1.2.2",
+        "text": "O sistema deve gerar, na entrada, um ticket com QR Code \u00fanico que representa a sess\u00e3o de estacionamento do ve\u00edculo",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 254
+      }
+    },
+    {
+      "id": "req_RegistrarSaidaFR_5",
+      "type": "requirement",
+      "position": {
+        "x": 1073,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 254,
+      "style": {
+        "width": 300,
+        "height": 254
+      },
+      "data": {
+        "label": "RegistrarSaidaFR",
+        "name": "RegistrarSaidaFR",
+        "reqId": "1.2.3",
+        "text": "O sistema deve registrar a sa\u00edda do ve\u00edculo, identificando a sess\u00e3o pela placa lida na cancela de sa\u00edda e a cancela utilizada",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 254
+      }
+    },
+    {
+      "id": "req_LiberarSaidaFR_6",
+      "type": "requirement",
+      "position": {
+        "x": 1413,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 254,
+      "style": {
+        "width": 300,
+        "height": 254
+      },
+      "data": {
+        "label": "LiberarSaidaFR",
+        "name": "LiberarSaidaFR",
+        "reqId": "1.2.4",
+        "text": "O sistema deve liberar a cancela de sa\u00edda somente se o pagamento estiver dentro do per\u00edodo de toler\u00e2ncia, salvo em caso de emerg\u00eancia",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 254
+      }
+    },
+    {
+      "id": "req_ControleFluxoCancelaFR_7",
+      "type": "requirement",
+      "position": {
+        "x": 1753,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 254,
+      "style": {
+        "width": 300,
+        "height": 254
+      },
+      "data": {
+        "label": "ControleFluxoCancelaFR",
+        "name": "ControleFluxoCancelaFR",
+        "reqId": "1.2.5",
+        "text": "O sistema deve garantir que apenas um ve\u00edculo passe por cada cancela por vez, tanto na entrada quanto na sa\u00edda",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 254
+      }
+    },
+    {
+      "id": "req_AcionarEmergenciaFR_8",
+      "type": "requirement",
+      "position": {
+        "x": 2093,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 254,
+      "style": {
+        "width": 300,
+        "height": 254
+      },
+      "data": {
+        "label": "AcionarEmergenciaFR",
+        "name": "AcionarEmergenciaFR",
+        "reqId": "1.2.6",
+        "text": "O operador deve poder acionar o modo de emerg\u00eancia, que libera as cancelas de sa\u00edda independentemente do pagamento",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 254
+      }
+    },
+    {
+      "id": "req_ControlarPagamentoFR_9",
+      "type": "requirement",
+      "position": {
+        "x": 3453,
+        "y": 588
+      },
+      "width": 300,
+      "height": 233,
+      "style": {
+        "width": 300,
+        "height": 233
+      },
+      "data": {
+        "label": "ControlarPagamentoFR",
+        "name": "ControlarPagamentoFR",
+        "reqId": "1.3",
+        "text": "O sistema deve permitir o pagamento nos totens de autoatendimento por QR Code ou placa",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 233
+      }
+    },
+    {
+      "id": "req_CalculoTarifaFR_10",
+      "type": "requirement",
+      "position": {
+        "x": 2433,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 233,
+      "style": {
+        "width": 300,
+        "height": 233
+      },
+      "data": {
+        "label": "CalculoTarifaFR",
+        "name": "CalculoTarifaFR",
+        "reqId": "1.3.1",
+        "text": "O sistema deve calcular a tarifa com base no tempo de perman\u00eancia e na tarifa por hora configurada",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 233
+      }
+    },
+    {
+      "id": "req_PagamentoQRCodeTotemFR_11",
+      "type": "requirement",
+      "position": {
+        "x": 2773,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 233,
+      "style": {
+        "width": 300,
+        "height": 233
+      },
+      "data": {
+        "label": "PagamentoQRCodeTotemFR",
+        "name": "PagamentoQRCodeTotemFR",
+        "reqId": "1.3.2",
+        "text": "O sistema deve permitir o pagamento por meio da leitura do QR Code do ticket no totem",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 233
+      }
+    },
+    {
+      "id": "req_PagamentoPlacaTotemFR_12",
+      "type": "requirement",
+      "position": {
+        "x": 3113,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 233,
+      "style": {
+        "width": 300,
+        "height": 233
+      },
+      "data": {
+        "label": "PagamentoPlacaTotemFR",
+        "name": "PagamentoPlacaTotemFR",
+        "reqId": "1.3.3",
+        "text": "O sistema deve permitir o pagamento por meio da digita\u00e7\u00e3o da placa do ve\u00edculo no totem",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 233
+      }
+    },
+    {
+      "id": "req_VisualizarPrecificacaoFR_13",
+      "type": "requirement",
+      "position": {
+        "x": 3453,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 233,
+      "style": {
+        "width": 300,
+        "height": 233
+      },
+      "data": {
+        "label": "VisualizarPrecificacaoFR",
+        "name": "VisualizarPrecificacaoFR",
+        "reqId": "1.3.4",
+        "text": "O sistema deve exibir ao usu\u00e1rio o valor a ser pago antes da confirma\u00e7\u00e3o do pagamento",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 233
+      }
+    },
+    {
+      "id": "req_EmitirComprovanteFR_14",
+      "type": "requirement",
+      "position": {
+        "x": 3793,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 233,
+      "style": {
+        "width": 300,
+        "height": 233
+      },
+      "data": {
+        "label": "EmitirComprovanteFR",
+        "name": "EmitirComprovanteFR",
+        "reqId": "1.3.5",
+        "text": "Ap\u00f3s o pagamento, o sistema deve emitir um comprovante com as informa\u00e7\u00f5es da utiliza\u00e7\u00e3o do estacionamento",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 233
+      }
+    },
+    {
+      "id": "req_StatusPagamentoFR_15",
+      "type": "requirement",
+      "position": {
+        "x": 4133,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 254,
+      "style": {
+        "width": 300,
+        "height": 254
+      },
+      "data": {
+        "label": "StatusPagamentoFR",
+        "name": "StatusPagamentoFR",
+        "reqId": "1.3.6",
+        "text": "O sistema deve saber o status do pagamento do ticket: n\u00e3o pago, pago dentro da toler\u00e2ncia ou pago com toler\u00e2ncia expirada",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 254
+      }
+    },
+    {
+      "id": "req_CobrarExcedenteToleranciaFR_16",
+      "type": "requirement",
+      "position": {
+        "x": 4473,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 254,
+      "style": {
+        "width": 300,
+        "height": 254
+      },
+      "data": {
+        "label": "CobrarExcedenteToleranciaFR",
+        "name": "CobrarExcedenteToleranciaFR",
+        "reqId": "1.3.7",
+        "text": "Se a toler\u00e2ncia expirar antes da sa\u00edda, o sistema deve bloquear a cancela e cobrar no totem apenas o valor excedente",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 254
+      }
+    },
+    {
+      "id": "req_ControlarVagasFR_17",
+      "type": "requirement",
+      "position": {
+        "x": 5153,
+        "y": 588
+      },
+      "width": 300,
+      "height": 212,
+      "style": {
+        "width": 300,
+        "height": 212
+      },
+      "data": {
+        "label": "ControlarVagasFR",
+        "name": "ControlarVagasFR",
+        "reqId": "1.4",
+        "text": "O sistema deve manter o controle de vagas em tempo real",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 212
+      }
+    },
+    {
+      "id": "req_AtualizarVagasFR_18",
+      "type": "requirement",
+      "position": {
+        "x": 4813,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 254,
+      "style": {
+        "width": 300,
+        "height": 254
+      },
+      "data": {
+        "label": "AtualizarVagasFR",
+        "name": "AtualizarVagasFR",
+        "reqId": "1.4.1",
+        "text": "O sistema deve atualizar automaticamente vagas livres e ocupadas a cada mudan\u00e7a de estado de um sensor de vaga",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 254
+      }
+    },
+    {
+      "id": "req_ExibirVagasFR_19",
+      "type": "requirement",
+      "position": {
+        "x": 5153,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 233,
+      "style": {
+        "width": 300,
+        "height": 233
+      },
+      "data": {
+        "label": "ExibirVagasFR",
+        "name": "ExibirVagasFR",
+        "reqId": "1.4.2",
+        "text": "O sistema deve exibir, em um painel em cada entrada, o n\u00famero de vagas dispon\u00edveis",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 233
+      }
+    },
+    {
+      "id": "req_BloquearEntradaFR_20",
+      "type": "requirement",
+      "position": {
+        "x": 5493,
+        "y": 1168
+      },
+      "width": 300,
+      "height": 233,
+      "style": {
+        "width": 300,
+        "height": 233
+      },
+      "data": {
+        "label": "BloquearEntradaFR",
+        "name": "BloquearEntradaFR",
+        "reqId": "1.4.3",
+        "text": "O sistema deve bloquear a entrada de ve\u00edculos em todas as cancelas quando n\u00e3o houver vagas dispon\u00edveis",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 233
+      }
+    },
+    {
+      "id": "req_MonitorarOperacaoFR_21",
+      "type": "requirement",
+      "position": {
+        "x": 5833,
+        "y": 588
+      },
+      "width": 300,
+      "height": 233,
+      "style": {
+        "width": 300,
+        "height": 233
+      },
+      "data": {
+        "label": "MonitorarOperacaoFR",
+        "name": "MonitorarOperacaoFR",
+        "reqId": "1.5",
+        "text": "O sistema deve exibir ao operador a taxa de ocupa\u00e7\u00e3o, as vagas livres e o n\u00famero de entradas e sa\u00eddas do dia",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 233
+      }
+    },
+    {
+      "id": "req_PersistirDadosFR_22",
+      "type": "requirement",
+      "position": {
+        "x": 6173,
+        "y": 588
+      },
+      "width": 300,
+      "height": 338,
+      "style": {
+        "width": 300,
+        "height": 338
+      },
+      "data": {
+        "label": "PersistirDadosFR",
+        "name": "PersistirDadosFR",
+        "reqId": "1.6",
+        "text": "O sistema deve registrar sess\u00f5es, pagamentos, sa\u00eddas e configura\u00e7\u00e3o em um banco de dados, que devolve a sess\u00e3o correspondente a um QR Code ou placa, com o tempo de perman\u00eancia e o status do pagamento. O funcionamento interno do banco est\u00e1 fora do escopo",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 338
+      }
+    },
+    {
+      "id": "req_QualidadeNFR_23",
+      "type": "requirement",
+      "position": {
+        "x": 7533,
+        "y": 50
+      },
+      "width": 300,
+      "height": 233,
+      "style": {
+        "width": 300,
+        "height": 233
+      },
+      "data": {
+        "label": "QualidadeNFR",
+        "name": "QualidadeNFR",
+        "reqId": "2.0",
+        "text": "O sistema deve atender aos requisitos de qualidade essenciais para sua opera\u00e7\u00e3o cont\u00ednua e confi\u00e1vel",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 233
+      }
+    },
+    {
+      "id": "req_DisponibilidadeNFR_24",
+      "type": "requirement",
+      "position": {
+        "x": 6513,
+        "y": 588
+      },
+      "width": 300,
+      "height": 212,
+      "style": {
+        "width": 300,
+        "height": 212
+      },
+      "data": {
+        "label": "DisponibilidadeNFR",
+        "name": "DisponibilidadeNFR",
+        "reqId": "2.1",
+        "text": "O sistema deve operar continuamente, 24 horas por dia, 7 dias por semana",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 212
+      }
+    },
+    {
+      "id": "req_DesempenhoNFR_25",
+      "type": "requirement",
+      "position": {
+        "x": 6853,
+        "y": 588
+      },
+      "width": 300,
+      "height": 275,
+      "style": {
+        "width": 300,
+        "height": 275
+      },
+      "data": {
+        "label": "DesempenhoNFR",
+        "name": "DesempenhoNFR",
+        "reqId": "2.2",
+        "text": "Leitura de placa ou QR Code, consulta da sess\u00e3o e registro de entrada/sa\u00edda devem ser processados em at\u00e9 2 segundos, mesmo com todas as cancelas e totens operando ao mesmo tempo",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 275
+      }
+    },
+    {
+      "id": "req_SegurancaNFR_26",
+      "type": "requirement",
+      "position": {
+        "x": 7193,
+        "y": 588
+      },
+      "width": 300,
+      "height": 254,
+      "style": {
+        "width": 300,
+        "height": 254
+      },
+      "data": {
+        "label": "SegurancaNFR",
+        "name": "SegurancaNFR",
+        "reqId": "2.3",
+        "text": "O sistema deve usar QR Code \u00fanico por sess\u00e3o e revalidar o pagamento na sa\u00edda, evitando reutiliza\u00e7\u00e3o de ticket e sa\u00edda ap\u00f3s a toler\u00e2ncia",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 254
+      }
+    },
+    {
+      "id": "req_UsabilidadeNFR_27",
+      "type": "requirement",
+      "position": {
+        "x": 7533,
+        "y": 588
+      },
+      "width": 300,
+      "height": 212,
+      "style": {
+        "width": 300,
+        "height": 212
+      },
+      "data": {
+        "label": "UsabilidadeNFR",
+        "name": "UsabilidadeNFR",
+        "reqId": "2.4",
+        "text": "A interface do totem deve ser simples e intuitiva para o usu\u00e1rio final",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 212
+      }
+    },
+    {
+      "id": "req_ModularidadeNFR_28",
+      "type": "requirement",
+      "position": {
+        "x": 7873,
+        "y": 588
+      },
+      "width": 300,
+      "height": 275,
+      "style": {
+        "width": 300,
+        "height": 275
+      },
+      "data": {
+        "label": "ModularidadeNFR",
+        "name": "ModularidadeNFR",
+        "reqId": "2.5",
+        "text": "A arquitetura deve ser organizada em m\u00f3dulos com interfaces expl\u00edcitas, de forma que um m\u00f3dulo ou o banco de dados possam ser substitu\u00eddos sem alterar os demais",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 275
+      }
+    },
+    {
+      "id": "req_EscalabilidadeNFR_29",
+      "type": "requirement",
+      "position": {
+        "x": 8213,
+        "y": 588
+      },
+      "width": 300,
+      "height": 380,
+      "style": {
+        "width": 300,
+        "height": 380
+      },
+      "data": {
+        "label": "EscalabilidadeNFR",
+        "name": "EscalabilidadeNFR",
+        "reqId": "2.6",
+        "text": "O sistema deve suportar um shopping de grande porte, com pelo menos 6 cancelas de entrada, 6 cancelas de sa\u00edda, 4 totens de pagamento e 100 vagas monitoradas; as 6 cancelas de entrada e as 6 de sa\u00edda s\u00e3o inst\u00e2ncias expl\u00edcitas dos m\u00f3dulos de entrada e de sa\u00edda; os totens e as vagas escalam pela cardinalidade, sem alterar a arquitetura dos m\u00f3dulos",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 380
+      }
+    },
+    {
+      "id": "req_ToleranciaFalhasNFR_30",
+      "type": "requirement",
+      "position": {
+        "x": 8553,
+        "y": 588
+      },
+      "width": 300,
+      "height": 296,
+      "style": {
+        "width": 300,
+        "height": 296
+      },
+      "data": {
+        "label": "ToleranciaFalhasNFR",
+        "name": "ToleranciaFalhasNFR",
+        "reqId": "2.7",
+        "text": "Se a libera\u00e7\u00e3o autom\u00e1tica da sa\u00edda falhar, o operador deve poder abrir as cancelas pelo comando de emerg\u00eancia; se a leitura do QR Code falhar no totem, a sess\u00e3o deve poder ser identificada pela placa",
+        "reqKind": "FR",
+        "width": 300,
+        "height": 296
+      }
+    },
+    {
+      "id": "existing_component_SistemaEstacionamentoCP_0",
+      "type": "existingElement",
+      "position": {
+        "x": 53,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "SistemaEstacionamentoCP",
+        "name": "SistemaEstacionamentoCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoModulos.SistemaEstacionamentoCP"
+      }
+    },
+    {
+      "id": "existing_component_ControladorAdministracaoCP_1",
+      "type": "existingElement",
+      "position": {
+        "x": 372,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "ControladorAdministracaoCP",
+        "name": "ControladorAdministracaoCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoComponents.ControladorAdministracaoCP"
+      }
+    },
+    {
+      "id": "existing_component_ConfiguracaoValidaEQ_2",
+      "type": "existingElement",
+      "position": {
+        "x": 691,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "ConfiguracaoValidaEQ",
+        "name": "ConfiguracaoValidaEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.ConfiguracaoValidaEQ"
+      }
+    },
+    {
+      "id": "existing_component_ModuloEntradaCP_3",
+      "type": "existingElement",
+      "position": {
+        "x": 1009,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "ModuloEntradaCP",
+        "name": "ModuloEntradaCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoModulos.ModuloEntradaCP"
+      }
+    },
+    {
+      "id": "existing_component_ModuloSaidaCP_4",
+      "type": "existingElement",
+      "position": {
+        "x": 1328,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "ModuloSaidaCP",
+        "name": "ModuloSaidaCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoModulos.ModuloSaidaCP"
+      }
+    },
+    {
+      "id": "existing_component_ControladorEntradaCP_5",
+      "type": "existingElement",
+      "position": {
+        "x": 1647,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "ControladorEntradaCP",
+        "name": "ControladorEntradaCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoComponents.ControladorEntradaCP"
+      }
+    },
+    {
+      "id": "existing_component_RegistrarEntradaEQ_6",
+      "type": "existingElement",
+      "position": {
+        "x": 1966,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "RegistrarEntradaEQ",
+        "name": "RegistrarEntradaEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.RegistrarEntradaEQ"
+      }
+    },
+    {
+      "id": "existing_component_GerarTicketEQ_7",
+      "type": "existingElement",
+      "position": {
+        "x": 2284,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "GerarTicketEQ",
+        "name": "GerarTicketEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.GerarTicketEQ"
+      }
+    },
+    {
+      "id": "existing_component_ControladorSaidaCP_8",
+      "type": "existingElement",
+      "position": {
+        "x": 2603,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "ControladorSaidaCP",
+        "name": "ControladorSaidaCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoComponents.ControladorSaidaCP"
+      }
+    },
+    {
+      "id": "existing_component_RegistrarSaidaEQ_9",
+      "type": "existingElement",
+      "position": {
+        "x": 2922,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "RegistrarSaidaEQ",
+        "name": "RegistrarSaidaEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.RegistrarSaidaEQ"
+      }
+    },
+    {
+      "id": "existing_component_VerificarLiberacaoSaidaEQ_10",
+      "type": "existingElement",
+      "position": {
+        "x": 3241,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "VerificarLiberacaoSaidaEQ",
+        "name": "VerificarLiberacaoSaidaEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.VerificarLiberacaoSaidaEQ"
+      }
+    },
+    {
+      "id": "existing_component_SensorPassagemCP_11",
+      "type": "existingElement",
+      "position": {
+        "x": 3559,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "SensorPassagemCP",
+        "name": "SensorPassagemCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoComponents.SensorPassagemCP"
+      }
+    },
+    {
+      "id": "existing_component_VerificarLiberacaoEntradaEQ_12",
+      "type": "existingElement",
+      "position": {
+        "x": 3878,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "VerificarLiberacaoEntradaEQ",
+        "name": "VerificarLiberacaoEntradaEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.VerificarLiberacaoEntradaEQ"
+      }
+    },
+    {
+      "id": "existing_component_PainelOperadorCP_13",
+      "type": "existingElement",
+      "position": {
+        "x": 4197,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "PainelOperadorCP",
+        "name": "PainelOperadorCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoComponents.PainelOperadorCP"
+      }
+    },
+    {
+      "id": "existing_component_ModuloPagamentoCP_14",
+      "type": "existingElement",
+      "position": {
+        "x": 4516,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "ModuloPagamentoCP",
+        "name": "ModuloPagamentoCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoModulos.ModuloPagamentoCP"
+      }
+    },
+    {
+      "id": "existing_component_ControladorPagamentoCP_15",
+      "type": "existingElement",
+      "position": {
+        "x": 4834,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "ControladorPagamentoCP",
+        "name": "ControladorPagamentoCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoComponents.ControladorPagamentoCP"
+      }
+    },
+    {
+      "id": "existing_component_CalcularTarifaEQ_16",
+      "type": "existingElement",
+      "position": {
+        "x": 5153,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "CalcularTarifaEQ",
+        "name": "CalcularTarifaEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.CalcularTarifaEQ"
+      }
+    },
+    {
+      "id": "existing_component_InterfaceTotemCP_17",
+      "type": "existingElement",
+      "position": {
+        "x": 5472,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "InterfaceTotemCP",
+        "name": "InterfaceTotemCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoComponents.InterfaceTotemCP"
+      }
+    },
+    {
+      "id": "existing_component_IdentificarSessaoEQ_18",
+      "type": "existingElement",
+      "position": {
+        "x": 5791,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "IdentificarSessaoEQ",
+        "name": "IdentificarSessaoEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.IdentificarSessaoEQ"
+      }
+    },
+    {
+      "id": "existing_component_PagamentoSuficienteEQ_19",
+      "type": "existingElement",
+      "position": {
+        "x": 6109,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "PagamentoSuficienteEQ",
+        "name": "PagamentoSuficienteEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.PagamentoSuficienteEQ"
+      }
+    },
+    {
+      "id": "existing_component_EmitirComprovanteEQ_20",
+      "type": "existingElement",
+      "position": {
+        "x": 6428,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "EmitirComprovanteEQ",
+        "name": "EmitirComprovanteEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.EmitirComprovanteEQ"
+      }
+    },
+    {
+      "id": "existing_component_RegistrarPagamentoEQ_21",
+      "type": "existingElement",
+      "position": {
+        "x": 6747,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "RegistrarPagamentoEQ",
+        "name": "RegistrarPagamentoEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.RegistrarPagamentoEQ"
+      }
+    },
+    {
+      "id": "existing_component_ModuloVagasCP_22",
+      "type": "existingElement",
+      "position": {
+        "x": 7066,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "ModuloVagasCP",
+        "name": "ModuloVagasCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoModulos.ModuloVagasCP"
+      }
+    },
+    {
+      "id": "existing_component_GerenciadorVagasCP_23",
+      "type": "existingElement",
+      "position": {
+        "x": 7384,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "GerenciadorVagasCP",
+        "name": "GerenciadorVagasCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoComponents.GerenciadorVagasCP"
+      }
+    },
+    {
+      "id": "existing_component_AtualizarOcupacaoEQ_24",
+      "type": "existingElement",
+      "position": {
+        "x": 7703,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "AtualizarOcupacaoEQ",
+        "name": "AtualizarOcupacaoEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.AtualizarOcupacaoEQ"
+      }
+    },
+    {
+      "id": "existing_component_PainelVagasCP_25",
+      "type": "existingElement",
+      "position": {
+        "x": 8022,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "PainelVagasCP",
+        "name": "PainelVagasCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoComponents.PainelVagasCP"
+      }
+    },
+    {
+      "id": "existing_component_MonitorOperacaoCP_26",
+      "type": "existingElement",
+      "position": {
+        "x": 8341,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "MonitorOperacaoCP",
+        "name": "MonitorOperacaoCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoComponents.MonitorOperacaoCP"
+      }
+    },
+    {
+      "id": "existing_component_GerarEstatisticasEQ_27",
+      "type": "existingElement",
+      "position": {
+        "x": 8659,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "GerarEstatisticasEQ",
+        "name": "GerarEstatisticasEQ",
+        "elementType": "constraint",
+        "qualifiedName": "EstacionamentoComportamento.GerarEstatisticasEQ"
+      }
+    },
+    {
+      "id": "existing_component_BancoDadosCP_28",
+      "type": "existingElement",
+      "position": {
+        "x": 8978,
+        "y": 1622
+      },
+      "width": 220,
+      "height": 90,
+      "style": {
+        "width": 220,
+        "height": 90
+      },
+      "data": {
+        "label": "BancoDadosCP",
+        "name": "BancoDadosCP",
+        "elementType": "component",
+        "qualifiedName": "EstacionamentoComponents.BancoDadosCP"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "satisfy-SistemaEstacionamentoCP-SistemaGestaoControleEstacionamento",
+      "source": "existing_component_SistemaEstacionamentoCP_0",
+      "target": "req_SistemaGestaoControleEstacionamento_0",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-SistemaGestaoControleEstacionamento-ConfigurarEstacionamentoFR",
+      "source": "req_SistemaGestaoControleEstacionamento_0",
+      "target": "req_ConfigurarEstacionamentoFR_1",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorAdministracaoCP-ConfigurarEstacionamentoFR",
+      "source": "existing_component_ControladorAdministracaoCP_1",
+      "target": "req_ConfigurarEstacionamentoFR_1",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-ConfiguracaoValidaEQ-ConfigurarEstacionamentoFR",
+      "source": "existing_component_ConfiguracaoValidaEQ_2",
+      "target": "req_ConfigurarEstacionamentoFR_1",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-SistemaGestaoControleEstacionamento-ControlarEntradaSaidaFR",
+      "source": "req_SistemaGestaoControleEstacionamento_0",
+      "target": "req_ControlarEntradaSaidaFR_2",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ModuloEntradaCP-ControlarEntradaSaidaFR",
+      "source": "existing_component_ModuloEntradaCP_3",
+      "target": "req_ControlarEntradaSaidaFR_2",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-ModuloSaidaCP-ControlarEntradaSaidaFR",
+      "source": "existing_component_ModuloSaidaCP_4",
+      "target": "req_ControlarEntradaSaidaFR_2",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarEntradaSaidaFR-RegistrarEntradaFR",
+      "source": "req_ControlarEntradaSaidaFR_2",
+      "target": "req_RegistrarEntradaFR_3",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorEntradaCP-RegistrarEntradaFR",
+      "source": "existing_component_ControladorEntradaCP_5",
+      "target": "req_RegistrarEntradaFR_3",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-RegistrarEntradaEQ-RegistrarEntradaFR",
+      "source": "existing_component_RegistrarEntradaEQ_6",
+      "target": "req_RegistrarEntradaFR_3",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarEntradaSaidaFR-GerarTicketQRCodeFR",
+      "source": "req_ControlarEntradaSaidaFR_2",
+      "target": "req_GerarTicketQRCodeFR_4",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorEntradaCP-GerarTicketQRCodeFR",
+      "source": "existing_component_ControladorEntradaCP_5",
+      "target": "req_GerarTicketQRCodeFR_4",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-GerarTicketEQ-GerarTicketQRCodeFR",
+      "source": "existing_component_GerarTicketEQ_7",
+      "target": "req_GerarTicketQRCodeFR_4",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarEntradaSaidaFR-RegistrarSaidaFR",
+      "source": "req_ControlarEntradaSaidaFR_2",
+      "target": "req_RegistrarSaidaFR_5",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorSaidaCP-RegistrarSaidaFR",
+      "source": "existing_component_ControladorSaidaCP_8",
+      "target": "req_RegistrarSaidaFR_5",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-RegistrarSaidaEQ-RegistrarSaidaFR",
+      "source": "existing_component_RegistrarSaidaEQ_9",
+      "target": "req_RegistrarSaidaFR_5",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarEntradaSaidaFR-LiberarSaidaFR",
+      "source": "req_ControlarEntradaSaidaFR_2",
+      "target": "req_LiberarSaidaFR_6",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorSaidaCP-LiberarSaidaFR",
+      "source": "existing_component_ControladorSaidaCP_8",
+      "target": "req_LiberarSaidaFR_6",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-VerificarLiberacaoSaidaEQ-LiberarSaidaFR",
+      "source": "existing_component_VerificarLiberacaoSaidaEQ_10",
+      "target": "req_LiberarSaidaFR_6",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarEntradaSaidaFR-ControleFluxoCancelaFR",
+      "source": "req_ControlarEntradaSaidaFR_2",
+      "target": "req_ControleFluxoCancelaFR_7",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-SensorPassagemCP-ControleFluxoCancelaFR",
+      "source": "existing_component_SensorPassagemCP_11",
+      "target": "req_ControleFluxoCancelaFR_7",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-VerificarLiberacaoEntradaEQ-ControleFluxoCancelaFR",
+      "source": "existing_component_VerificarLiberacaoEntradaEQ_12",
+      "target": "req_ControleFluxoCancelaFR_7",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarEntradaSaidaFR-AcionarEmergenciaFR",
+      "source": "req_ControlarEntradaSaidaFR_2",
+      "target": "req_AcionarEmergenciaFR_8",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-PainelOperadorCP-AcionarEmergenciaFR",
+      "source": "existing_component_PainelOperadorCP_13",
+      "target": "req_AcionarEmergenciaFR_8",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-VerificarLiberacaoSaidaEQ-AcionarEmergenciaFR",
+      "source": "existing_component_VerificarLiberacaoSaidaEQ_10",
+      "target": "req_AcionarEmergenciaFR_8",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-SistemaGestaoControleEstacionamento-ControlarPagamentoFR",
+      "source": "req_SistemaGestaoControleEstacionamento_0",
+      "target": "req_ControlarPagamentoFR_9",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ModuloPagamentoCP-ControlarPagamentoFR",
+      "source": "existing_component_ModuloPagamentoCP_14",
+      "target": "req_ControlarPagamentoFR_9",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarPagamentoFR-CalculoTarifaFR",
+      "source": "req_ControlarPagamentoFR_9",
+      "target": "req_CalculoTarifaFR_10",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorPagamentoCP-CalculoTarifaFR",
+      "source": "existing_component_ControladorPagamentoCP_15",
+      "target": "req_CalculoTarifaFR_10",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-CalcularTarifaEQ-CalculoTarifaFR",
+      "source": "existing_component_CalcularTarifaEQ_16",
+      "target": "req_CalculoTarifaFR_10",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarPagamentoFR-PagamentoQRCodeTotemFR",
+      "source": "req_ControlarPagamentoFR_9",
+      "target": "req_PagamentoQRCodeTotemFR_11",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-InterfaceTotemCP-PagamentoQRCodeTotemFR",
+      "source": "existing_component_InterfaceTotemCP_17",
+      "target": "req_PagamentoQRCodeTotemFR_11",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-IdentificarSessaoEQ-PagamentoQRCodeTotemFR",
+      "source": "existing_component_IdentificarSessaoEQ_18",
+      "target": "req_PagamentoQRCodeTotemFR_11",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarPagamentoFR-PagamentoPlacaTotemFR",
+      "source": "req_ControlarPagamentoFR_9",
+      "target": "req_PagamentoPlacaTotemFR_12",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-InterfaceTotemCP-PagamentoPlacaTotemFR",
+      "source": "existing_component_InterfaceTotemCP_17",
+      "target": "req_PagamentoPlacaTotemFR_12",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-IdentificarSessaoEQ-PagamentoPlacaTotemFR",
+      "source": "existing_component_IdentificarSessaoEQ_18",
+      "target": "req_PagamentoPlacaTotemFR_12",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarPagamentoFR-VisualizarPrecificacaoFR",
+      "source": "req_ControlarPagamentoFR_9",
+      "target": "req_VisualizarPrecificacaoFR_13",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-InterfaceTotemCP-VisualizarPrecificacaoFR",
+      "source": "existing_component_InterfaceTotemCP_17",
+      "target": "req_VisualizarPrecificacaoFR_13",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-PagamentoSuficienteEQ-VisualizarPrecificacaoFR",
+      "source": "existing_component_PagamentoSuficienteEQ_19",
+      "target": "req_VisualizarPrecificacaoFR_13",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarPagamentoFR-EmitirComprovanteFR",
+      "source": "req_ControlarPagamentoFR_9",
+      "target": "req_EmitirComprovanteFR_14",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorPagamentoCP-EmitirComprovanteFR",
+      "source": "existing_component_ControladorPagamentoCP_15",
+      "target": "req_EmitirComprovanteFR_14",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-EmitirComprovanteEQ-EmitirComprovanteFR",
+      "source": "existing_component_EmitirComprovanteEQ_20",
+      "target": "req_EmitirComprovanteFR_14",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarPagamentoFR-StatusPagamentoFR",
+      "source": "req_ControlarPagamentoFR_9",
+      "target": "req_StatusPagamentoFR_15",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorPagamentoCP-StatusPagamentoFR",
+      "source": "existing_component_ControladorPagamentoCP_15",
+      "target": "req_StatusPagamentoFR_15",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-RegistrarPagamentoEQ-StatusPagamentoFR",
+      "source": "existing_component_RegistrarPagamentoEQ_21",
+      "target": "req_StatusPagamentoFR_15",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarPagamentoFR-CobrarExcedenteToleranciaFR",
+      "source": "req_ControlarPagamentoFR_9",
+      "target": "req_CobrarExcedenteToleranciaFR_16",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorPagamentoCP-CobrarExcedenteToleranciaFR",
+      "source": "existing_component_ControladorPagamentoCP_15",
+      "target": "req_CobrarExcedenteToleranciaFR_16",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-CalcularTarifaEQ-CobrarExcedenteToleranciaFR",
+      "source": "existing_component_CalcularTarifaEQ_16",
+      "target": "req_CobrarExcedenteToleranciaFR_16",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "derive-CobrarExcedenteToleranciaFR-LiberarSaidaFR",
+      "source": "req_CobrarExcedenteToleranciaFR_16",
+      "target": "req_LiberarSaidaFR_6",
+      "sourceHandle": "right-source",
+      "targetHandle": "left-target",
+      "type": "derive"
+    },
+    {
+      "id": "composition-SistemaGestaoControleEstacionamento-ControlarVagasFR",
+      "source": "req_SistemaGestaoControleEstacionamento_0",
+      "target": "req_ControlarVagasFR_17",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ModuloVagasCP-ControlarVagasFR",
+      "source": "existing_component_ModuloVagasCP_22",
+      "target": "req_ControlarVagasFR_17",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarVagasFR-AtualizarVagasFR",
+      "source": "req_ControlarVagasFR_17",
+      "target": "req_AtualizarVagasFR_18",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-GerenciadorVagasCP-AtualizarVagasFR",
+      "source": "existing_component_GerenciadorVagasCP_23",
+      "target": "req_AtualizarVagasFR_18",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-AtualizarOcupacaoEQ-AtualizarVagasFR",
+      "source": "existing_component_AtualizarOcupacaoEQ_24",
+      "target": "req_AtualizarVagasFR_18",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-ControlarVagasFR-ExibirVagasFR",
+      "source": "req_ControlarVagasFR_17",
+      "target": "req_ExibirVagasFR_19",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-PainelVagasCP-ExibirVagasFR",
+      "source": "existing_component_PainelVagasCP_25",
+      "target": "req_ExibirVagasFR_19",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "derive-ExibirVagasFR-AtualizarVagasFR",
+      "source": "req_ExibirVagasFR_19",
+      "target": "req_AtualizarVagasFR_18",
+      "sourceHandle": "right-source",
+      "targetHandle": "left-target",
+      "type": "derive"
+    },
+    {
+      "id": "composition-ControlarVagasFR-BloquearEntradaFR",
+      "source": "req_ControlarVagasFR_17",
+      "target": "req_BloquearEntradaFR_20",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorEntradaCP-BloquearEntradaFR",
+      "source": "existing_component_ControladorEntradaCP_5",
+      "target": "req_BloquearEntradaFR_20",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-VerificarLiberacaoEntradaEQ-BloquearEntradaFR",
+      "source": "existing_component_VerificarLiberacaoEntradaEQ_12",
+      "target": "req_BloquearEntradaFR_20",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-SistemaGestaoControleEstacionamento-MonitorarOperacaoFR",
+      "source": "req_SistemaGestaoControleEstacionamento_0",
+      "target": "req_MonitorarOperacaoFR_21",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-MonitorOperacaoCP-MonitorarOperacaoFR",
+      "source": "existing_component_MonitorOperacaoCP_26",
+      "target": "req_MonitorarOperacaoFR_21",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-GerarEstatisticasEQ-MonitorarOperacaoFR",
+      "source": "existing_component_GerarEstatisticasEQ_27",
+      "target": "req_MonitorarOperacaoFR_21",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-SistemaGestaoControleEstacionamento-PersistirDadosFR",
+      "source": "req_SistemaGestaoControleEstacionamento_0",
+      "target": "req_PersistirDadosFR_22",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-BancoDadosCP-PersistirDadosFR",
+      "source": "existing_component_BancoDadosCP_28",
+      "target": "req_PersistirDadosFR_22",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-QualidadeNFR-DisponibilidadeNFR",
+      "source": "req_QualidadeNFR_23",
+      "target": "req_DisponibilidadeNFR_24",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-SistemaEstacionamentoCP-DisponibilidadeNFR",
+      "source": "existing_component_SistemaEstacionamentoCP_0",
+      "target": "req_DisponibilidadeNFR_24",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-QualidadeNFR-DesempenhoNFR",
+      "source": "req_QualidadeNFR_23",
+      "target": "req_DesempenhoNFR_25",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorEntradaCP-DesempenhoNFR",
+      "source": "existing_component_ControladorEntradaCP_5",
+      "target": "req_DesempenhoNFR_25",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-ControladorSaidaCP-DesempenhoNFR",
+      "source": "existing_component_ControladorSaidaCP_8",
+      "target": "req_DesempenhoNFR_25",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-BancoDadosCP-DesempenhoNFR",
+      "source": "existing_component_BancoDadosCP_28",
+      "target": "req_DesempenhoNFR_25",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-QualidadeNFR-SegurancaNFR",
+      "source": "req_QualidadeNFR_23",
+      "target": "req_SegurancaNFR_26",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorSaidaCP-SegurancaNFR",
+      "source": "existing_component_ControladorSaidaCP_8",
+      "target": "req_SegurancaNFR_26",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-VerificarLiberacaoSaidaEQ-SegurancaNFR",
+      "source": "existing_component_VerificarLiberacaoSaidaEQ_10",
+      "target": "req_SegurancaNFR_26",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-QualidadeNFR-UsabilidadeNFR",
+      "source": "req_QualidadeNFR_23",
+      "target": "req_UsabilidadeNFR_27",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-InterfaceTotemCP-UsabilidadeNFR",
+      "source": "existing_component_InterfaceTotemCP_17",
+      "target": "req_UsabilidadeNFR_27",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-QualidadeNFR-ModularidadeNFR",
+      "source": "req_QualidadeNFR_23",
+      "target": "req_ModularidadeNFR_28",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-SistemaEstacionamentoCP-ModularidadeNFR",
+      "source": "existing_component_SistemaEstacionamentoCP_0",
+      "target": "req_ModularidadeNFR_28",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-QualidadeNFR-EscalabilidadeNFR",
+      "source": "req_QualidadeNFR_23",
+      "target": "req_EscalabilidadeNFR_29",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-SistemaEstacionamentoCP-EscalabilidadeNFR",
+      "source": "existing_component_SistemaEstacionamentoCP_0",
+      "target": "req_EscalabilidadeNFR_29",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-ModuloVagasCP-EscalabilidadeNFR",
+      "source": "existing_component_ModuloVagasCP_22",
+      "target": "req_EscalabilidadeNFR_29",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "composition-QualidadeNFR-ToleranciaFalhasNFR",
+      "source": "req_QualidadeNFR_23",
+      "target": "req_ToleranciaFalhasNFR_30",
+      "sourceHandle": "bottom-source",
+      "targetHandle": "top-target",
+      "type": "composition"
+    },
+    {
+      "id": "satisfy-ControladorSaidaCP-ToleranciaFalhasNFR",
+      "source": "existing_component_ControladorSaidaCP_8",
+      "target": "req_ToleranciaFalhasNFR_30",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-VerificarLiberacaoSaidaEQ-ToleranciaFalhasNFR",
+      "source": "existing_component_VerificarLiberacaoSaidaEQ_10",
+      "target": "req_ToleranciaFalhasNFR_30",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    },
+    {
+      "id": "satisfy-IdentificarSessaoEQ-ToleranciaFalhasNFR",
+      "source": "existing_component_IdentificarSessaoEQ_18",
+      "target": "req_ToleranciaFalhasNFR_30",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "type": "satisfy"
+    }
+  ],
+  "reqKind": "FR"
+}

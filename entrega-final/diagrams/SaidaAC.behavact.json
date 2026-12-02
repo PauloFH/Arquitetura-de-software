@@ -1,0 +1,46 @@
+{
+  "name": "SaidaAC",
+  "type": "Activity Diagram",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "nodes": [
+    {
+      "id": "use:cs",
+      "type": "actionUse",
+      "position": {
+        "x": 300,
+        "y": 100
+      },
+      "data": {}
+    },
+    {
+      "id": "use:vls",
+      "type": "actionUse",
+      "position": {
+        "x": 300,
+        "y": 475
+      },
+      "data": {}
+    },
+    {
+      "id": "data:idCancelaSaida",
+      "type": "dataObject",
+      "position": {
+        "x": 300,
+        "y": 950
+      },
+      "data": {}
+    },
+    {
+      "id": "use:rs",
+      "type": "actionUse",
+      "position": {
+        "x": 820,
+        "y": 600
+      },
+      "data": {}
+    }
+  ],
+  "edges": [],
+  "package": "EstacionamentoComportamento",
+  "activityName": "SaidaAC"
+}

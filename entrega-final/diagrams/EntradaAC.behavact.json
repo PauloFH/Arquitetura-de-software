@@ -1,0 +1,52 @@
+{
+  "name": "EntradaAC",
+  "type": "Activity Diagram",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "nodes": [
+    {
+      "id": "use:vle",
+      "type": "actionUse",
+      "position": {
+        "x": 300,
+        "y": 450
+      },
+      "data": {}
+    },
+    {
+      "id": "use:re",
+      "type": "actionUse",
+      "position": {
+        "x": 720,
+        "y": 110
+      },
+      "data": {}
+    },
+    {
+      "id": "use:gt",
+      "type": "actionUse",
+      "position": {
+        "x": 1140,
+        "y": 250
+      },
+      "data": {}
+    },
+    {
+      "id": "data:idCancelaEntrada",
+      "type": "dataObject",
+      "position": {
+        "x": 300,
+        "y": 620
+      },
+      "data": {}
+    }
+  ],
+  "edges": [],
+  "package": "EstacionamentoComportamento",
+  "activityName": "EntradaAC",
+  "isDiagram": true,
+  "viewport": {
+    "x": 52.67114093959731,
+    "y": 194.0503355704698,
+    "zoom": 0.9664429530201343
+  }
+}

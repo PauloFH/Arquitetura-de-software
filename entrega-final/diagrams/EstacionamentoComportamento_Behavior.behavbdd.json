@@ -1,0 +1,1953 @@
+{
+  "name": "EstacionamentoComportamento_Behavior",
+  "type": "BDD Behavioral",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "package": "EstacionamentoComportamento",
+  "sysadlPackage": "EstacionamentoComportamento",
+  "nodes": [
+    {
+      "id": "activity_EntradaAC",
+      "type": "activity",
+      "position": {
+        "x": 555,
+        "y": 60
+      },
+      "width": 250,
+      "height": 150,
+      "style": {
+        "width": 250,
+        "height": 150
+      },
+      "data": {
+        "label": "EntradaAC",
+        "name": "EntradaAC",
+        "width": 250,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "placaEntrada",
+            "type": "Placa"
+          },
+          {
+            "name": "passagemEntrada",
+            "type": "DeteccaoVeiculo"
+          },
+          {
+            "name": "vagasDisponiveis",
+            "type": "ControleVagas"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "comandoCancelaEntrada",
+            "type": "ComandoCancela"
+          },
+          {
+            "name": "entradaRegistrada",
+            "type": "InformacoesEntrada"
+          },
+          {
+            "name": "ticketEmitido",
+            "type": "Ticket"
+          }
+        ],
+        "bodyText": "body {\n            actions :\n                vle : VerificarLiberacaoEntradaAN {\n                    using pins : passagemVLE : DeteccaoVeiculo ; vagasVLE : ControleVagas ;\n                }\n                re : RegistrarEntradaAN {\n                    using pins : placaRE : Placa ; comandoRE : ComandoCancela ; cancelaRE : String ;\n                }\n                gt : GerarTicketAN {\n                    using pins : entradaGT : InformacoesEntrada ;\n                }\n            delegate passagemEntrada to passagemVLE\n            delegate vagasDisponiveis to vagasVLE\n            delegate placaEntrada to placaRE\n            delegate comandoCancelaEntrada to vle\n            delegate entradaRegistrada to re\n            delegate ticketEmitido to gt\n            flow from idCancelaEntrada to cancelaRE\n            flow from vle to comandoRE\n            flow from re to entradaGT\n            // id fixo desta cancela de entrada (1 a 6), configurado na instalacao\n            datastore idCancelaEntrada : String\n        }",
+        "constraints": [],
+        "delegations": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 150
+      },
+      "selected": false
+    },
+    {
+      "id": "activity_PagamentoAC",
+      "type": "activity",
+      "position": {
+        "x": 2409,
+        "y": -61.5
+      },
+      "width": 250,
+      "height": 150,
+      "style": {
+        "width": 250,
+        "height": 150
+      },
+      "data": {
+        "label": "PagamentoAC",
+        "name": "PagamentoAC",
+        "width": 250,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "identificacaoTotem",
+            "type": "ConsultaSessao"
+          },
+          {
+            "name": "sessaoRec",
+            "type": "SessaoEstacionamento"
+          },
+          {
+            "name": "configuracaoVigente",
+            "type": "ConfiguracaoEstacionamento"
+          },
+          {
+            "name": "pagamentoRealizado",
+            "type": "EfetuarPagamento"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "consultaSessaoEnv",
+            "type": "ConsultaSessao"
+          },
+          {
+            "name": "tarifaCalculada",
+            "type": "CalculoTarifa"
+          },
+          {
+            "name": "registroPagamentoEmitido",
+            "type": "RegistroPagamento"
+          },
+          {
+            "name": "comprovanteEmitido",
+            "type": "Comprovante"
+          }
+        ],
+        "bodyText": "body {\n            actions :\n                ics : IdentificarSessaoAN {\n                    using pins : identificacaoICS : ConsultaSessao ;\n                }\n                ct : CalcularTarifaAN {\n                    using pins : sessaoCT : SessaoEstacionamento ; configCT : ConfiguracaoEstacionamento ;\n                }\n                rp : RegistrarPagamentoAN {\n                    using pins : pagamentoRP : EfetuarPagamento ; configRP : ConfiguracaoEstacionamento ; tarifaRP : CalculoTarifa ;\n                }\n                ec : EmitirComprovanteAN {\n                    using pins : registroEC : RegistroPagamento ; sessaoEC : SessaoEstacionamento ;\n                }\n            delegate identificacaoTotem to identificacaoICS\n            delegate sessaoRec to sessaoCT\n            delegate sessaoRec to sessaoEC\n            delegate configuracaoVigente to configCT\n            delegate configuracaoVigente to configRP\n            delegate pagamentoRealizado to pagamentoRP\n            delegate consultaSessaoEnv to ics\n            delegate tarifaCalculada to ct\n            delegate registroPagamentoEmitido to rp\n            delegate comprovanteEmitido to ec\n            flow from ct to tarifaRP\n            flow from rp to registroEC\n        }",
+        "constraints": [],
+        "delegations": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 150
+      },
+      "selected": true,
+      "dragging": false
+    },
+    {
+      "id": "activity_SaidaAC",
+      "type": "activity",
+      "position": {
+        "x": 390,
+        "y": 1310
+      },
+      "width": 250,
+      "height": 150,
+      "style": {
+        "width": 250,
+        "height": 150
+      },
+      "data": {
+        "label": "SaidaAC",
+        "name": "SaidaAC",
+        "width": 250,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "placaSaida",
+            "type": "Placa"
+          },
+          {
+            "name": "passagemSaida",
+            "type": "DeteccaoVeiculo"
+          },
+          {
+            "name": "emergencia",
+            "type": "ComandoEmergencia"
+          },
+          {
+            "name": "sessaoRec",
+            "type": "SessaoEstacionamento"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "consultaSessaoEnv",
+            "type": "ConsultaSessao"
+          },
+          {
+            "name": "comandoCancelaSaida",
+            "type": "ComandoCancela"
+          },
+          {
+            "name": "saidaRegistrada",
+            "type": "InformacoesSaida"
+          }
+        ],
+        "bodyText": "body {\n            actions :\n                cs : ConsultarSessaoPorPlacaAN {\n                    using pins : placaCS : Placa ;\n                }\n                vls : VerificarLiberacaoSaidaAN {\n                    using pins : sessaoVLS : SessaoEstacionamento ; passagemVLS : DeteccaoVeiculo ; emergenciaVLS : ComandoEmergencia ;\n                }\n                rs : RegistrarSaidaAN {\n                    using pins : placaRS : Placa ; comandoRS : ComandoCancela ; sessaoRSU : SessaoEstacionamento ; cancelaRS : String ;\n                }\n            delegate placaSaida to placaCS\n            delegate placaSaida to placaRS\n            delegate sessaoRec to sessaoVLS\n            delegate sessaoRec to sessaoRSU\n            delegate passagemSaida to passagemVLS\n            delegate emergencia to emergenciaVLS\n            delegate consultaSessaoEnv to cs\n            delegate comandoCancelaSaida to vls\n            delegate saidaRegistrada to rs\n            flow from idCancelaSaida to cancelaRS\n            flow from vls to comandoRS\n            // id fixo desta cancela de saida (1 a 6), configurado na instalacao\n            datastore idCancelaSaida : String\n        }",
+        "constraints": [],
+        "delegations": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 150
+      }
+    },
+    {
+      "id": "activity_VagasAC",
+      "type": "activity",
+      "position": {
+        "x": 1200,
+        "y": 1310
+      },
+      "width": 250,
+      "height": 150,
+      "style": {
+        "width": 250,
+        "height": 150
+      },
+      "data": {
+        "label": "VagasAC",
+        "name": "VagasAC",
+        "width": 250,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "deteccaoVaga",
+            "type": "Vaga"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "ocupacao",
+            "type": "ControleVagas"
+          }
+        ],
+        "bodyText": "body {\n            actions :\n                ao : AtualizarOcupacaoAN {\n                    using pins : vagasAO : Vaga ;\n                }\n            delegate deteccaoVaga to vagasAO\n            delegate ocupacao to ao\n        }",
+        "constraints": [],
+        "delegations": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 150
+      }
+    },
+    {
+      "id": "activity_AdministracaoAC",
+      "type": "activity",
+      "position": {
+        "x": 1845,
+        "y": 1310
+      },
+      "width": 250,
+      "height": 150,
+      "style": {
+        "width": 250,
+        "height": 150
+      },
+      "data": {
+        "label": "AdministracaoAC",
+        "name": "AdministracaoAC",
+        "width": 250,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "configuracaoRecebida",
+            "type": "ConfiguracaoEstacionamento"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "configuracaoValidada",
+            "type": "ConfiguracaoEstacionamento"
+          }
+        ],
+        "bodyText": "body {\n            actions :\n                vc : ValidarConfiguracaoAN {\n                    using pins : configVC : ConfiguracaoEstacionamento ;\n                }\n            delegate configuracaoRecebida to configVC\n            delegate configuracaoValidada to vc\n        }",
+        "constraints": [],
+        "delegations": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 150
+      }
+    },
+    {
+      "id": "activity_MonitorOperacaoAC",
+      "type": "activity",
+      "position": {
+        "x": 2820,
+        "y": 1310
+      },
+      "width": 250,
+      "height": 150,
+      "style": {
+        "width": 250,
+        "height": 150
+      },
+      "data": {
+        "label": "MonitorOperacaoAC",
+        "name": "MonitorOperacaoAC",
+        "width": 250,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "ocupacaoMonitorada",
+            "type": "ControleVagas"
+          },
+          {
+            "name": "entradaMonitorada",
+            "type": "InformacoesEntrada"
+          },
+          {
+            "name": "saidaMonitorada",
+            "type": "InformacoesSaida"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "estatisticasGeradas",
+            "type": "EstatisticasOperacionais"
+          }
+        ],
+        "bodyText": "body {\n            actions :\n                cte : ContabilizarEntradaAN {\n                    using pins : entradaCTE : InformacoesEntrada ; anteriorCTE : FluxoVeiculos ;\n                }\n                cts : ContabilizarSaidaAN {\n                    using pins : saidaCTS : InformacoesSaida ; anteriorCTS : FluxoVeiculos ;\n                }\n                ge : GerarEstatisticasAN {\n                    using pins : ocupacaoGE : ControleVagas ; fluxoGE : FluxoVeiculos ;\n                }\n            delegate entradaMonitorada to entradaCTE\n            delegate saidaMonitorada to saidaCTS\n            delegate ocupacaoMonitorada to ocupacaoGE\n            delegate estatisticasGeradas to ge\n            flow from fluxoAtual to anteriorCTE\n            flow from cte to anteriorCTS\n            flow from cts to fluxoAtual\n            flow from cts to fluxoGE\n            // fluxo do dia acumulado entre as execucoes\n            datastore fluxoAtual : FluxoVeiculos\n        }",
+        "constraints": [],
+        "delegations": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 150
+      }
+    },
+    {
+      "id": "action_VerificarLiberacaoEntradaAN",
+      "type": "action",
+      "position": {
+        "x": 225,
+        "y": 490
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "VerificarLiberacaoEntradaAN",
+        "name": "VerificarLiberacaoEntradaAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "passagem",
+            "type": "DeteccaoVeiculo"
+          },
+          {
+            "name": "ocupacaoVg",
+            "type": "ControleVagas"
+          }
+        ],
+        "returnType": "ComandoCancela",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "VerificarLiberacaoEntradaEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "VerificarLiberacaoEntradaAN",
+            "target": "cmd"
+          },
+          {
+            "source": "passagem",
+            "target": "passagem"
+          },
+          {
+            "source": "ocupacaoVg",
+            "target": "ocupacaoVg"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_RegistrarEntradaAN",
+      "type": "action",
+      "position": {
+        "x": 555,
+        "y": 490
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "RegistrarEntradaAN",
+        "name": "RegistrarEntradaAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "placa",
+            "type": "Placa"
+          },
+          {
+            "name": "cmd",
+            "type": "ComandoCancela"
+          },
+          {
+            "name": "idCancela",
+            "type": "String"
+          }
+        ],
+        "returnType": "InformacoesEntrada",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "RegistrarEntradaEQ"
+          },
+          {
+            "kind": "pre-condition",
+            "definition": "CancelaAbertaEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "RegistrarEntradaAN",
+            "target": "entradaReg"
+          },
+          {
+            "source": "placa",
+            "target": "placa"
+          },
+          {
+            "source": "cmd",
+            "target": "cmd"
+          },
+          {
+            "source": "idCancela",
+            "target": "idCancela"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_GerarTicketAN",
+      "type": "action",
+      "position": {
+        "x": 885,
+        "y": 490
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "GerarTicketAN",
+        "name": "GerarTicketAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "entradaReg",
+            "type": "InformacoesEntrada"
+          }
+        ],
+        "returnType": "Ticket",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "GerarTicketEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "GerarTicketAN",
+            "target": "ticket"
+          },
+          {
+            "source": "entradaReg",
+            "target": "entradaReg"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_IdentificarSessaoAN",
+      "type": "action",
+      "position": {
+        "x": 1860,
+        "y": 490
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "IdentificarSessaoAN",
+        "name": "IdentificarSessaoAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "identificacao",
+            "type": "ConsultaSessao"
+          }
+        ],
+        "returnType": "ConsultaSessao",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "IdentificarSessaoEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "IdentificarSessaoAN",
+            "target": "consultaTotem"
+          },
+          {
+            "source": "identificacao",
+            "target": "identificacao"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_CalcularTarifaAN",
+      "type": "action",
+      "position": {
+        "x": 2190,
+        "y": 490
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "CalcularTarifaAN",
+        "name": "CalcularTarifaAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "sessao",
+            "type": "SessaoEstacionamento"
+          },
+          {
+            "name": "config",
+            "type": "ConfiguracaoEstacionamento"
+          }
+        ],
+        "returnType": "CalculoTarifa",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "CalcularTarifaEQ"
+          },
+          {
+            "kind": "pre-condition",
+            "definition": "SessaoEncontradaEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "CalcularTarifaAN",
+            "target": "tarifa"
+          },
+          {
+            "source": "sessao",
+            "target": "sessao"
+          },
+          {
+            "source": "sessao",
+            "target": "sessaoSE"
+          },
+          {
+            "source": "config",
+            "target": "config"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_RegistrarPagamentoAN",
+      "type": "action",
+      "position": {
+        "x": 2520,
+        "y": 490
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "RegistrarPagamentoAN",
+        "name": "RegistrarPagamentoAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "pagamentoEf",
+            "type": "EfetuarPagamento"
+          },
+          {
+            "name": "config",
+            "type": "ConfiguracaoEstacionamento"
+          },
+          {
+            "name": "tarifa",
+            "type": "CalculoTarifa"
+          }
+        ],
+        "returnType": "RegistroPagamento",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "RegistrarPagamentoEQ"
+          },
+          {
+            "kind": "pre-condition",
+            "definition": "PagamentoSuficienteEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "RegistrarPagamentoAN",
+            "target": "registro"
+          },
+          {
+            "source": "pagamentoEf",
+            "target": "pagamentoEf"
+          },
+          {
+            "source": "pagamentoEf",
+            "target": "pagamentoPS"
+          },
+          {
+            "source": "config",
+            "target": "config"
+          },
+          {
+            "source": "tarifa",
+            "target": "tarifaPS"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_EmitirComprovanteAN",
+      "type": "action",
+      "position": {
+        "x": 2850,
+        "y": 490
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "EmitirComprovanteAN",
+        "name": "EmitirComprovanteAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "registro",
+            "type": "RegistroPagamento"
+          },
+          {
+            "name": "sessao",
+            "type": "SessaoEstacionamento"
+          }
+        ],
+        "returnType": "Comprovante",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "EmitirComprovanteEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "EmitirComprovanteAN",
+            "target": "comprovante"
+          },
+          {
+            "source": "registro",
+            "target": "registro"
+          },
+          {
+            "source": "sessao",
+            "target": "sessao"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_ConsultarSessaoPorPlacaAN",
+      "type": "action",
+      "position": {
+        "x": 60,
+        "y": 1740
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "ConsultarSessaoPorPlacaAN",
+        "name": "ConsultarSessaoPorPlacaAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "placa",
+            "type": "Placa"
+          }
+        ],
+        "returnType": "ConsultaSessao",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "ConsultarSessaoPorPlacaEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "ConsultarSessaoPorPlacaAN",
+            "target": "consulta"
+          },
+          {
+            "source": "placa",
+            "target": "placa"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_VerificarLiberacaoSaidaAN",
+      "type": "action",
+      "position": {
+        "x": 390,
+        "y": 1740
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "VerificarLiberacaoSaidaAN",
+        "name": "VerificarLiberacaoSaidaAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "sessao",
+            "type": "SessaoEstacionamento"
+          },
+          {
+            "name": "passagem",
+            "type": "DeteccaoVeiculo"
+          },
+          {
+            "name": "emergencia",
+            "type": "ComandoEmergencia"
+          }
+        ],
+        "returnType": "ComandoCancela",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "VerificarLiberacaoSaidaEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "VerificarLiberacaoSaidaAN",
+            "target": "cmd"
+          },
+          {
+            "source": "sessao",
+            "target": "sessao"
+          },
+          {
+            "source": "passagem",
+            "target": "passagem"
+          },
+          {
+            "source": "emergencia",
+            "target": "emergencia"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_RegistrarSaidaAN",
+      "type": "action",
+      "position": {
+        "x": 720,
+        "y": 1740
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "RegistrarSaidaAN",
+        "name": "RegistrarSaidaAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "placa",
+            "type": "Placa"
+          },
+          {
+            "name": "cmd",
+            "type": "ComandoCancela"
+          },
+          {
+            "name": "sessao",
+            "type": "SessaoEstacionamento"
+          },
+          {
+            "name": "idCancela",
+            "type": "String"
+          }
+        ],
+        "returnType": "InformacoesSaida",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "RegistrarSaidaEQ"
+          },
+          {
+            "kind": "pre-condition",
+            "definition": "CancelaAbertaEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "RegistrarSaidaAN",
+            "target": "saidaReg"
+          },
+          {
+            "source": "placa",
+            "target": "placa"
+          },
+          {
+            "source": "cmd",
+            "target": "cmd"
+          },
+          {
+            "source": "sessao",
+            "target": "sessaoRS"
+          },
+          {
+            "source": "idCancela",
+            "target": "idCancelaRS"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_AtualizarOcupacaoAN",
+      "type": "action",
+      "position": {
+        "x": 1200,
+        "y": 1740
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "AtualizarOcupacaoAN",
+        "name": "AtualizarOcupacaoAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "vagas",
+            "type": "Vaga"
+          }
+        ],
+        "returnType": "ControleVagas",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "AtualizarOcupacaoEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "AtualizarOcupacaoAN",
+            "target": "controle"
+          },
+          {
+            "source": "vagas",
+            "target": "vagas"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_ValidarConfiguracaoAN",
+      "type": "action",
+      "position": {
+        "x": 1845,
+        "y": 1740
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "ValidarConfiguracaoAN",
+        "name": "ValidarConfiguracaoAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "config",
+            "type": "ConfiguracaoEstacionamento"
+          }
+        ],
+        "returnType": "ConfiguracaoEstacionamento",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "ValidarConfiguracaoEQ"
+          },
+          {
+            "kind": "pre-condition",
+            "definition": "ConfiguracaoValidaEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "ValidarConfiguracaoAN",
+            "target": "validada"
+          },
+          {
+            "source": "config",
+            "target": "config"
+          },
+          {
+            "source": "config",
+            "target": "configCV"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_ContabilizarEntradaAN",
+      "type": "action",
+      "position": {
+        "x": 2490,
+        "y": 1740
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "ContabilizarEntradaAN",
+        "name": "ContabilizarEntradaAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "entradaReg",
+            "type": "InformacoesEntrada"
+          },
+          {
+            "name": "anteriorCE",
+            "type": "FluxoVeiculos"
+          }
+        ],
+        "returnType": "FluxoVeiculos",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "ContabilizarEntradaEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "ContabilizarEntradaAN",
+            "target": "fluxoCE"
+          },
+          {
+            "source": "entradaReg",
+            "target": "entradaReg"
+          },
+          {
+            "source": "anteriorCE",
+            "target": "anteriorCE"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_ContabilizarSaidaAN",
+      "type": "action",
+      "position": {
+        "x": 2820,
+        "y": 1740
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "ContabilizarSaidaAN",
+        "name": "ContabilizarSaidaAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "saidaReg",
+            "type": "InformacoesSaida"
+          },
+          {
+            "name": "anteriorCS",
+            "type": "FluxoVeiculos"
+          }
+        ],
+        "returnType": "FluxoVeiculos",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "ContabilizarSaidaEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "ContabilizarSaidaAN",
+            "target": "fluxoCS"
+          },
+          {
+            "source": "saidaReg",
+            "target": "saidaReg"
+          },
+          {
+            "source": "anteriorCS",
+            "target": "anteriorCS"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "action_GerarEstatisticasAN",
+      "type": "action",
+      "position": {
+        "x": 3150,
+        "y": 1740
+      },
+      "width": 250,
+      "height": 130,
+      "style": {
+        "width": 250,
+        "height": 130
+      },
+      "data": {
+        "label": "GerarEstatisticasAN",
+        "name": "GerarEstatisticasAN",
+        "width": 250,
+        "height": 130,
+        "inPins": [
+          {
+            "name": "ocupacaoEst",
+            "type": "ControleVagas"
+          },
+          {
+            "name": "fluxoEst",
+            "type": "FluxoVeiculos"
+          }
+        ],
+        "returnType": "EstatisticasOperacionais",
+        "constraints": [
+          {
+            "kind": "post-condition",
+            "definition": "GerarEstatisticasEQ"
+          }
+        ],
+        "delegations": [
+          {
+            "source": "GerarEstatisticasAN",
+            "target": "estatisticas"
+          },
+          {
+            "source": "ocupacaoEst",
+            "target": "ocupacaoEst"
+          },
+          {
+            "source": "fluxoEst",
+            "target": "fluxoEst"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 250,
+        "height": 130
+      }
+    },
+    {
+      "id": "constraint_VerificarLiberacaoEntradaEQ",
+      "type": "constraint",
+      "position": {
+        "x": 60,
+        "y": 860
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "VerificarLiberacaoEntradaEQ",
+        "name": "VerificarLiberacaoEntradaEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "passagem",
+            "type": "DeteccaoVeiculo"
+          },
+          {
+            "name": "ocupacaoVg",
+            "type": "ControleVagas"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "cmd",
+            "type": "ComandoCancela"
+          }
+        ],
+        "equation": "cmd == ( ( passagem == DeteccaoVeiculo::Presenca && ocupacaoVg->lotado == false ) ? ComandoCancela::Abrir : ComandoCancela::Fechar )",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_RegistrarEntradaEQ",
+      "type": "constraint",
+      "position": {
+        "x": 390,
+        "y": 860
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "RegistrarEntradaEQ",
+        "name": "RegistrarEntradaEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "placa",
+            "type": "Placa"
+          },
+          {
+            "name": "idCancela",
+            "type": "String"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "entradaReg",
+            "type": "InformacoesEntrada"
+          }
+        ],
+        "equation": "entradaReg->placa == placa && entradaReg->cancelaId == idCancela",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_CancelaAbertaEQ",
+      "type": "constraint",
+      "position": {
+        "x": 720,
+        "y": 860
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "CancelaAbertaEQ",
+        "name": "CancelaAbertaEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "cmd",
+            "type": "ComandoCancela"
+          }
+        ],
+        "outPins": [],
+        "equation": "cmd == ComandoCancela::Abrir",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_GerarTicketEQ",
+      "type": "constraint",
+      "position": {
+        "x": 1050,
+        "y": 860
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "GerarTicketEQ",
+        "name": "GerarTicketEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "entradaReg",
+            "type": "InformacoesEntrada"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "ticket",
+            "type": "Ticket"
+          }
+        ],
+        "equation": "ticket->placa == entradaReg->placa && ticket->horarioEntrada == entradaReg->horario",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_IdentificarSessaoEQ",
+      "type": "constraint",
+      "position": {
+        "x": 1530,
+        "y": 860
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "IdentificarSessaoEQ",
+        "name": "IdentificarSessaoEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "identificacao",
+            "type": "ConsultaSessao"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "consultaTotem",
+            "type": "ConsultaSessao"
+          }
+        ],
+        "equation": "consultaTotem == identificacao",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_CalcularTarifaEQ",
+      "type": "constraint",
+      "position": {
+        "x": 1860,
+        "y": 860
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "CalcularTarifaEQ",
+        "name": "CalcularTarifaEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "sessao",
+            "type": "SessaoEstacionamento"
+          },
+          {
+            "name": "config",
+            "type": "ConfiguracaoEstacionamento"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "tarifa",
+            "type": "CalculoTarifa"
+          }
+        ],
+        "equation": "tarifa->ticketId == sessao->ticket->id && tarifa->tempoPermanencia == sessao->tempoPermanencia && tarifa->valorDevido == sessao->tempoPermanencia * config->tarifaPorHora - sessao->valorPago",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_SessaoEncontradaEQ",
+      "type": "constraint",
+      "position": {
+        "x": 2190,
+        "y": 860
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "SessaoEncontradaEQ",
+        "name": "SessaoEncontradaEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "sessaoSE",
+            "type": "SessaoEstacionamento"
+          }
+        ],
+        "outPins": [],
+        "equation": "sessaoSE->encontrada == true",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_RegistrarPagamentoEQ",
+      "type": "constraint",
+      "position": {
+        "x": 2520,
+        "y": 860
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "RegistrarPagamentoEQ",
+        "name": "RegistrarPagamentoEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "pagamentoEf",
+            "type": "EfetuarPagamento"
+          },
+          {
+            "name": "config",
+            "type": "ConfiguracaoEstacionamento"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "registro",
+            "type": "RegistroPagamento"
+          }
+        ],
+        "equation": "registro->ticketId == pagamentoEf->ticketId && registro->valorPago == pagamentoEf->valor && registro->tolerancia == config->toleranciaPagamento && registro->status == StatusPagamento::PagoDentroTolerancia",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_PagamentoSuficienteEQ",
+      "type": "constraint",
+      "position": {
+        "x": 2850,
+        "y": 860
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "PagamentoSuficienteEQ",
+        "name": "PagamentoSuficienteEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "pagamentoPS",
+            "type": "EfetuarPagamento"
+          },
+          {
+            "name": "tarifaPS",
+            "type": "CalculoTarifa"
+          }
+        ],
+        "outPins": [],
+        "equation": "pagamentoPS->ticketId == tarifaPS->ticketId && pagamentoPS->valor >= tarifaPS->valorDevido",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_EmitirComprovanteEQ",
+      "type": "constraint",
+      "position": {
+        "x": 3180,
+        "y": 860
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "EmitirComprovanteEQ",
+        "name": "EmitirComprovanteEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "registro",
+            "type": "RegistroPagamento"
+          },
+          {
+            "name": "sessao",
+            "type": "SessaoEstacionamento"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "comprovante",
+            "type": "Comprovante"
+          }
+        ],
+        "equation": "comprovante->ticketId == registro->ticketId && comprovante->valorPago == registro->valorPago && comprovante->placa == sessao->ticket->placa && comprovante->horarioEntrada == sessao->ticket->horarioEntrada",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_ConsultarSessaoPorPlacaEQ",
+      "type": "constraint",
+      "position": {
+        "x": 60,
+        "y": 2110
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "ConsultarSessaoPorPlacaEQ",
+        "name": "ConsultarSessaoPorPlacaEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "placa",
+            "type": "Placa"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "consulta",
+            "type": "ConsultaSessao"
+          }
+        ],
+        "equation": "consulta->placa == placa",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_VerificarLiberacaoSaidaEQ",
+      "type": "constraint",
+      "position": {
+        "x": 390,
+        "y": 2110
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "VerificarLiberacaoSaidaEQ",
+        "name": "VerificarLiberacaoSaidaEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "sessao",
+            "type": "SessaoEstacionamento"
+          },
+          {
+            "name": "passagem",
+            "type": "DeteccaoVeiculo"
+          },
+          {
+            "name": "emergencia",
+            "type": "ComandoEmergencia"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "cmd",
+            "type": "ComandoCancela"
+          }
+        ],
+        "equation": "cmd == ( ( emergencia == ComandoEmergencia::Ativar || ( passagem == DeteccaoVeiculo::Presenca && sessao->encontrada == true && sessao->statusPagamento == StatusPagamento::PagoDentroTolerancia ) ) ? ComandoCancela::Abrir : ComandoCancela::Fechar )",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_RegistrarSaidaEQ",
+      "type": "constraint",
+      "position": {
+        "x": 720,
+        "y": 2110
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "RegistrarSaidaEQ",
+        "name": "RegistrarSaidaEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "placa",
+            "type": "Placa"
+          },
+          {
+            "name": "sessaoRS",
+            "type": "SessaoEstacionamento"
+          },
+          {
+            "name": "idCancelaRS",
+            "type": "String"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "saidaReg",
+            "type": "InformacoesSaida"
+          }
+        ],
+        "equation": "saidaReg->placa == placa && saidaReg->cancelaId == idCancelaRS && ( sessaoRS->encontrada == false || saidaReg->ticketId == sessaoRS->ticket->id )",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_AtualizarOcupacaoEQ",
+      "type": "constraint",
+      "position": {
+        "x": 1200,
+        "y": 2110
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "AtualizarOcupacaoEQ",
+        "name": "AtualizarOcupacaoEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "vagas",
+            "type": "Vaga"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "controle",
+            "type": "ControleVagas"
+          }
+        ],
+        "equation": "controle->vagasOcupadas + controle->vagasLivres == size(vagas) && controle->vagasLivres >= 0 && controle->lotado == ( controle->vagasLivres == 0 )",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_ValidarConfiguracaoEQ",
+      "type": "constraint",
+      "position": {
+        "x": 1680,
+        "y": 2110
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "ValidarConfiguracaoEQ",
+        "name": "ValidarConfiguracaoEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "config",
+            "type": "ConfiguracaoEstacionamento"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "validada",
+            "type": "ConfiguracaoEstacionamento"
+          }
+        ],
+        "equation": "validada == config",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_ConfiguracaoValidaEQ",
+      "type": "constraint",
+      "position": {
+        "x": 2010,
+        "y": 2110
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "ConfiguracaoValidaEQ",
+        "name": "ConfiguracaoValidaEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "configCV",
+            "type": "ConfiguracaoEstacionamento"
+          }
+        ],
+        "outPins": [],
+        "equation": "configCV->capacidade > 0 && configCV->tarifaPorHora >= 0",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_ContabilizarEntradaEQ",
+      "type": "constraint",
+      "position": {
+        "x": 2490,
+        "y": 2110
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "ContabilizarEntradaEQ",
+        "name": "ContabilizarEntradaEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "entradaReg",
+            "type": "InformacoesEntrada"
+          },
+          {
+            "name": "anteriorCE",
+            "type": "FluxoVeiculos"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "fluxoCE",
+            "type": "FluxoVeiculos"
+          }
+        ],
+        "equation": "fluxoCE->entradasDia >= 1 && fluxoCE->saidasDia >= 0",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_ContabilizarSaidaEQ",
+      "type": "constraint",
+      "position": {
+        "x": 2820,
+        "y": 2110
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "ContabilizarSaidaEQ",
+        "name": "ContabilizarSaidaEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "saidaReg",
+            "type": "InformacoesSaida"
+          },
+          {
+            "name": "anteriorCS",
+            "type": "FluxoVeiculos"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "fluxoCS",
+            "type": "FluxoVeiculos"
+          }
+        ],
+        "equation": "fluxoCS->saidasDia >= 1 && fluxoCS->entradasDia == anteriorCS->entradasDia",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    },
+    {
+      "id": "constraint_GerarEstatisticasEQ",
+      "type": "constraint",
+      "position": {
+        "x": 3150,
+        "y": 2110
+      },
+      "width": 270,
+      "height": 150,
+      "style": {
+        "width": 270,
+        "height": 150
+      },
+      "data": {
+        "label": "GerarEstatisticasEQ",
+        "name": "GerarEstatisticasEQ",
+        "width": 270,
+        "height": 150,
+        "inPins": [
+          {
+            "name": "ocupacaoEst",
+            "type": "ControleVagas"
+          },
+          {
+            "name": "fluxoEst",
+            "type": "FluxoVeiculos"
+          }
+        ],
+        "outPins": [
+          {
+            "name": "estatisticas",
+            "type": "EstatisticasOperacionais"
+          }
+        ],
+        "equation": "estatisticas->vagasLivres == ocupacaoEst->vagasLivres && estatisticas->entradasDia == fluxoEst->entradasDia && estatisticas->saidasDia == fluxoEst->saidasDia && estatisticas->taxaOcupacao == ocupacaoEst->vagasOcupadas / ( ocupacaoEst->vagasOcupadas + ocupacaoEst->vagasLivres )",
+        "orphan": false
+      },
+      "measured": {
+        "width": 270,
+        "height": 150
+      }
+    }
+  ],
+  "edges": [],
+  "isDiagram": true,
+  "viewport": {
+    "x": -652.5,
+    "y": -300.25,
+    "zoom": 0.5
+  }
+}

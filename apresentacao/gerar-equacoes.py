@@ -2,7 +2,7 @@
 """Extrai equacoes, contagens, alocacoes e cenarios da VERSAO FINAL do projeto
 (../entrega-final/EstacionamentoSystemRevisado.sysadl e execution/scenarios.json) para equacoes.js.
 O deck le window.MODELO (nada de numeros, nomes ou equacoes digitados a mao). Os asserts abaixo
-conferem os valores contra o relatorio final (relatorio_final.pdf): se o modelo mudar, o script avisa."""
+conferem os valores contra o relatorio final (Relatorio_Arquitetura_Estacionamento.pdf): se o modelo mudar, o script avisa."""
 import json, re, pathlib
 
 aqui = pathlib.Path(__file__).resolve().parent
@@ -78,7 +78,7 @@ contagens = {
     "cSensorVaga": card["sensorVaga"], "cPainelVagas": card["painelVagas"],
 }
 
-# ---- conferencia com o relatorio final (relatorio_final.pdf)
+# ---- conferencia com o relatorio final (Relatorio_Arquitetura_Estacionamento.pdf)
 esperado = dict(reqTotal=31, atividades=6, acoes=15, restricoes=19, executaveis=15, cenarios=8,
                 cEntrada=6, cSaida=6, cPagamento=4, cSensorVaga=100)
 for k, v in esperado.items():

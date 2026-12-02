@@ -1,0 +1,937 @@
+{
+  "name": "EstacionamentoComponents",
+  "type": "BDD Structural",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "package": "EstacionamentoComponents",
+  "sysadlPackage": "EstacionamentoComponents",
+  "structuralKind": "components",
+  "nodes": [
+    {
+      "id": "component_CameraPlacaCP",
+      "type": "component",
+      "position": {
+        "x": 340,
+        "y": 60
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "CameraPlacaCP",
+        "name": "CameraPlacaCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": true,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_CameraPlacaCP_placaLida",
+            "name": "placaLida",
+            "label": "placaLida",
+            "portAssociation": "PlacaOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 65,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_SensorPassagemCP",
+      "type": "component",
+      "position": {
+        "x": 1240,
+        "y": 60
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "SensorPassagemCP",
+        "name": "SensorPassagemCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": true,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_SensorPassagemCP_passagem",
+            "name": "passagem",
+            "label": "passagem",
+            "portAssociation": "DeteccaoVeiculoOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 65,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_CancelaCP",
+      "type": "component",
+      "position": {
+        "x": 2140,
+        "y": 60
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "CancelaCP",
+        "name": "CancelaCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": true,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_CancelaCP_comandoCancela",
+            "name": "comandoCancela",
+            "label": "comandoCancela",
+            "portAssociation": "ComandoCancelaIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_ImpressoraTicketCP",
+      "type": "component",
+      "position": {
+        "x": 3040,
+        "y": 60
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ImpressoraTicketCP",
+        "name": "ImpressoraTicketCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": true,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_ImpressoraTicketCP_ticketImpressao",
+            "name": "ticketImpressao",
+            "label": "ticketImpressao",
+            "portAssociation": "TicketIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_InterfaceTotemCP",
+      "type": "component",
+      "position": {
+        "x": 340,
+        "y": 390
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "InterfaceTotemCP",
+        "name": "InterfaceTotemCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": true,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_InterfaceTotemCP_exibirTarifa",
+            "name": "exibirTarifa",
+            "label": "exibirTarifa",
+            "portAssociation": "CalculoTarifaIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 43,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_InterfaceTotemCP_exibirComprovante",
+            "name": "exibirComprovante",
+            "label": "exibirComprovante",
+            "portAssociation": "ComprovanteIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 87,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_InterfaceTotemCP_identificacaoSessao",
+            "name": "identificacaoSessao",
+            "label": "identificacaoSessao",
+            "portAssociation": "ConsultaSessaoOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 43,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_InterfaceTotemCP_confirmacaoPagamento",
+            "name": "confirmacaoPagamento",
+            "label": "confirmacaoPagamento",
+            "portAssociation": "EfetuarPagamentoOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 87,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_SensorVagaCP",
+      "type": "component",
+      "position": {
+        "x": 1240,
+        "y": 390
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "SensorVagaCP",
+        "name": "SensorVagaCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": true,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_SensorVagaCP_statusVaga",
+            "name": "statusVaga",
+            "label": "statusVaga",
+            "portAssociation": "VagaOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 65,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_PainelVagasCP",
+      "type": "component",
+      "position": {
+        "x": 2140,
+        "y": 390
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "PainelVagasCP",
+        "name": "PainelVagasCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": true,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_PainelVagasCP_exibirVagas",
+            "name": "exibirVagas",
+            "label": "exibirVagas",
+            "portAssociation": "ControleVagasIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_PainelOperadorCP",
+      "type": "component",
+      "position": {
+        "x": 3040,
+        "y": 390
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "PainelOperadorCP",
+        "name": "PainelOperadorCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": true,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_PainelOperadorCP_exibirEstatisticas",
+            "name": "exibirEstatisticas",
+            "label": "exibirEstatisticas",
+            "portAssociation": "EstatisticasOperacionaisIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_PainelOperadorCP_configuracaoDefinida",
+            "name": "configuracaoDefinida",
+            "label": "configuracaoDefinida",
+            "portAssociation": "ConfiguracaoEstacionamentoOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 43,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_PainelOperadorCP_comandoEmergenciaOp",
+            "name": "comandoEmergenciaOp",
+            "label": "comandoEmergenciaOp",
+            "portAssociation": "ComandoEmergenciaOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 87,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_BancoDadosCP",
+      "type": "component",
+      "position": {
+        "x": 340,
+        "y": 720
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "BancoDadosCP",
+        "name": "BancoDadosCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": true,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_BancoDadosCP_novaSessaoDB",
+            "name": "novaSessaoDB",
+            "label": "novaSessaoDB",
+            "portAssociation": "TicketIPT",
+            "multiplicity": "1,6",
+            "side": "left",
+            "posAlong": 26,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_BancoDadosCP_pagamentoDB",
+            "name": "pagamentoDB",
+            "label": "pagamentoDB",
+            "portAssociation": "RegistroPagamentoIPT",
+            "multiplicity": "1,4",
+            "side": "left",
+            "posAlong": 52,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_BancoDadosCP_saidaDB",
+            "name": "saidaDB",
+            "label": "saidaDB",
+            "portAssociation": "InformacoesSaidaIPT",
+            "multiplicity": "1,6",
+            "side": "left",
+            "posAlong": 78,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_BancoDadosCP_configuracaoDB",
+            "name": "configuracaoDB",
+            "label": "configuracaoDB",
+            "portAssociation": "ConfiguracaoEstacionamentoIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 104,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_BancoDadosCP_sessaoTotemDB",
+            "name": "sessaoTotemDB",
+            "label": "sessaoTotemDB",
+            "portAssociation": "ConsultaSessaoI2O",
+            "multiplicity": "1,4",
+            "side": "right",
+            "posAlong": 43,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_BancoDadosCP_sessaoSaidaDB",
+            "name": "sessaoSaidaDB",
+            "label": "sessaoSaidaDB",
+            "portAssociation": "ConsultaSessaoI2O",
+            "multiplicity": "1,6",
+            "side": "right",
+            "posAlong": 87,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_ControladorEntradaCP",
+      "type": "component",
+      "position": {
+        "x": 1240,
+        "y": 720
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ControladorEntradaCP",
+        "name": "ControladorEntradaCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": false,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_ControladorEntradaCP_placaEntrada",
+            "name": "placaEntrada",
+            "label": "placaEntrada",
+            "portAssociation": "PlacaIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 33,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ControladorEntradaCP_passagemEntrada",
+            "name": "passagemEntrada",
+            "label": "passagemEntrada",
+            "portAssociation": "DeteccaoVeiculoIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ControladorEntradaCP_vagasDisponiveis",
+            "name": "vagasDisponiveis",
+            "label": "vagasDisponiveis",
+            "portAssociation": "ControleVagasIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 98,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ControladorEntradaCP_comandoCancelaEntrada",
+            "name": "comandoCancelaEntrada",
+            "label": "comandoCancelaEntrada",
+            "portAssociation": "ComandoCancelaOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 33,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_ControladorEntradaCP_entradaRegistrada",
+            "name": "entradaRegistrada",
+            "label": "entradaRegistrada",
+            "portAssociation": "InformacoesEntradaOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 65,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_ControladorEntradaCP_ticketEmitido",
+            "name": "ticketEmitido",
+            "label": "ticketEmitido",
+            "portAssociation": "TicketOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 98,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_ControladorSaidaCP",
+      "type": "component",
+      "position": {
+        "x": 2140,
+        "y": 720
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ControladorSaidaCP",
+        "name": "ControladorSaidaCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": false,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_ControladorSaidaCP_placaSaida",
+            "name": "placaSaida",
+            "label": "placaSaida",
+            "portAssociation": "PlacaIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 33,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ControladorSaidaCP_passagemSaida",
+            "name": "passagemSaida",
+            "label": "passagemSaida",
+            "portAssociation": "DeteccaoVeiculoIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ControladorSaidaCP_emergencia",
+            "name": "emergencia",
+            "label": "emergencia",
+            "portAssociation": "ComandoEmergenciaIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 98,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ControladorSaidaCP_consultaSessaoSaida",
+            "name": "consultaSessaoSaida",
+            "label": "consultaSessaoSaida",
+            "portAssociation": "ConsultaSessaoO2I",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 33,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_ControladorSaidaCP_comandoCancelaSaida",
+            "name": "comandoCancelaSaida",
+            "label": "comandoCancelaSaida",
+            "portAssociation": "ComandoCancelaOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 65,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_ControladorSaidaCP_saidaRegistrada",
+            "name": "saidaRegistrada",
+            "label": "saidaRegistrada",
+            "portAssociation": "InformacoesSaidaOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 98,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_ControladorPagamentoCP",
+      "type": "component",
+      "position": {
+        "x": 3040,
+        "y": 720
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ControladorPagamentoCP",
+        "name": "ControladorPagamentoCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": false,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_ControladorPagamentoCP_identificacaoTotem",
+            "name": "identificacaoTotem",
+            "label": "identificacaoTotem",
+            "portAssociation": "ConsultaSessaoIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 33,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ControladorPagamentoCP_configuracaoVigente",
+            "name": "configuracaoVigente",
+            "label": "configuracaoVigente",
+            "portAssociation": "ConfiguracaoEstacionamentoIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ControladorPagamentoCP_pagamentoRealizado",
+            "name": "pagamentoRealizado",
+            "label": "pagamentoRealizado",
+            "portAssociation": "EfetuarPagamentoIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 98,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ControladorPagamentoCP_consultaSessaoTotem",
+            "name": "consultaSessaoTotem",
+            "label": "consultaSessaoTotem",
+            "portAssociation": "ConsultaSessaoO2I",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 26,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_ControladorPagamentoCP_tarifaCalculada",
+            "name": "tarifaCalculada",
+            "label": "tarifaCalculada",
+            "portAssociation": "CalculoTarifaOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 52,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_ControladorPagamentoCP_registroPagamentoEmitido",
+            "name": "registroPagamentoEmitido",
+            "label": "registroPagamentoEmitido",
+            "portAssociation": "RegistroPagamentoOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 78,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_ControladorPagamentoCP_comprovanteEmitido",
+            "name": "comprovanteEmitido",
+            "label": "comprovanteEmitido",
+            "portAssociation": "ComprovanteOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 104,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_GerenciadorVagasCP",
+      "type": "component",
+      "position": {
+        "x": 340,
+        "y": 1050
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "GerenciadorVagasCP",
+        "name": "GerenciadorVagasCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": false,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_GerenciadorVagasCP_deteccaoVaga",
+            "name": "deteccaoVaga",
+            "label": "deteccaoVaga",
+            "portAssociation": "VagaIPT",
+            "multiplicity": "1,100",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_GerenciadorVagasCP_ocupacao",
+            "name": "ocupacao",
+            "label": "ocupacao",
+            "portAssociation": "ControleVagasOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 65,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_ControladorAdministracaoCP",
+      "type": "component",
+      "position": {
+        "x": 1240,
+        "y": 1050
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ControladorAdministracaoCP",
+        "name": "ControladorAdministracaoCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": false,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_ControladorAdministracaoCP_configuracaoRecebida",
+            "name": "configuracaoRecebida",
+            "label": "configuracaoRecebida",
+            "portAssociation": "ConfiguracaoEstacionamentoIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ControladorAdministracaoCP_configuracaoValidada",
+            "name": "configuracaoValidada",
+            "label": "configuracaoValidada",
+            "portAssociation": "ConfiguracaoEstacionamentoOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 65,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_MonitorOperacaoCP",
+      "type": "component",
+      "position": {
+        "x": 2140,
+        "y": 1050
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "MonitorOperacaoCP",
+        "name": "MonitorOperacaoCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": false,
+        "hasConfiguration": false,
+        "roles": [
+          {
+            "id": "role_MonitorOperacaoCP_ocupacaoMonitorada",
+            "name": "ocupacaoMonitorada",
+            "label": "ocupacaoMonitorada",
+            "portAssociation": "ControleVagasIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 33,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_MonitorOperacaoCP_entradaMonitorada",
+            "name": "entradaMonitorada",
+            "label": "entradaMonitorada",
+            "portAssociation": "InformacoesEntradaIPT",
+            "multiplicity": "1,6",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_MonitorOperacaoCP_saidaMonitorada",
+            "name": "saidaMonitorada",
+            "label": "saidaMonitorada",
+            "portAssociation": "InformacoesSaidaIPT",
+            "multiplicity": "1,6",
+            "side": "left",
+            "posAlong": 98,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_MonitorOperacaoCP_estatisticasGeradas",
+            "name": "estatisticasGeradas",
+            "label": "estatisticasGeradas",
+            "portAssociation": "EstatisticasOperacionaisOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 65,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configConnectors": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    }
+  ],
+  "edges": [],
+  "isDiagram": true
+}

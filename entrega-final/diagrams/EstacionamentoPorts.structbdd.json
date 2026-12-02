@@ -1,0 +1,1011 @@
+{
+  "name": "EstacionamentoPorts",
+  "type": "BDD Structural",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "package": "EstacionamentoPorts",
+  "sysadlPackage": "EstacionamentoPorts",
+  "structuralKind": "ports",
+  "nodes": [
+    {
+      "id": "port_PlacaIPT",
+      "type": "port",
+      "position": {
+        "x": 60,
+        "y": 60
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "PlacaIPT",
+        "name": "PlacaIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "Placa",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_PlacaOPT",
+      "type": "port",
+      "position": {
+        "x": 410,
+        "y": 60
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "PlacaOPT",
+        "name": "PlacaOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "Placa",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_DeteccaoVeiculoIPT",
+      "type": "port",
+      "position": {
+        "x": 760,
+        "y": 60
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "DeteccaoVeiculoIPT",
+        "name": "DeteccaoVeiculoIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "DeteccaoVeiculo",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_DeteccaoVeiculoOPT",
+      "type": "port",
+      "position": {
+        "x": 1110,
+        "y": 60
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "DeteccaoVeiculoOPT",
+        "name": "DeteccaoVeiculoOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "DeteccaoVeiculo",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_VagaIPT",
+      "type": "port",
+      "position": {
+        "x": 1460,
+        "y": 60
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "VagaIPT",
+        "name": "VagaIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "Vaga",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_VagaOPT",
+      "type": "port",
+      "position": {
+        "x": 1810,
+        "y": 60
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "VagaOPT",
+        "name": "VagaOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "Vaga",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ComandoCancelaIPT",
+      "type": "port",
+      "position": {
+        "x": 60,
+        "y": 210
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "ComandoCancelaIPT",
+        "name": "ComandoCancelaIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "ComandoCancela",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ComandoCancelaOPT",
+      "type": "port",
+      "position": {
+        "x": 410,
+        "y": 210
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "ComandoCancelaOPT",
+        "name": "ComandoCancelaOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "ComandoCancela",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ComandoEmergenciaIPT",
+      "type": "port",
+      "position": {
+        "x": 760,
+        "y": 210
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "ComandoEmergenciaIPT",
+        "name": "ComandoEmergenciaIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "ComandoEmergencia",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ComandoEmergenciaOPT",
+      "type": "port",
+      "position": {
+        "x": 1110,
+        "y": 210
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "ComandoEmergenciaOPT",
+        "name": "ComandoEmergenciaOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "ComandoEmergencia",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_InformacoesEntradaIPT",
+      "type": "port",
+      "position": {
+        "x": 1460,
+        "y": 210
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "InformacoesEntradaIPT",
+        "name": "InformacoesEntradaIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "InformacoesEntrada",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_InformacoesEntradaOPT",
+      "type": "port",
+      "position": {
+        "x": 1810,
+        "y": 210
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "InformacoesEntradaOPT",
+        "name": "InformacoesEntradaOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "InformacoesEntrada",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_InformacoesSaidaIPT",
+      "type": "port",
+      "position": {
+        "x": 60,
+        "y": 360
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "InformacoesSaidaIPT",
+        "name": "InformacoesSaidaIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "InformacoesSaida",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_InformacoesSaidaOPT",
+      "type": "port",
+      "position": {
+        "x": 410,
+        "y": 360
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "InformacoesSaidaOPT",
+        "name": "InformacoesSaidaOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "InformacoesSaida",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_TicketIPT",
+      "type": "port",
+      "position": {
+        "x": 760,
+        "y": 360
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "TicketIPT",
+        "name": "TicketIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "Ticket",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_TicketOPT",
+      "type": "port",
+      "position": {
+        "x": 1110,
+        "y": 360
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "TicketOPT",
+        "name": "TicketOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "Ticket",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ControleVagasIPT",
+      "type": "port",
+      "position": {
+        "x": 1460,
+        "y": 360
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "ControleVagasIPT",
+        "name": "ControleVagasIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "ControleVagas",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ControleVagasOPT",
+      "type": "port",
+      "position": {
+        "x": 1810,
+        "y": 360
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "ControleVagasOPT",
+        "name": "ControleVagasOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "ControleVagas",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_EstatisticasOperacionaisIPT",
+      "type": "port",
+      "position": {
+        "x": 60,
+        "y": 510
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "EstatisticasOperacionaisIPT",
+        "name": "EstatisticasOperacionaisIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "EstatisticasOperacionais",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_EstatisticasOperacionaisOPT",
+      "type": "port",
+      "position": {
+        "x": 410,
+        "y": 510
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "EstatisticasOperacionaisOPT",
+        "name": "EstatisticasOperacionaisOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "EstatisticasOperacionais",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ConfiguracaoEstacionamentoIPT",
+      "type": "port",
+      "position": {
+        "x": 760,
+        "y": 510
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "ConfiguracaoEstacionamentoIPT",
+        "name": "ConfiguracaoEstacionamentoIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "ConfiguracaoEstacionamento",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ConfiguracaoEstacionamentoOPT",
+      "type": "port",
+      "position": {
+        "x": 1110,
+        "y": 510
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "ConfiguracaoEstacionamentoOPT",
+        "name": "ConfiguracaoEstacionamentoOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "ConfiguracaoEstacionamento",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ConsultaSessaoIPT",
+      "type": "port",
+      "position": {
+        "x": 1460,
+        "y": 510
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "ConsultaSessaoIPT",
+        "name": "ConsultaSessaoIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "ConsultaSessao",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ConsultaSessaoOPT",
+      "type": "port",
+      "position": {
+        "x": 1810,
+        "y": 510
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "ConsultaSessaoOPT",
+        "name": "ConsultaSessaoOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "ConsultaSessao",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_SessaoEstacionamentoIPT",
+      "type": "port",
+      "position": {
+        "x": 60,
+        "y": 660
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "SessaoEstacionamentoIPT",
+        "name": "SessaoEstacionamentoIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "SessaoEstacionamento",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_SessaoEstacionamentoOPT",
+      "type": "port",
+      "position": {
+        "x": 410,
+        "y": 660
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "SessaoEstacionamentoOPT",
+        "name": "SessaoEstacionamentoOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "SessaoEstacionamento",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_CalculoTarifaIPT",
+      "type": "port",
+      "position": {
+        "x": 760,
+        "y": 660
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "CalculoTarifaIPT",
+        "name": "CalculoTarifaIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "CalculoTarifa",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_CalculoTarifaOPT",
+      "type": "port",
+      "position": {
+        "x": 1110,
+        "y": 660
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "CalculoTarifaOPT",
+        "name": "CalculoTarifaOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "CalculoTarifa",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_EfetuarPagamentoIPT",
+      "type": "port",
+      "position": {
+        "x": 1460,
+        "y": 660
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "EfetuarPagamentoIPT",
+        "name": "EfetuarPagamentoIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "EfetuarPagamento",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_EfetuarPagamentoOPT",
+      "type": "port",
+      "position": {
+        "x": 1810,
+        "y": 660
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "EfetuarPagamentoOPT",
+        "name": "EfetuarPagamentoOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "EfetuarPagamento",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_RegistroPagamentoIPT",
+      "type": "port",
+      "position": {
+        "x": 60,
+        "y": 810
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "RegistroPagamentoIPT",
+        "name": "RegistroPagamentoIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "RegistroPagamento",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_RegistroPagamentoOPT",
+      "type": "port",
+      "position": {
+        "x": 410,
+        "y": 810
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "RegistroPagamentoOPT",
+        "name": "RegistroPagamentoOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "RegistroPagamento",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ComprovanteIPT",
+      "type": "port",
+      "position": {
+        "x": 760,
+        "y": 810
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "ComprovanteIPT",
+        "name": "ComprovanteIPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "in",
+        "flowType": "Comprovante",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ComprovanteOPT",
+      "type": "port",
+      "position": {
+        "x": 1110,
+        "y": 810
+      },
+      "width": 300,
+      "height": 96,
+      "style": {
+        "width": 300,
+        "height": 96
+      },
+      "data": {
+        "label": "ComprovanteOPT",
+        "name": "ComprovanteOPT",
+        "width": 300,
+        "height": 96,
+        "flowProp": "out",
+        "flowType": "Comprovante",
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 96
+      }
+    },
+    {
+      "id": "port_ConsultaSessaoO2I",
+      "type": "port",
+      "position": {
+        "x": 410,
+        "y": 980
+      },
+      "width": 380,
+      "height": 130,
+      "style": {
+        "width": 380,
+        "height": 130
+      },
+      "data": {
+        "label": "ConsultaSessaoO2I",
+        "name": "ConsultaSessaoO2I",
+        "width": 380,
+        "height": 130,
+        "isComposite": true,
+        "ports": [
+          {
+            "name": "consultaSessaoEnv",
+            "portType": "ConsultaSessaoOPT"
+          },
+          {
+            "name": "sessaoRec",
+            "portType": "SessaoEstacionamentoIPT"
+          }
+        ],
+        "flowProp": "inout",
+        "flowType": "",
+        "orphan": false
+      },
+      "measured": {
+        "width": 380,
+        "height": 130
+      }
+    },
+    {
+      "id": "port_ConsultaSessaoI2O",
+      "type": "port",
+      "position": {
+        "x": 1110,
+        "y": 980
+      },
+      "width": 380,
+      "height": 130,
+      "style": {
+        "width": 380,
+        "height": 130
+      },
+      "data": {
+        "label": "ConsultaSessaoI2O",
+        "name": "ConsultaSessaoI2O",
+        "width": 380,
+        "height": 130,
+        "isComposite": true,
+        "ports": [
+          {
+            "name": "consultaSessaoRec",
+            "portType": "ConsultaSessaoIPT"
+          },
+          {
+            "name": "sessaoEnv",
+            "portType": "SessaoEstacionamentoOPT"
+          }
+        ],
+        "flowProp": "inout",
+        "flowType": "",
+        "orphan": false
+      },
+      "measured": {
+        "width": 380,
+        "height": 130
+      }
+    }
+  ],
+  "edges": [],
+  "isDiagram": true,
+  "viewport": {
+    "x": 337,
+    "y": 136,
+    "zoom": 0.5
+  }
+}

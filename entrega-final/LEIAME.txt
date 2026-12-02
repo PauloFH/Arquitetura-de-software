@@ -1,11 +1,14 @@
 ARQUITETURA DE SOFTWARE - SISTEMA DE CONTROLE DE ESTACIONAMENTO (ENTREGA FINAL)
 UFRN - Bacharelado em Engenharia de Software - Dezembro de 2026
-Autores: Luis Eduardo Fernandes Candido e Paulo Roberto Fernandes Holanda
+Autores: Luis Eduardo Fernandes Cândido e Paulo Roberto Fernandes Holanda
 
 CONTEUDO DA PASTA
 -----------------
-relatorio_final.pdf
-    Relatorio final em PDF (37 paginas).
+Relatorio_Arquitetura_Estacionamento.docx
+    Relatorio final (editavel no Word), ja com os diagramas e a validacao de 8 cenarios.
+
+Relatorio_Arquitetura_Estacionamento.pdf
+    Mesmo relatorio em PDF (37 paginas).
 
 EstacionamentoSystemRevisado.sysadl
     Codigo SysADL final do modelo: tipos, portas, conectores, componentes,
@@ -13,20 +16,31 @@ EstacionamentoSystemRevisado.sysadl
     visao de execucao (15 executaveis), requisitos e alocacoes. As 6 cancelas de
     entrada e as 6 de saida sao instancias explicitas no sistema raiz.
 
-execution/scenarios.json
-    8 cenarios de teste com saidas esperadas (C1 a C8), para o SysADL Studio Web.
+execution/scenarios.json e diagrams/
+    Cenarios de teste e diagramas usados quando a pasta EstacionamentoShopping2 e
+    importada no SysADL Studio (os diagramas sao gerados pelo proprio Studio).
 
-imagens/
-    Diagramas exportados do SysADL Studio, usados no relatorio e nos slides.
+sysadl_studio_projeto/
+    Copia do projeto pronta para o SysADL Studio Web
+    (https://sysadl.imd.ufrn.br/sysadlstudio-web/):
+      EstacionamentoShopping.sysadl   mesmo codigo do arquivo acima
+      execution/scenarios.json        8 cenarios de teste com saidas esperadas
 
 COMO EXECUTAR NO SYSADL STUDIO WEB
 ----------------------------------
-1. Abrir https://sysadl.imd.ufrn.br/sysadlstudio-web/ (Chrome ou Edge) e entrar
-   (Sign in) ou usar "Use without an account".
-2. Criar uma pasta de projeto com uma copia de EstacionamentoSystemRevisado.sysadl e
-   de execution/scenarios.json (mesma estrutura desta pasta) e usar "Import a folder"
-   > "Choose folder...". O Studio grava na pasta importada o project.json, os
-   diagramas e os cenarios editados; por isso importe uma copia.
+1. Abrir o site e entrar (Sign in) ou usar "Use without an account".
+2. Na tela inicial, "Import a folder" > "Choose folder..." e escolher a propria
+   pasta EstacionamentoShopping2 (ela ja tem execution/scenarios.json para o arquivo
+   EstacionamentoSystemRevisado.sysadl). Tambem funciona escolher a subpasta
+   sysadl_studio_projeto, que traz o mesmo modelo com o nome
+   EstacionamentoShopping.sysadl.
+   - Funciona no Chrome ou no Edge (usa a File System Access API; Firefox e
+     Safari nao tem esse recurso).
+   - O Studio trabalha direto na pasta: le o .sysadl e o execution/scenarios.json
+     e grava ali o project.json, os diagramas e os cenarios editados. Para manter
+     a entrega intacta, importe uma copia da pasta.
+   (Alternativa: criar um projeto novo e colar o conteudo do .sysadl no editor;
+   nesse caso os 8 cenarios precisam ser recriados na aba Run.)
 3. Aba "Run" > "Open the execution view" > "Build".
 4. "Validate all scenarios": resultado esperado 8 aprovados, 0 reprovados.
 

@@ -1,0 +1,256 @@
+{
+  "name": "SysADLModel",
+  "type": "Package Diagram",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "isDiagram": true,
+  "derivedFromText": true,
+  "nodes": [
+    {
+      "id": "pkg_SysADL.types_ua9q9a",
+      "type": "package",
+      "position": {
+        "x": 108.0,
+        "y": 92.0
+      },
+      "width": 300,
+      "height": 140,
+      "style": {
+        "width": 300,
+        "height": 140
+      },
+      "data": {
+        "name": "SysADL.types",
+        "label": "SysADL.types",
+        "width": 300,
+        "height": 140,
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 140
+      }
+    },
+    {
+      "id": "pkg_EstacionamentoPorts_mnwdn9",
+      "type": "package",
+      "position": {
+        "x": 513.0,
+        "y": 92.0
+      },
+      "width": 300,
+      "height": 140,
+      "style": {
+        "width": 300,
+        "height": 140
+      },
+      "data": {
+        "name": "EstacionamentoPorts",
+        "label": "EstacionamentoPorts",
+        "width": 300,
+        "height": 140,
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 140
+      }
+    },
+    {
+      "id": "pkg_EstacionamentoConnectors_ve8czl",
+      "type": "package",
+      "position": {
+        "x": 918.0000000000001,
+        "y": 92.0
+      },
+      "width": 300,
+      "height": 140,
+      "style": {
+        "width": 300,
+        "height": 140
+      },
+      "data": {
+        "name": "EstacionamentoConnectors",
+        "label": "EstacionamentoConnectors",
+        "width": 300,
+        "height": 140,
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 140
+      }
+    },
+    {
+      "id": "pkg_EstacionamentoComponents_df5ajg",
+      "type": "package",
+      "position": {
+        "x": 108.0,
+        "y": 345.0
+      },
+      "width": 300,
+      "height": 140,
+      "style": {
+        "width": 300,
+        "height": 140
+      },
+      "data": {
+        "name": "EstacionamentoComponents",
+        "label": "EstacionamentoComponents",
+        "width": 300,
+        "height": 140,
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 140
+      }
+    },
+    {
+      "id": "pkg_EstacionamentoModulos_rmk7xe",
+      "type": "package",
+      "position": {
+        "x": 513.0,
+        "y": 345.0
+      },
+      "width": 300,
+      "height": 140,
+      "style": {
+        "width": 300,
+        "height": 140
+      },
+      "data": {
+        "name": "EstacionamentoModulos",
+        "label": "EstacionamentoModulos",
+        "width": 300,
+        "height": 140,
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 140
+      }
+    },
+    {
+      "id": "pkg_EstacionamentoComportamento_y39o84",
+      "type": "package",
+      "position": {
+        "x": 918.0000000000001,
+        "y": 345.0
+      },
+      "width": 300,
+      "height": 140,
+      "style": {
+        "width": 300,
+        "height": 140
+      },
+      "data": {
+        "name": "EstacionamentoComportamento",
+        "label": "EstacionamentoComportamento",
+        "width": 300,
+        "height": 140,
+        "orphan": false
+      },
+      "measured": {
+        "width": 300,
+        "height": 140
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "import_pkg_EstacionamentoPorts_mnwdn9_pkg_SysADL.types_ua9q9a",
+      "type": "import",
+      "source": "pkg_EstacionamentoPorts_mnwdn9",
+      "target": "pkg_SysADL.types_ua9q9a",
+      "sourceHandle": "left-source",
+      "targetHandle": "right-target",
+      "data": {}
+    },
+    {
+      "id": "import_pkg_EstacionamentoConnectors_ve8czl_pkg_SysADL.types_ua9q9a",
+      "type": "import",
+      "source": "pkg_EstacionamentoConnectors_ve8czl",
+      "target": "pkg_SysADL.types_ua9q9a",
+      "sourceHandle": "left-source",
+      "targetHandle": "right-target",
+      "data": {}
+    },
+    {
+      "id": "import_pkg_EstacionamentoConnectors_ve8czl_pkg_EstacionamentoPorts_mnwdn9",
+      "type": "import",
+      "source": "pkg_EstacionamentoConnectors_ve8czl",
+      "target": "pkg_EstacionamentoPorts_mnwdn9",
+      "sourceHandle": "left-source",
+      "targetHandle": "right-target",
+      "data": {}
+    },
+    {
+      "id": "import_pkg_EstacionamentoComponents_df5ajg_pkg_SysADL.types_ua9q9a",
+      "type": "import",
+      "source": "pkg_EstacionamentoComponents_df5ajg",
+      "target": "pkg_SysADL.types_ua9q9a",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "data": {}
+    },
+    {
+      "id": "import_pkg_EstacionamentoComponents_df5ajg_pkg_EstacionamentoPorts_mnwdn9",
+      "type": "import",
+      "source": "pkg_EstacionamentoComponents_df5ajg",
+      "target": "pkg_EstacionamentoPorts_mnwdn9",
+      "sourceHandle": "right-source",
+      "targetHandle": "left-target",
+      "data": {}
+    },
+    {
+      "id": "import_pkg_EstacionamentoModulos_rmk7xe_pkg_SysADL.types_ua9q9a",
+      "type": "import",
+      "source": "pkg_EstacionamentoModulos_rmk7xe",
+      "target": "pkg_SysADL.types_ua9q9a",
+      "sourceHandle": "left-source",
+      "targetHandle": "right-target",
+      "data": {}
+    },
+    {
+      "id": "import_pkg_EstacionamentoModulos_rmk7xe_pkg_EstacionamentoPorts_mnwdn9",
+      "type": "import",
+      "source": "pkg_EstacionamentoModulos_rmk7xe",
+      "target": "pkg_EstacionamentoPorts_mnwdn9",
+      "sourceHandle": "top-source",
+      "targetHandle": "bottom-target",
+      "data": {}
+    },
+    {
+      "id": "import_pkg_EstacionamentoModulos_rmk7xe_pkg_EstacionamentoConnectors_ve8czl",
+      "type": "import",
+      "source": "pkg_EstacionamentoModulos_rmk7xe",
+      "target": "pkg_EstacionamentoConnectors_ve8czl",
+      "sourceHandle": "right-source",
+      "targetHandle": "left-target",
+      "data": {}
+    },
+    {
+      "id": "import_pkg_EstacionamentoModulos_rmk7xe_pkg_EstacionamentoComponents_df5ajg",
+      "type": "import",
+      "source": "pkg_EstacionamentoModulos_rmk7xe",
+      "target": "pkg_EstacionamentoComponents_df5ajg",
+      "sourceHandle": "left-source",
+      "targetHandle": "right-target",
+      "data": {}
+    },
+    {
+      "id": "import_pkg_EstacionamentoComportamento_y39o84_pkg_SysADL.types_ua9q9a",
+      "type": "import",
+      "source": "pkg_EstacionamentoComportamento_y39o84",
+      "target": "pkg_SysADL.types_ua9q9a",
+      "sourceHandle": "left-source",
+      "targetHandle": "right-target",
+      "data": {}
+    }
+  ],
+  "viewport": {
+    "x": 65,
+    "y": 28,
+    "zoom": 1
+  }
+}

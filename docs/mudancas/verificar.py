@@ -37,7 +37,7 @@ todos = set().union(*(m["tokens"] for m in M.values()))
 LIVRES = {"IPT", "OPT", "git", "diff", "satisfied", "by", "gerar", "tabelas", "py", "make", "new", "return", "let",
           "json", "execution", "scenarios", "final", "sysadl", "Revisado"}
 LIVRES_FULL = {"_organized",  "CORRECOES.md", "Estacionamentosystem.sysadl", ".sysadl", "EstacionamentoSystemRevisado.sysadl",
-               "execution/scenarios.json", "aq_software_2026_2.pdf", "relatorio_final.pdf", "LEIAME.txt", ".docx",
+               "execution/scenarios.json", "aq_software_2026_2.pdf", "relatorio_final.pdf", "Relatorio_Arquitetura_Estacionamento.pdf", "LEIAME.txt", ".docx",
                "gerar-tabelas.py", "verificar.py", "Makefile", "projeto_u1", "return ;", "versoes/",
                "System", "<<proxy>>", "satisfied by", "allocations"}
 n_id = n_rq = 0

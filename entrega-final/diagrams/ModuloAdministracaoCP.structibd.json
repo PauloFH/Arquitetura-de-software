@@ -1,0 +1,88 @@
+{
+  "name": "ModuloAdministracaoCP",
+  "type": "IBD Structural",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "nodes": [
+    {
+      "id": "proxy:ocupacaoAdm",
+      "type": "ibdProxy",
+      "position": {
+        "x": 40,
+        "y": 420
+      },
+      "data": {}
+    },
+    {
+      "id": "proxy:entradasAdm",
+      "type": "ibdProxy",
+      "position": {
+        "x": 40,
+        "y": 520
+      },
+      "data": {}
+    },
+    {
+      "id": "proxy:saidasAdm",
+      "type": "ibdProxy",
+      "position": {
+        "x": 40,
+        "y": 620
+      },
+      "data": {}
+    },
+    {
+      "id": "proxy:configuracaoAdm",
+      "type": "ibdProxy",
+      "position": {
+        "x": 2500,
+        "y": 60
+      },
+      "data": {}
+    },
+    {
+      "id": "proxy:emergenciaAdm",
+      "type": "ibdProxy",
+      "position": {
+        "x": 2500,
+        "y": 260
+      },
+      "data": {}
+    },
+    {
+      "id": "inst:painelOperador",
+      "type": "ibdInstance",
+      "position": {
+        "x": 450,
+        "y": 80
+      },
+      "data": {}
+    },
+    {
+      "id": "inst:controladorAdministracao",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1800,
+        "y": 80
+      },
+      "data": {}
+    },
+    {
+      "id": "inst:monitorOperacao",
+      "type": "ibdInstance",
+      "position": {
+        "x": 450,
+        "y": 450
+      },
+      "data": {}
+    }
+  ],
+  "edges": [],
+  "package": "EstacionamentoModulos",
+  "componentName": "ModuloAdministracaoCP",
+  "isDiagram": true,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.6
+  }
+}

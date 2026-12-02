@@ -1,0 +1,52 @@
+{
+  "name": "ModuloVagasCP",
+  "type": "IBD Structural",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "nodes": [
+    {
+      "id": "proxy:ocupacaoVagas",
+      "type": "ibdProxy",
+      "position": {
+        "x": 1700,
+        "y": 380
+      },
+      "data": {}
+    },
+    {
+      "id": "inst:sensorVaga",
+      "type": "ibdInstance",
+      "position": {
+        "x": 300,
+        "y": 100
+      },
+      "data": {}
+    },
+    {
+      "id": "inst:gerenciadorVagas",
+      "type": "ibdInstance",
+      "position": {
+        "x": 1250,
+        "y": 100
+      },
+      "data": {}
+    },
+    {
+      "id": "inst:painelVagas",
+      "type": "ibdInstance",
+      "position": {
+        "x": 2200,
+        "y": 100
+      },
+      "data": {}
+    }
+  ],
+  "edges": [],
+  "package": "EstacionamentoModulos",
+  "componentName": "ModuloVagasCP",
+  "isDiagram": true,
+  "viewport": {
+    "x": 0,
+    "y": 0,
+    "zoom": 0.6
+  }
+}

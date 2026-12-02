@@ -1,0 +1,2105 @@
+{
+  "name": "EstacionamentoModulos",
+  "type": "BDD Structural",
+  "isDiagram": true,
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "package": "EstacionamentoModulos",
+  "sysadlPackage": "EstacionamentoModulos",
+  "structuralKind": "components",
+  "nodes": [
+    {
+      "id": "component_ModuloEntradaCP",
+      "type": "component",
+      "position": {
+        "x": 272,
+        "y": 460
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ModuloEntradaCP",
+        "name": "ModuloEntradaCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": false,
+        "hasConfiguration": true,
+        "roles": [
+          {
+            "id": "role_ModuloEntradaCP_vagasEntrada",
+            "name": "vagasEntrada",
+            "label": "vagasEntrada",
+            "portAssociation": "ControleVagasIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ModuloEntradaCP_infoEntrada",
+            "name": "infoEntrada",
+            "label": "infoEntrada",
+            "portAssociation": "InformacoesEntradaOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 43,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_ModuloEntradaCP_novaSessao",
+            "name": "novaSessao",
+            "label": "novaSessao",
+            "portAssociation": "TicketOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 87,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configComponents": [
+          {
+            "id": "subcomp_ModuloEntradaCP_cameraEntrada",
+            "name": "cameraEntrada",
+            "componentType": "CameraPlacaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "placaLidaEntrada",
+                "def": "placaLida",
+                "portType": "PlacaOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_ModuloEntradaCP_sensorPassagemEntrada",
+            "name": "sensorPassagemEntrada",
+            "componentType": "SensorPassagemCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "passagemDetectadaEntrada",
+                "def": "passagem",
+                "portType": "DeteccaoVeiculoOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_ModuloEntradaCP_cancelaEntrada",
+            "name": "cancelaEntrada",
+            "componentType": "CancelaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "cmdCancelaEntrada",
+                "def": "comandoCancela",
+                "portType": "ComandoCancelaIPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_ModuloEntradaCP_impressoraTicket",
+            "name": "impressoraTicket",
+            "componentType": "ImpressoraTicketCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "ticketImpressao",
+                "def": "ticketImpressao",
+                "portType": "TicketIPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_ModuloEntradaCP_controladorEntrada",
+            "name": "controladorEntrada",
+            "componentType": "ControladorEntradaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "placaEntrada",
+                "def": "placaEntrada",
+                "portType": "PlacaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "passagemEntrada",
+                "def": "passagemEntrada",
+                "portType": "DeteccaoVeiculoIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "vagasDisponiveis",
+                "def": "vagasDisponiveis",
+                "portType": "ControleVagasIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "comandoCancelaEntrada",
+                "def": "comandoCancelaEntrada",
+                "portType": "ComandoCancelaOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "entradaRegistrada",
+                "def": "entradaRegistrada",
+                "portType": "InformacoesEntradaOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "ticketEmitido",
+                "def": "ticketEmitido",
+                "portType": "TicketOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          }
+        ],
+        "configConnectors": [
+          {
+            "id": "conn_ModuloEntradaCP_placaParaControleEntrada_0_0",
+            "name": "placaParaControleEntrada",
+            "connectorType": "PlacaCN",
+            "source": {
+              "instance": "cameraEntrada",
+              "alias": "placaLidaEntrada"
+            },
+            "target": {
+              "instance": "controladorEntrada",
+              "alias": "placaEntrada"
+            }
+          },
+          {
+            "id": "conn_ModuloEntradaCP_passagemParaControleEntrada_1_0",
+            "name": "passagemParaControleEntrada",
+            "connectorType": "DeteccaoVeiculoCN",
+            "source": {
+              "instance": "sensorPassagemEntrada",
+              "alias": "passagemDetectadaEntrada"
+            },
+            "target": {
+              "instance": "controladorEntrada",
+              "alias": "passagemEntrada"
+            }
+          },
+          {
+            "id": "conn_ModuloEntradaCP_abrirCancelaEntrada_2_0",
+            "name": "abrirCancelaEntrada",
+            "connectorType": "ComandoCancelaCN",
+            "source": {
+              "instance": "controladorEntrada",
+              "alias": "comandoCancelaEntrada"
+            },
+            "target": {
+              "instance": "cancelaEntrada",
+              "alias": "cmdCancelaEntrada"
+            }
+          },
+          {
+            "id": "conn_ModuloEntradaCP_ticketParaImpressora_3_0",
+            "name": "ticketParaImpressora",
+            "connectorType": "TicketCN",
+            "source": {
+              "instance": "controladorEntrada",
+              "alias": "ticketEmitido"
+            },
+            "target": {
+              "instance": "impressoraTicket",
+              "alias": "ticketImpressao"
+            }
+          }
+        ],
+        "configDelegations": [
+          {
+            "id": "deleg_ModuloEntradaCP_0",
+            "outerPort": "vagasEntrada",
+            "instance": "controladorEntrada",
+            "alias": "vagasDisponiveis"
+          },
+          {
+            "id": "deleg_ModuloEntradaCP_1",
+            "outerPort": "infoEntrada",
+            "instance": "controladorEntrada",
+            "alias": "entradaRegistrada"
+          },
+          {
+            "id": "deleg_ModuloEntradaCP_2",
+            "outerPort": "novaSessao",
+            "instance": "controladorEntrada",
+            "alias": "ticketEmitido"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_ModuloSaidaCP",
+      "type": "component",
+      "position": {
+        "x": 1029,
+        "y": 460
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ModuloSaidaCP",
+        "name": "ModuloSaidaCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": false,
+        "hasConfiguration": true,
+        "roles": [
+          {
+            "id": "role_ModuloSaidaCP_emergenciaSaida",
+            "name": "emergenciaSaida",
+            "label": "emergenciaSaida",
+            "portAssociation": "ComandoEmergenciaIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ModuloSaidaCP_sessaoSaida",
+            "name": "sessaoSaida",
+            "label": "sessaoSaida",
+            "portAssociation": "ConsultaSessaoO2I",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 43,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_ModuloSaidaCP_infoSaida",
+            "name": "infoSaida",
+            "label": "infoSaida",
+            "portAssociation": "InformacoesSaidaOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 87,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configComponents": [
+          {
+            "id": "subcomp_ModuloSaidaCP_cameraSaida",
+            "name": "cameraSaida",
+            "componentType": "CameraPlacaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "placaLidaSaida",
+                "def": "placaLida",
+                "portType": "PlacaOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_ModuloSaidaCP_sensorPassagemSaida",
+            "name": "sensorPassagemSaida",
+            "componentType": "SensorPassagemCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "passagemDetectadaSaida",
+                "def": "passagem",
+                "portType": "DeteccaoVeiculoOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_ModuloSaidaCP_cancelaSaida",
+            "name": "cancelaSaida",
+            "componentType": "CancelaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "cmdCancelaSaida",
+                "def": "comandoCancela",
+                "portType": "ComandoCancelaIPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_ModuloSaidaCP_controladorSaida",
+            "name": "controladorSaida",
+            "componentType": "ControladorSaidaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "placaSaida",
+                "def": "placaSaida",
+                "portType": "PlacaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "passagemSaida",
+                "def": "passagemSaida",
+                "portType": "DeteccaoVeiculoIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "emergencia",
+                "def": "emergencia",
+                "portType": "ComandoEmergenciaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "consultaSessaoSaida",
+                "def": "consultaSessaoSaida",
+                "portType": "ConsultaSessaoO2I",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "comandoCancelaSaida",
+                "def": "comandoCancelaSaida",
+                "portType": "ComandoCancelaOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "saidaRegistrada",
+                "def": "saidaRegistrada",
+                "portType": "InformacoesSaidaOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          }
+        ],
+        "configConnectors": [
+          {
+            "id": "conn_ModuloSaidaCP_placaParaControleSaida_0_0",
+            "name": "placaParaControleSaida",
+            "connectorType": "PlacaCN",
+            "source": {
+              "instance": "cameraSaida",
+              "alias": "placaLidaSaida"
+            },
+            "target": {
+              "instance": "controladorSaida",
+              "alias": "placaSaida"
+            }
+          },
+          {
+            "id": "conn_ModuloSaidaCP_passagemParaControleSaida_1_0",
+            "name": "passagemParaControleSaida",
+            "connectorType": "DeteccaoVeiculoCN",
+            "source": {
+              "instance": "sensorPassagemSaida",
+              "alias": "passagemDetectadaSaida"
+            },
+            "target": {
+              "instance": "controladorSaida",
+              "alias": "passagemSaida"
+            }
+          },
+          {
+            "id": "conn_ModuloSaidaCP_abrirCancelaSaida_2_0",
+            "name": "abrirCancelaSaida",
+            "connectorType": "ComandoCancelaCN",
+            "source": {
+              "instance": "controladorSaida",
+              "alias": "comandoCancelaSaida"
+            },
+            "target": {
+              "instance": "cancelaSaida",
+              "alias": "cmdCancelaSaida"
+            }
+          }
+        ],
+        "configDelegations": [
+          {
+            "id": "deleg_ModuloSaidaCP_0",
+            "outerPort": "sessaoSaida",
+            "instance": "controladorSaida",
+            "alias": "consultaSessaoSaida"
+          },
+          {
+            "id": "deleg_ModuloSaidaCP_1",
+            "outerPort": "emergenciaSaida",
+            "instance": "controladorSaida",
+            "alias": "emergencia"
+          },
+          {
+            "id": "deleg_ModuloSaidaCP_2",
+            "outerPort": "infoSaida",
+            "instance": "controladorSaida",
+            "alias": "saidaRegistrada"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_ModuloPagamentoCP",
+      "type": "component",
+      "position": {
+        "x": 1829,
+        "y": 460
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ModuloPagamentoCP",
+        "name": "ModuloPagamentoCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": false,
+        "hasConfiguration": true,
+        "roles": [
+          {
+            "id": "role_ModuloPagamentoCP_configuracaoTotem",
+            "name": "configuracaoTotem",
+            "label": "configuracaoTotem",
+            "portAssociation": "ConfiguracaoEstacionamentoIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ModuloPagamentoCP_sessaoTotem",
+            "name": "sessaoTotem",
+            "label": "sessaoTotem",
+            "portAssociation": "ConsultaSessaoO2I",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 43,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_ModuloPagamentoCP_registroPagamento",
+            "name": "registroPagamento",
+            "label": "registroPagamento",
+            "portAssociation": "RegistroPagamentoOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 87,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configComponents": [
+          {
+            "id": "subcomp_ModuloPagamentoCP_interfaceTotem",
+            "name": "interfaceTotem",
+            "componentType": "InterfaceTotemCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "identificacaoSessao",
+                "def": "identificacaoSessao",
+                "portType": "ConsultaSessaoOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "exibirTarifa",
+                "def": "exibirTarifa",
+                "portType": "CalculoTarifaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "confirmacaoPagamento",
+                "def": "confirmacaoPagamento",
+                "portType": "EfetuarPagamentoOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "exibirComprovante",
+                "def": "exibirComprovante",
+                "portType": "ComprovanteIPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_ModuloPagamentoCP_controladorPagamento",
+            "name": "controladorPagamento",
+            "componentType": "ControladorPagamentoCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "identificacaoTotem",
+                "def": "identificacaoTotem",
+                "portType": "ConsultaSessaoIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "consultaSessaoTotem",
+                "def": "consultaSessaoTotem",
+                "portType": "ConsultaSessaoO2I",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "configuracaoVigente",
+                "def": "configuracaoVigente",
+                "portType": "ConfiguracaoEstacionamentoIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "tarifaCalculada",
+                "def": "tarifaCalculada",
+                "portType": "CalculoTarifaOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "pagamentoRealizado",
+                "def": "pagamentoRealizado",
+                "portType": "EfetuarPagamentoIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "registroPagamentoEmitido",
+                "def": "registroPagamentoEmitido",
+                "portType": "RegistroPagamentoOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "comprovanteEmitido",
+                "def": "comprovanteEmitido",
+                "portType": "ComprovanteOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          }
+        ],
+        "configConnectors": [
+          {
+            "id": "conn_ModuloPagamentoCP_identificacaoParaControle_0_0",
+            "name": "identificacaoParaControle",
+            "connectorType": "ConsultaSessaoReqCN",
+            "source": {
+              "instance": "interfaceTotem",
+              "alias": "identificacaoSessao"
+            },
+            "target": {
+              "instance": "controladorPagamento",
+              "alias": "identificacaoTotem"
+            }
+          },
+          {
+            "id": "conn_ModuloPagamentoCP_tarifaParaTela_1_0",
+            "name": "tarifaParaTela",
+            "connectorType": "CalculoTarifaCN",
+            "source": {
+              "instance": "controladorPagamento",
+              "alias": "tarifaCalculada"
+            },
+            "target": {
+              "instance": "interfaceTotem",
+              "alias": "exibirTarifa"
+            }
+          },
+          {
+            "id": "conn_ModuloPagamentoCP_confirmarPagamento_2_0",
+            "name": "confirmarPagamento",
+            "connectorType": "EfetuarPagamentoCN",
+            "source": {
+              "instance": "interfaceTotem",
+              "alias": "confirmacaoPagamento"
+            },
+            "target": {
+              "instance": "controladorPagamento",
+              "alias": "pagamentoRealizado"
+            }
+          },
+          {
+            "id": "conn_ModuloPagamentoCP_comprovanteParaTela_3_0",
+            "name": "comprovanteParaTela",
+            "connectorType": "ComprovanteCN",
+            "source": {
+              "instance": "controladorPagamento",
+              "alias": "comprovanteEmitido"
+            },
+            "target": {
+              "instance": "interfaceTotem",
+              "alias": "exibirComprovante"
+            }
+          }
+        ],
+        "configDelegations": [
+          {
+            "id": "deleg_ModuloPagamentoCP_0",
+            "outerPort": "sessaoTotem",
+            "instance": "controladorPagamento",
+            "alias": "consultaSessaoTotem"
+          },
+          {
+            "id": "deleg_ModuloPagamentoCP_1",
+            "outerPort": "configuracaoTotem",
+            "instance": "controladorPagamento",
+            "alias": "configuracaoVigente"
+          },
+          {
+            "id": "deleg_ModuloPagamentoCP_2",
+            "outerPort": "registroPagamento",
+            "instance": "controladorPagamento",
+            "alias": "registroPagamentoEmitido"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_ModuloVagasCP",
+      "type": "component",
+      "position": {
+        "x": 2361,
+        "y": 460
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ModuloVagasCP",
+        "name": "ModuloVagasCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": false,
+        "hasConfiguration": true,
+        "roles": [
+          {
+            "id": "role_ModuloVagasCP_ocupacaoVagas",
+            "name": "ocupacaoVagas",
+            "label": "ocupacaoVagas",
+            "portAssociation": "ControleVagasOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 65,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configComponents": [
+          {
+            "id": "subcomp_ModuloVagasCP_sensorVaga",
+            "name": "sensorVaga",
+            "componentType": "SensorVagaCP",
+            "multiplicity": "1,100",
+            "usingPorts": [
+              {
+                "name": "statusVaga",
+                "def": "statusVaga",
+                "portType": "VagaOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_ModuloVagasCP_gerenciadorVagas",
+            "name": "gerenciadorVagas",
+            "componentType": "GerenciadorVagasCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "deteccaoVaga",
+                "def": "deteccaoVaga",
+                "portType": "VagaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "ocupacao",
+                "def": "ocupacao",
+                "portType": "ControleVagasOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_ModuloVagasCP_painelVagas",
+            "name": "painelVagas",
+            "componentType": "PainelVagasCP",
+            "multiplicity": "1,6",
+            "usingPorts": [
+              {
+                "name": "exibirVagas",
+                "def": "exibirVagas",
+                "portType": "ControleVagasIPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          }
+        ],
+        "configConnectors": [
+          {
+            "id": "conn_ModuloVagasCP_sensorParaGerenciador_0_0",
+            "name": "sensorParaGerenciador",
+            "connectorType": "VagaCN",
+            "source": {
+              "instance": "sensorVaga",
+              "alias": "statusVaga"
+            },
+            "target": {
+              "instance": "gerenciadorVagas",
+              "alias": "deteccaoVaga"
+            }
+          },
+          {
+            "id": "conn_ModuloVagasCP_ocupacaoParaPainel_1_0",
+            "name": "ocupacaoParaPainel",
+            "connectorType": "ControleVagasCN",
+            "source": {
+              "instance": "gerenciadorVagas",
+              "alias": "ocupacao"
+            },
+            "target": {
+              "instance": "painelVagas",
+              "alias": "exibirVagas"
+            }
+          }
+        ],
+        "configDelegations": [
+          {
+            "id": "deleg_ModuloVagasCP_0",
+            "outerPort": "ocupacaoVagas",
+            "instance": "gerenciadorVagas",
+            "alias": "ocupacao"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_ModuloAdministracaoCP",
+      "type": "component",
+      "position": {
+        "x": 3080,
+        "y": 460
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ModuloAdministracaoCP",
+        "name": "ModuloAdministracaoCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": false,
+        "hasConfiguration": true,
+        "roles": [
+          {
+            "id": "role_ModuloAdministracaoCP_ocupacaoAdm",
+            "name": "ocupacaoAdm",
+            "label": "ocupacaoAdm",
+            "portAssociation": "ControleVagasIPT",
+            "multiplicity": "1,1",
+            "side": "left",
+            "posAlong": 33,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ModuloAdministracaoCP_entradasAdm",
+            "name": "entradasAdm",
+            "label": "entradasAdm",
+            "portAssociation": "InformacoesEntradaIPT",
+            "multiplicity": "1,6",
+            "side": "left",
+            "posAlong": 65,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ModuloAdministracaoCP_saidasAdm",
+            "name": "saidasAdm",
+            "label": "saidasAdm",
+            "portAssociation": "InformacoesSaidaIPT",
+            "multiplicity": "1,6",
+            "side": "left",
+            "posAlong": 98,
+            "labelPosition": "left"
+          },
+          {
+            "id": "role_ModuloAdministracaoCP_configuracaoAdm",
+            "name": "configuracaoAdm",
+            "label": "configuracaoAdm",
+            "portAssociation": "ConfiguracaoEstacionamentoOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 43,
+            "labelPosition": "right"
+          },
+          {
+            "id": "role_ModuloAdministracaoCP_emergenciaAdm",
+            "name": "emergenciaAdm",
+            "label": "emergenciaAdm",
+            "portAssociation": "ComandoEmergenciaOPT",
+            "multiplicity": "1,1",
+            "side": "right",
+            "posAlong": 87,
+            "labelPosition": "right"
+          }
+        ],
+        "properties": [],
+        "configComponents": [
+          {
+            "id": "subcomp_ModuloAdministracaoCP_painelOperador",
+            "name": "painelOperador",
+            "componentType": "PainelOperadorCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "exibirEstatisticas",
+                "def": "exibirEstatisticas",
+                "portType": "EstatisticasOperacionaisIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "configuracaoDefinida",
+                "def": "configuracaoDefinida",
+                "portType": "ConfiguracaoEstacionamentoOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "comandoEmergenciaOp",
+                "def": "comandoEmergenciaOp",
+                "portType": "ComandoEmergenciaOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_ModuloAdministracaoCP_controladorAdministracao",
+            "name": "controladorAdministracao",
+            "componentType": "ControladorAdministracaoCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "configuracaoRecebida",
+                "def": "configuracaoRecebida",
+                "portType": "ConfiguracaoEstacionamentoIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "configuracaoValidada",
+                "def": "configuracaoValidada",
+                "portType": "ConfiguracaoEstacionamentoOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_ModuloAdministracaoCP_monitorOperacao",
+            "name": "monitorOperacao",
+            "componentType": "MonitorOperacaoCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "ocupacaoMonitorada",
+                "def": "ocupacaoMonitorada",
+                "portType": "ControleVagasIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "entradaMonitorada",
+                "def": "entradaMonitorada",
+                "portType": "InformacoesEntradaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "saidaMonitorada",
+                "def": "saidaMonitorada",
+                "portType": "InformacoesSaidaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "estatisticasGeradas",
+                "def": "estatisticasGeradas",
+                "portType": "EstatisticasOperacionaisOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          }
+        ],
+        "configConnectors": [
+          {
+            "id": "conn_ModuloAdministracaoCP_configParaControle_0_0",
+            "name": "configParaControle",
+            "connectorType": "ConfiguracaoEstacionamentoCN",
+            "source": {
+              "instance": "painelOperador",
+              "alias": "configuracaoDefinida"
+            },
+            "target": {
+              "instance": "controladorAdministracao",
+              "alias": "configuracaoRecebida"
+            }
+          },
+          {
+            "id": "conn_ModuloAdministracaoCP_estatParaPainel_1_0",
+            "name": "estatParaPainel",
+            "connectorType": "EstatisticasOperacionaisCN",
+            "source": {
+              "instance": "monitorOperacao",
+              "alias": "estatisticasGeradas"
+            },
+            "target": {
+              "instance": "painelOperador",
+              "alias": "exibirEstatisticas"
+            }
+          }
+        ],
+        "configDelegations": [
+          {
+            "id": "deleg_ModuloAdministracaoCP_0",
+            "outerPort": "ocupacaoAdm",
+            "instance": "monitorOperacao",
+            "alias": "ocupacaoMonitorada"
+          },
+          {
+            "id": "deleg_ModuloAdministracaoCP_1",
+            "outerPort": "entradasAdm",
+            "instance": "monitorOperacao",
+            "alias": "entradaMonitorada"
+          },
+          {
+            "id": "deleg_ModuloAdministracaoCP_2",
+            "outerPort": "saidasAdm",
+            "instance": "monitorOperacao",
+            "alias": "saidaMonitorada"
+          },
+          {
+            "id": "deleg_ModuloAdministracaoCP_3",
+            "outerPort": "configuracaoAdm",
+            "instance": "controladorAdministracao",
+            "alias": "configuracaoValidada"
+          },
+          {
+            "id": "deleg_ModuloAdministracaoCP_4",
+            "outerPort": "emergenciaAdm",
+            "instance": "painelOperador",
+            "alias": "comandoEmergenciaOp"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "component_SistemaEstacionamentoCP",
+      "type": "component",
+      "position": {
+        "x": 1814,
+        "y": -116
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "SistemaEstacionamentoCP",
+        "name": "SistemaEstacionamentoCP",
+        "width": 240,
+        "height": 130,
+        "isBoundary": false,
+        "hasConfiguration": true,
+        "roles": [],
+        "properties": [],
+        "configComponents": [
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_entrada",
+            "name": "entrada",
+            "componentType": "ModuloEntradaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "vagasEntrada",
+                "def": "vagasEntrada",
+                "portType": "ControleVagasIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "infoEntrada",
+                "def": "infoEntrada",
+                "portType": "InformacoesEntradaOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "novaSessao",
+                "def": "novaSessao",
+                "portType": "TicketOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_entrada2",
+            "name": "entrada2",
+            "componentType": "ModuloEntradaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "vagasEntrada2",
+                "def": "vagasEntrada",
+                "portType": "ControleVagasIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "infoEntrada2",
+                "def": "infoEntrada",
+                "portType": "InformacoesEntradaOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "novaSessao2",
+                "def": "novaSessao",
+                "portType": "TicketOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_entrada3",
+            "name": "entrada3",
+            "componentType": "ModuloEntradaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "vagasEntrada3",
+                "def": "vagasEntrada",
+                "portType": "ControleVagasIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "infoEntrada3",
+                "def": "infoEntrada",
+                "portType": "InformacoesEntradaOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "novaSessao3",
+                "def": "novaSessao",
+                "portType": "TicketOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_entrada4",
+            "name": "entrada4",
+            "componentType": "ModuloEntradaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "vagasEntrada4",
+                "def": "vagasEntrada",
+                "portType": "ControleVagasIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "infoEntrada4",
+                "def": "infoEntrada",
+                "portType": "InformacoesEntradaOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "novaSessao4",
+                "def": "novaSessao",
+                "portType": "TicketOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_entrada5",
+            "name": "entrada5",
+            "componentType": "ModuloEntradaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "vagasEntrada5",
+                "def": "vagasEntrada",
+                "portType": "ControleVagasIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "infoEntrada5",
+                "def": "infoEntrada",
+                "portType": "InformacoesEntradaOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "novaSessao5",
+                "def": "novaSessao",
+                "portType": "TicketOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_entrada6",
+            "name": "entrada6",
+            "componentType": "ModuloEntradaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "vagasEntrada6",
+                "def": "vagasEntrada",
+                "portType": "ControleVagasIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "infoEntrada6",
+                "def": "infoEntrada",
+                "portType": "InformacoesEntradaOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "novaSessao6",
+                "def": "novaSessao",
+                "portType": "TicketOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_saida",
+            "name": "saida",
+            "componentType": "ModuloSaidaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "sessaoSaida",
+                "def": "sessaoSaida",
+                "portType": "ConsultaSessaoO2I",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "emergenciaSaida",
+                "def": "emergenciaSaida",
+                "portType": "ComandoEmergenciaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "infoSaida",
+                "def": "infoSaida",
+                "portType": "InformacoesSaidaOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_saida2",
+            "name": "saida2",
+            "componentType": "ModuloSaidaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "sessaoSaida2",
+                "def": "sessaoSaida",
+                "portType": "ConsultaSessaoO2I",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "emergenciaSaida2",
+                "def": "emergenciaSaida",
+                "portType": "ComandoEmergenciaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "infoSaida2",
+                "def": "infoSaida",
+                "portType": "InformacoesSaidaOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_saida3",
+            "name": "saida3",
+            "componentType": "ModuloSaidaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "sessaoSaida3",
+                "def": "sessaoSaida",
+                "portType": "ConsultaSessaoO2I",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "emergenciaSaida3",
+                "def": "emergenciaSaida",
+                "portType": "ComandoEmergenciaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "infoSaida3",
+                "def": "infoSaida",
+                "portType": "InformacoesSaidaOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_saida4",
+            "name": "saida4",
+            "componentType": "ModuloSaidaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "sessaoSaida4",
+                "def": "sessaoSaida",
+                "portType": "ConsultaSessaoO2I",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "emergenciaSaida4",
+                "def": "emergenciaSaida",
+                "portType": "ComandoEmergenciaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "infoSaida4",
+                "def": "infoSaida",
+                "portType": "InformacoesSaidaOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_saida5",
+            "name": "saida5",
+            "componentType": "ModuloSaidaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "sessaoSaida5",
+                "def": "sessaoSaida",
+                "portType": "ConsultaSessaoO2I",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "emergenciaSaida5",
+                "def": "emergenciaSaida",
+                "portType": "ComandoEmergenciaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "infoSaida5",
+                "def": "infoSaida",
+                "portType": "InformacoesSaidaOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_saida6",
+            "name": "saida6",
+            "componentType": "ModuloSaidaCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "sessaoSaida6",
+                "def": "sessaoSaida",
+                "portType": "ConsultaSessaoO2I",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "emergenciaSaida6",
+                "def": "emergenciaSaida",
+                "portType": "ComandoEmergenciaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "infoSaida6",
+                "def": "infoSaida",
+                "portType": "InformacoesSaidaOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_pagamento",
+            "name": "pagamento",
+            "componentType": "ModuloPagamentoCP",
+            "multiplicity": "1,4",
+            "usingPorts": [
+              {
+                "name": "sessaoTotem",
+                "def": "sessaoTotem",
+                "portType": "ConsultaSessaoO2I",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "configuracaoTotem",
+                "def": "configuracaoTotem",
+                "portType": "ConfiguracaoEstacionamentoIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "registroPagamento",
+                "def": "registroPagamento",
+                "portType": "RegistroPagamentoOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_vagas",
+            "name": "vagas",
+            "componentType": "ModuloVagasCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "ocupacaoVagas",
+                "def": "ocupacaoVagas",
+                "portType": "ControleVagasOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_administracao",
+            "name": "administracao",
+            "componentType": "ModuloAdministracaoCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "ocupacaoAdm",
+                "def": "ocupacaoAdm",
+                "portType": "ControleVagasIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "entradasAdm",
+                "def": "entradasAdm",
+                "portType": "InformacoesEntradaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "saidasAdm",
+                "def": "saidasAdm",
+                "portType": "InformacoesSaidaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "configuracaoAdm",
+                "def": "configuracaoAdm",
+                "portType": "ConfiguracaoEstacionamentoOPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "emergenciaAdm",
+                "def": "emergenciaAdm",
+                "portType": "ComandoEmergenciaOPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          },
+          {
+            "id": "subcomp_SistemaEstacionamentoCP_bancoDados",
+            "name": "bancoDados",
+            "componentType": "BancoDadosCP",
+            "multiplicity": "1,1",
+            "usingPorts": [
+              {
+                "name": "novaSessaoDB",
+                "def": "novaSessaoDB",
+                "portType": "TicketIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "sessaoTotemDB",
+                "def": "sessaoTotemDB",
+                "portType": "ConsultaSessaoI2O",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "sessaoSaidaDB",
+                "def": "sessaoSaidaDB",
+                "portType": "ConsultaSessaoI2O",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "pagamentoDB",
+                "def": "pagamentoDB",
+                "portType": "RegistroPagamentoIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "saidaDB",
+                "def": "saidaDB",
+                "portType": "InformacoesSaidaIPT",
+                "multiplicity": "1,1"
+              },
+              {
+                "name": "configuracaoDB",
+                "def": "configuracaoDB",
+                "portType": "ConfiguracaoEstacionamentoIPT",
+                "multiplicity": "1,1"
+              }
+            ]
+          }
+        ],
+        "configConnectors": [
+          {
+            "id": "conn_SistemaEstacionamentoCP_vagasParaEntrada_0_0",
+            "name": "vagasParaEntrada",
+            "connectorType": "ControleVagasCN",
+            "source": {
+              "instance": "vagas",
+              "alias": "ocupacaoVagas"
+            },
+            "target": {
+              "instance": "entrada",
+              "alias": "vagasEntrada"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_vagasParaAdm_1_0",
+            "name": "vagasParaAdm",
+            "connectorType": "ControleVagasCN",
+            "source": {
+              "instance": "vagas",
+              "alias": "ocupacaoVagas"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "ocupacaoAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_entradaParaAdm_2_0",
+            "name": "entradaParaAdm",
+            "connectorType": "InformacoesEntradaCN",
+            "source": {
+              "instance": "entrada",
+              "alias": "infoEntrada"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "entradasAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_saidaParaAdm_3_0",
+            "name": "saidaParaAdm",
+            "connectorType": "InformacoesSaidaCN",
+            "source": {
+              "instance": "saida",
+              "alias": "infoSaida"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "saidasAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_emergenciaParaSaida_4_0",
+            "name": "emergenciaParaSaida",
+            "connectorType": "ComandoEmergenciaCN",
+            "source": {
+              "instance": "administracao",
+              "alias": "emergenciaAdm"
+            },
+            "target": {
+              "instance": "saida",
+              "alias": "emergenciaSaida"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_configuracaoParaPagamento_5_0",
+            "name": "configuracaoParaPagamento",
+            "connectorType": "ConfiguracaoEstacionamentoCN",
+            "source": {
+              "instance": "administracao",
+              "alias": "configuracaoAdm"
+            },
+            "target": {
+              "instance": "pagamento",
+              "alias": "configuracaoTotem"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_entradaParaBD_6_0",
+            "name": "entradaParaBD",
+            "connectorType": "TicketCN",
+            "source": {
+              "instance": "entrada",
+              "alias": "novaSessao"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "novaSessaoDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_pagamentoParaBD_7_0",
+            "name": "pagamentoParaBD",
+            "connectorType": "RegistroPagamentoCN",
+            "source": {
+              "instance": "pagamento",
+              "alias": "registroPagamento"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "pagamentoDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_saidaParaBD_8_0",
+            "name": "saidaParaBD",
+            "connectorType": "InformacoesSaidaCN",
+            "source": {
+              "instance": "saida",
+              "alias": "infoSaida"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "saidaDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_configuracaoParaBD_9_0",
+            "name": "configuracaoParaBD",
+            "connectorType": "ConfiguracaoEstacionamentoCN",
+            "source": {
+              "instance": "administracao",
+              "alias": "configuracaoAdm"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "configuracaoDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_sessaoSaidaBD_10_0",
+            "name": "sessaoSaidaBD",
+            "connectorType": "ConsultaSessaoCN",
+            "source": {
+              "instance": "saida",
+              "alias": "sessaoSaida"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "sessaoSaidaDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_sessaoTotemBD_11_0",
+            "name": "sessaoTotemBD",
+            "connectorType": "ConsultaSessaoCN",
+            "source": {
+              "instance": "pagamento",
+              "alias": "sessaoTotem"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "sessaoTotemDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_vagasParaEntrada2_12_0",
+            "name": "vagasParaEntrada2",
+            "connectorType": "ControleVagasCN",
+            "source": {
+              "instance": "vagas",
+              "alias": "ocupacaoVagas"
+            },
+            "target": {
+              "instance": "entrada2",
+              "alias": "vagasEntrada2"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_entradaParaAdm2_13_0",
+            "name": "entradaParaAdm2",
+            "connectorType": "InformacoesEntradaCN",
+            "source": {
+              "instance": "entrada2",
+              "alias": "infoEntrada2"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "entradasAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_saidaParaAdm2_14_0",
+            "name": "saidaParaAdm2",
+            "connectorType": "InformacoesSaidaCN",
+            "source": {
+              "instance": "saida2",
+              "alias": "infoSaida2"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "saidasAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_emergenciaParaSaida2_15_0",
+            "name": "emergenciaParaSaida2",
+            "connectorType": "ComandoEmergenciaCN",
+            "source": {
+              "instance": "administracao",
+              "alias": "emergenciaAdm"
+            },
+            "target": {
+              "instance": "saida2",
+              "alias": "emergenciaSaida2"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_entradaParaBD2_16_0",
+            "name": "entradaParaBD2",
+            "connectorType": "TicketCN",
+            "source": {
+              "instance": "entrada2",
+              "alias": "novaSessao2"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "novaSessaoDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_saidaParaBD2_17_0",
+            "name": "saidaParaBD2",
+            "connectorType": "InformacoesSaidaCN",
+            "source": {
+              "instance": "saida2",
+              "alias": "infoSaida2"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "saidaDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_sessaoSaidaBD2_18_0",
+            "name": "sessaoSaidaBD2",
+            "connectorType": "ConsultaSessaoCN",
+            "source": {
+              "instance": "saida2",
+              "alias": "sessaoSaida2"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "sessaoSaidaDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_vagasParaEntrada3_19_0",
+            "name": "vagasParaEntrada3",
+            "connectorType": "ControleVagasCN",
+            "source": {
+              "instance": "vagas",
+              "alias": "ocupacaoVagas"
+            },
+            "target": {
+              "instance": "entrada3",
+              "alias": "vagasEntrada3"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_entradaParaAdm3_20_0",
+            "name": "entradaParaAdm3",
+            "connectorType": "InformacoesEntradaCN",
+            "source": {
+              "instance": "entrada3",
+              "alias": "infoEntrada3"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "entradasAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_saidaParaAdm3_21_0",
+            "name": "saidaParaAdm3",
+            "connectorType": "InformacoesSaidaCN",
+            "source": {
+              "instance": "saida3",
+              "alias": "infoSaida3"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "saidasAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_emergenciaParaSaida3_22_0",
+            "name": "emergenciaParaSaida3",
+            "connectorType": "ComandoEmergenciaCN",
+            "source": {
+              "instance": "administracao",
+              "alias": "emergenciaAdm"
+            },
+            "target": {
+              "instance": "saida3",
+              "alias": "emergenciaSaida3"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_entradaParaBD3_23_0",
+            "name": "entradaParaBD3",
+            "connectorType": "TicketCN",
+            "source": {
+              "instance": "entrada3",
+              "alias": "novaSessao3"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "novaSessaoDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_saidaParaBD3_24_0",
+            "name": "saidaParaBD3",
+            "connectorType": "InformacoesSaidaCN",
+            "source": {
+              "instance": "saida3",
+              "alias": "infoSaida3"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "saidaDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_sessaoSaidaBD3_25_0",
+            "name": "sessaoSaidaBD3",
+            "connectorType": "ConsultaSessaoCN",
+            "source": {
+              "instance": "saida3",
+              "alias": "sessaoSaida3"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "sessaoSaidaDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_vagasParaEntrada4_26_0",
+            "name": "vagasParaEntrada4",
+            "connectorType": "ControleVagasCN",
+            "source": {
+              "instance": "vagas",
+              "alias": "ocupacaoVagas"
+            },
+            "target": {
+              "instance": "entrada4",
+              "alias": "vagasEntrada4"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_entradaParaAdm4_27_0",
+            "name": "entradaParaAdm4",
+            "connectorType": "InformacoesEntradaCN",
+            "source": {
+              "instance": "entrada4",
+              "alias": "infoEntrada4"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "entradasAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_saidaParaAdm4_28_0",
+            "name": "saidaParaAdm4",
+            "connectorType": "InformacoesSaidaCN",
+            "source": {
+              "instance": "saida4",
+              "alias": "infoSaida4"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "saidasAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_emergenciaParaSaida4_29_0",
+            "name": "emergenciaParaSaida4",
+            "connectorType": "ComandoEmergenciaCN",
+            "source": {
+              "instance": "administracao",
+              "alias": "emergenciaAdm"
+            },
+            "target": {
+              "instance": "saida4",
+              "alias": "emergenciaSaida4"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_entradaParaBD4_30_0",
+            "name": "entradaParaBD4",
+            "connectorType": "TicketCN",
+            "source": {
+              "instance": "entrada4",
+              "alias": "novaSessao4"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "novaSessaoDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_saidaParaBD4_31_0",
+            "name": "saidaParaBD4",
+            "connectorType": "InformacoesSaidaCN",
+            "source": {
+              "instance": "saida4",
+              "alias": "infoSaida4"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "saidaDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_sessaoSaidaBD4_32_0",
+            "name": "sessaoSaidaBD4",
+            "connectorType": "ConsultaSessaoCN",
+            "source": {
+              "instance": "saida4",
+              "alias": "sessaoSaida4"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "sessaoSaidaDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_vagasParaEntrada5_33_0",
+            "name": "vagasParaEntrada5",
+            "connectorType": "ControleVagasCN",
+            "source": {
+              "instance": "vagas",
+              "alias": "ocupacaoVagas"
+            },
+            "target": {
+              "instance": "entrada5",
+              "alias": "vagasEntrada5"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_entradaParaAdm5_34_0",
+            "name": "entradaParaAdm5",
+            "connectorType": "InformacoesEntradaCN",
+            "source": {
+              "instance": "entrada5",
+              "alias": "infoEntrada5"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "entradasAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_saidaParaAdm5_35_0",
+            "name": "saidaParaAdm5",
+            "connectorType": "InformacoesSaidaCN",
+            "source": {
+              "instance": "saida5",
+              "alias": "infoSaida5"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "saidasAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_emergenciaParaSaida5_36_0",
+            "name": "emergenciaParaSaida5",
+            "connectorType": "ComandoEmergenciaCN",
+            "source": {
+              "instance": "administracao",
+              "alias": "emergenciaAdm"
+            },
+            "target": {
+              "instance": "saida5",
+              "alias": "emergenciaSaida5"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_entradaParaBD5_37_0",
+            "name": "entradaParaBD5",
+            "connectorType": "TicketCN",
+            "source": {
+              "instance": "entrada5",
+              "alias": "novaSessao5"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "novaSessaoDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_saidaParaBD5_38_0",
+            "name": "saidaParaBD5",
+            "connectorType": "InformacoesSaidaCN",
+            "source": {
+              "instance": "saida5",
+              "alias": "infoSaida5"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "saidaDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_sessaoSaidaBD5_39_0",
+            "name": "sessaoSaidaBD5",
+            "connectorType": "ConsultaSessaoCN",
+            "source": {
+              "instance": "saida5",
+              "alias": "sessaoSaida5"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "sessaoSaidaDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_vagasParaEntrada6_40_0",
+            "name": "vagasParaEntrada6",
+            "connectorType": "ControleVagasCN",
+            "source": {
+              "instance": "vagas",
+              "alias": "ocupacaoVagas"
+            },
+            "target": {
+              "instance": "entrada6",
+              "alias": "vagasEntrada6"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_entradaParaAdm6_41_0",
+            "name": "entradaParaAdm6",
+            "connectorType": "InformacoesEntradaCN",
+            "source": {
+              "instance": "entrada6",
+              "alias": "infoEntrada6"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "entradasAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_saidaParaAdm6_42_0",
+            "name": "saidaParaAdm6",
+            "connectorType": "InformacoesSaidaCN",
+            "source": {
+              "instance": "saida6",
+              "alias": "infoSaida6"
+            },
+            "target": {
+              "instance": "administracao",
+              "alias": "saidasAdm"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_emergenciaParaSaida6_43_0",
+            "name": "emergenciaParaSaida6",
+            "connectorType": "ComandoEmergenciaCN",
+            "source": {
+              "instance": "administracao",
+              "alias": "emergenciaAdm"
+            },
+            "target": {
+              "instance": "saida6",
+              "alias": "emergenciaSaida6"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_entradaParaBD6_44_0",
+            "name": "entradaParaBD6",
+            "connectorType": "TicketCN",
+            "source": {
+              "instance": "entrada6",
+              "alias": "novaSessao6"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "novaSessaoDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_saidaParaBD6_45_0",
+            "name": "saidaParaBD6",
+            "connectorType": "InformacoesSaidaCN",
+            "source": {
+              "instance": "saida6",
+              "alias": "infoSaida6"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "saidaDB"
+            }
+          },
+          {
+            "id": "conn_SistemaEstacionamentoCP_sessaoSaidaBD6_46_0",
+            "name": "sessaoSaidaBD6",
+            "connectorType": "ConsultaSessaoCN",
+            "source": {
+              "instance": "saida6",
+              "alias": "sessaoSaida6"
+            },
+            "target": {
+              "instance": "bancoDados",
+              "alias": "sessaoSaidaDB"
+            }
+          }
+        ],
+        "configDelegations": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    }
+  ],
+  "edges": [],
+  "viewport": {
+    "x": -324.5,
+    "y": 66.5,
+    "zoom": 0.5
+  }
+}

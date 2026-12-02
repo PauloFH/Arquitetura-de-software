@@ -1,0 +1,8 @@
+{
+  "name": "EstacionamentoSystemRevisado_NFR",
+  "type": "Requirements Diagram",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "nodes": [],
+  "edges": [],
+  "reqKind": "NFR"
+}

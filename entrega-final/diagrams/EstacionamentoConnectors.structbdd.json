@@ -1,0 +1,1022 @@
+{
+  "name": "EstacionamentoConnectors",
+  "type": "BDD Structural",
+  "isDiagram": true,
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "package": "EstacionamentoConnectors",
+  "sysadlPackage": "EstacionamentoConnectors",
+  "structuralKind": "connectors",
+  "nodes": [
+    {
+      "id": "connector_PlacaCN",
+      "type": "connector",
+      "position": {
+        "x": 320,
+        "y": 60
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "PlacaCN",
+        "name": "PlacaCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_PlacaCN_placaO",
+            "localName": "placaO",
+            "envPortType": "PlacaOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "Placa",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_PlacaCN_placaI",
+            "localName": "placaI",
+            "envPortType": "PlacaIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "Placa",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_PlacaCN_0",
+            "flowType": "Placa",
+            "source": "placaO",
+            "destination": "placaI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_DeteccaoVeiculoCN",
+      "type": "connector",
+      "position": {
+        "x": 1170,
+        "y": 60
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "DeteccaoVeiculoCN",
+        "name": "DeteccaoVeiculoCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_DeteccaoVeiculoCN_deteccaoO",
+            "localName": "deteccaoO",
+            "envPortType": "DeteccaoVeiculoOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "DeteccaoVeiculo",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_DeteccaoVeiculoCN_deteccaoI",
+            "localName": "deteccaoI",
+            "envPortType": "DeteccaoVeiculoIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "DeteccaoVeiculo",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_DeteccaoVeiculoCN_0",
+            "flowType": "DeteccaoVeiculo",
+            "source": "deteccaoO",
+            "destination": "deteccaoI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_VagaCN",
+      "type": "connector",
+      "position": {
+        "x": 2020,
+        "y": 60
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "VagaCN",
+        "name": "VagaCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_VagaCN_vagaO",
+            "localName": "vagaO",
+            "envPortType": "VagaOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "Vaga",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_VagaCN_vagaI",
+            "localName": "vagaI",
+            "envPortType": "VagaIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "Vaga",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_VagaCN_0",
+            "flowType": "Vaga",
+            "source": "vagaO",
+            "destination": "vagaI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_ComandoCancelaCN",
+      "type": "connector",
+      "position": {
+        "x": 320,
+        "y": 280
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ComandoCancelaCN",
+        "name": "ComandoCancelaCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_ComandoCancelaCN_comandoCancelaO",
+            "localName": "comandoCancelaO",
+            "envPortType": "ComandoCancelaOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "ComandoCancela",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_ComandoCancelaCN_comandoCancelaI",
+            "localName": "comandoCancelaI",
+            "envPortType": "ComandoCancelaIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "ComandoCancela",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_ComandoCancelaCN_0",
+            "flowType": "ComandoCancela",
+            "source": "comandoCancelaO",
+            "destination": "comandoCancelaI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_ComandoEmergenciaCN",
+      "type": "connector",
+      "position": {
+        "x": 1170,
+        "y": 280
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ComandoEmergenciaCN",
+        "name": "ComandoEmergenciaCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_ComandoEmergenciaCN_emergenciaO",
+            "localName": "emergenciaO",
+            "envPortType": "ComandoEmergenciaOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "ComandoEmergencia",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_ComandoEmergenciaCN_emergenciaI",
+            "localName": "emergenciaI",
+            "envPortType": "ComandoEmergenciaIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "ComandoEmergencia",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_ComandoEmergenciaCN_0",
+            "flowType": "ComandoEmergencia",
+            "source": "emergenciaO",
+            "destination": "emergenciaI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_InformacoesEntradaCN",
+      "type": "connector",
+      "position": {
+        "x": 2020,
+        "y": 280
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "InformacoesEntradaCN",
+        "name": "InformacoesEntradaCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_InformacoesEntradaCN_infoEntradaO",
+            "localName": "infoEntradaO",
+            "envPortType": "InformacoesEntradaOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "InformacoesEntrada",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_InformacoesEntradaCN_infoEntradaI",
+            "localName": "infoEntradaI",
+            "envPortType": "InformacoesEntradaIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "InformacoesEntrada",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_InformacoesEntradaCN_0",
+            "flowType": "InformacoesEntrada",
+            "source": "infoEntradaO",
+            "destination": "infoEntradaI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_InformacoesSaidaCN",
+      "type": "connector",
+      "position": {
+        "x": 320,
+        "y": 500
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "InformacoesSaidaCN",
+        "name": "InformacoesSaidaCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_InformacoesSaidaCN_infoSaidaO",
+            "localName": "infoSaidaO",
+            "envPortType": "InformacoesSaidaOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "InformacoesSaida",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_InformacoesSaidaCN_infoSaidaI",
+            "localName": "infoSaidaI",
+            "envPortType": "InformacoesSaidaIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "InformacoesSaida",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_InformacoesSaidaCN_0",
+            "flowType": "InformacoesSaida",
+            "source": "infoSaidaO",
+            "destination": "infoSaidaI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_TicketCN",
+      "type": "connector",
+      "position": {
+        "x": 1170,
+        "y": 500
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "TicketCN",
+        "name": "TicketCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_TicketCN_ticketO",
+            "localName": "ticketO",
+            "envPortType": "TicketOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "Ticket",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_TicketCN_ticketI",
+            "localName": "ticketI",
+            "envPortType": "TicketIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "Ticket",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_TicketCN_0",
+            "flowType": "Ticket",
+            "source": "ticketO",
+            "destination": "ticketI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_ControleVagasCN",
+      "type": "connector",
+      "position": {
+        "x": 2020,
+        "y": 500
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ControleVagasCN",
+        "name": "ControleVagasCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_ControleVagasCN_controleVagasO",
+            "localName": "controleVagasO",
+            "envPortType": "ControleVagasOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "ControleVagas",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_ControleVagasCN_controleVagasI",
+            "localName": "controleVagasI",
+            "envPortType": "ControleVagasIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "ControleVagas",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_ControleVagasCN_0",
+            "flowType": "ControleVagas",
+            "source": "controleVagasO",
+            "destination": "controleVagasI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_EstatisticasOperacionaisCN",
+      "type": "connector",
+      "position": {
+        "x": 320,
+        "y": 720
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "EstatisticasOperacionaisCN",
+        "name": "EstatisticasOperacionaisCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_EstatisticasOperacionaisCN_estatisticasO",
+            "localName": "estatisticasO",
+            "envPortType": "EstatisticasOperacionaisOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "EstatisticasOperacionais",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_EstatisticasOperacionaisCN_estatisticasI",
+            "localName": "estatisticasI",
+            "envPortType": "EstatisticasOperacionaisIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "EstatisticasOperacionais",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_EstatisticasOperacionaisCN_0",
+            "flowType": "EstatisticasOperacionais",
+            "source": "estatisticasO",
+            "destination": "estatisticasI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_ConfiguracaoEstacionamentoCN",
+      "type": "connector",
+      "position": {
+        "x": 1170,
+        "y": 720
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ConfiguracaoEstacionamentoCN",
+        "name": "ConfiguracaoEstacionamentoCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_ConfiguracaoEstacionamentoCN_configuracaoO",
+            "localName": "configuracaoO",
+            "envPortType": "ConfiguracaoEstacionamentoOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "ConfiguracaoEstacionamento",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_ConfiguracaoEstacionamentoCN_configuracaoI",
+            "localName": "configuracaoI",
+            "envPortType": "ConfiguracaoEstacionamentoIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "ConfiguracaoEstacionamento",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_ConfiguracaoEstacionamentoCN_0",
+            "flowType": "ConfiguracaoEstacionamento",
+            "source": "configuracaoO",
+            "destination": "configuracaoI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_ConsultaSessaoReqCN",
+      "type": "connector",
+      "position": {
+        "x": 2020,
+        "y": 720
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ConsultaSessaoReqCN",
+        "name": "ConsultaSessaoReqCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_ConsultaSessaoReqCN_consultaO",
+            "localName": "consultaO",
+            "envPortType": "ConsultaSessaoOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "ConsultaSessao",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_ConsultaSessaoReqCN_consultaI",
+            "localName": "consultaI",
+            "envPortType": "ConsultaSessaoIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "ConsultaSessao",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_ConsultaSessaoReqCN_0",
+            "flowType": "ConsultaSessao",
+            "source": "consultaO",
+            "destination": "consultaI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_SessaoEstacionamentoCN",
+      "type": "connector",
+      "position": {
+        "x": 320,
+        "y": 940
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "SessaoEstacionamentoCN",
+        "name": "SessaoEstacionamentoCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_SessaoEstacionamentoCN_sessaoO",
+            "localName": "sessaoO",
+            "envPortType": "SessaoEstacionamentoOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "SessaoEstacionamento",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_SessaoEstacionamentoCN_sessaoI",
+            "localName": "sessaoI",
+            "envPortType": "SessaoEstacionamentoIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "SessaoEstacionamento",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_SessaoEstacionamentoCN_0",
+            "flowType": "SessaoEstacionamento",
+            "source": "sessaoO",
+            "destination": "sessaoI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_CalculoTarifaCN",
+      "type": "connector",
+      "position": {
+        "x": 1170,
+        "y": 940
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "CalculoTarifaCN",
+        "name": "CalculoTarifaCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_CalculoTarifaCN_tarifaO",
+            "localName": "tarifaO",
+            "envPortType": "CalculoTarifaOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "CalculoTarifa",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_CalculoTarifaCN_tarifaI",
+            "localName": "tarifaI",
+            "envPortType": "CalculoTarifaIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "CalculoTarifa",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_CalculoTarifaCN_0",
+            "flowType": "CalculoTarifa",
+            "source": "tarifaO",
+            "destination": "tarifaI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_EfetuarPagamentoCN",
+      "type": "connector",
+      "position": {
+        "x": 2020,
+        "y": 940
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "EfetuarPagamentoCN",
+        "name": "EfetuarPagamentoCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_EfetuarPagamentoCN_pagamentoO",
+            "localName": "pagamentoO",
+            "envPortType": "EfetuarPagamentoOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "EfetuarPagamento",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_EfetuarPagamentoCN_pagamentoI",
+            "localName": "pagamentoI",
+            "envPortType": "EfetuarPagamentoIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "EfetuarPagamento",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_EfetuarPagamentoCN_0",
+            "flowType": "EfetuarPagamento",
+            "source": "pagamentoO",
+            "destination": "pagamentoI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_RegistroPagamentoCN",
+      "type": "connector",
+      "position": {
+        "x": 320,
+        "y": 1160
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "RegistroPagamentoCN",
+        "name": "RegistroPagamentoCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_RegistroPagamentoCN_registroO",
+            "localName": "registroO",
+            "envPortType": "RegistroPagamentoOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "RegistroPagamento",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_RegistroPagamentoCN_registroI",
+            "localName": "registroI",
+            "envPortType": "RegistroPagamentoIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "RegistroPagamento",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_RegistroPagamentoCN_0",
+            "flowType": "RegistroPagamento",
+            "source": "registroO",
+            "destination": "registroI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_ComprovanteCN",
+      "type": "connector",
+      "position": {
+        "x": 1170,
+        "y": 1160
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ComprovanteCN",
+        "name": "ComprovanteCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_ComprovanteCN_comprovanteO",
+            "localName": "comprovanteO",
+            "envPortType": "ComprovanteOPT",
+            "multiplicity": "1,1",
+            "flowProp": "out",
+            "flowType": "Comprovante",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_ComprovanteCN_comprovanteI",
+            "localName": "comprovanteI",
+            "envPortType": "ComprovanteIPT",
+            "multiplicity": "1,1",
+            "flowProp": "in",
+            "flowType": "Comprovante",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [
+          {
+            "id": "flow_ComprovanteCN_0",
+            "flowType": "Comprovante",
+            "source": "comprovanteO",
+            "destination": "comprovanteI"
+          }
+        ],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    },
+    {
+      "id": "connector_ConsultaSessaoCN",
+      "type": "connector",
+      "position": {
+        "x": 2020,
+        "y": 1160
+      },
+      "width": 240,
+      "height": 130,
+      "style": {
+        "width": 240,
+        "height": 130
+      },
+      "data": {
+        "label": "ConsultaSessaoCN",
+        "name": "ConsultaSessaoCN",
+        "width": 240,
+        "height": 130,
+        "participants": [
+          {
+            "id": "part_ConsultaSessaoCN_consultaCliente",
+            "localName": "consultaCliente",
+            "envPortType": "ConsultaSessaoO2I",
+            "multiplicity": "1,1",
+            "flowProp": "inout",
+            "flowType": "",
+            "side": "left",
+            "posAlong": 65
+          },
+          {
+            "id": "part_ConsultaSessaoCN_consultaServidor",
+            "localName": "consultaServidor",
+            "envPortType": "ConsultaSessaoI2O",
+            "multiplicity": "1,1",
+            "flowProp": "inout",
+            "flowType": "",
+            "side": "right",
+            "posAlong": 65
+          }
+        ],
+        "flows": [],
+        "hasConfiguration": true,
+        "configConnectors": [
+          {
+            "id": "cconn_ConsultaSessaoCN_pedidoSessao_0_0",
+            "name": "pedidoSessao",
+            "connectorType": "ConsultaSessaoReqCN",
+            "source": {
+              "alias": "consultaSessaoEnv"
+            },
+            "target": {
+              "alias": "consultaSessaoRec"
+            }
+          },
+          {
+            "id": "cconn_ConsultaSessaoCN_respostaSessao_1_0",
+            "name": "respostaSessao",
+            "connectorType": "SessaoEstacionamentoCN",
+            "source": {
+              "alias": "sessaoEnv"
+            },
+            "target": {
+              "alias": "sessaoRec"
+            }
+          }
+        ],
+        "configDelegations": [],
+        "configComponents": [],
+        "orphan": false
+      },
+      "measured": {
+        "width": 240,
+        "height": 130
+      }
+    }
+  ],
+  "edges": []
+}

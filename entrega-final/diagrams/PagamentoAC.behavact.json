@@ -1,0 +1,46 @@
+{
+  "name": "PagamentoAC",
+  "type": "Activity Diagram",
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "nodes": [
+    {
+      "id": "use:ics",
+      "type": "actionUse",
+      "position": {
+        "x": 300,
+        "y": 100
+      },
+      "data": {}
+    },
+    {
+      "id": "use:ct",
+      "type": "actionUse",
+      "position": {
+        "x": 300,
+        "y": 475
+      },
+      "data": {}
+    },
+    {
+      "id": "use:rp",
+      "type": "actionUse",
+      "position": {
+        "x": 820,
+        "y": 825
+      },
+      "data": {}
+    },
+    {
+      "id": "use:ec",
+      "type": "actionUse",
+      "position": {
+        "x": 1340,
+        "y": 675
+      },
+      "data": {}
+    }
+  ],
+  "edges": [],
+  "package": "EstacionamentoComportamento",
+  "activityName": "PagamentoAC"
+}

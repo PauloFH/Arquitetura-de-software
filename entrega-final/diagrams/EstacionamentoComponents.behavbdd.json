@@ -1,0 +1,9 @@
+{
+  "name": "EstacionamentoComponents",
+  "type": "BDD Behavioral",
+  "isDiagram": true,
+  "parentFile": "EstacionamentoSystemRevisado.sysadl",
+  "nodes": [],
+  "edges": [],
+  "package": "EstacionamentoComponents"
+}

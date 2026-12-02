@@ -128,8 +128,8 @@
         <g stroke-linecap="butt" font-size="10px" fill="rgb(136,136,136)" font-family="'Adwaita Sans'" stroke-dasharray="5,5" stroke="rgb(136,136,136)" stroke-width="2.1">
             <line y2="132" fill="none" x1="30" clip-path="url(#clipPath22)" x2="205" y1="150"/>
             <line y2="182" fill="none" x1="30" clip-path="url(#clipPath22)" x2="205" y1="200"/>
-            <line y2="82" fill="none" x1="30" clip-path="url(#clipPath22)" x2="205" y1="100"/>
             <line y2="134" fill="none" x1="812" clip-path="url(#clipPath22)" x2="749" y1="155"/>
+            <line y2="82" fill="none" x1="30" clip-path="url(#clipPath22)" x2="205" y1="100"/>
             <line y2="134" fill="none" x1="812" clip-path="url(#clipPath22)" x2="749" y1="155"/>
             <line y2="132" fill="none" x1="30" clip-path="url(#clipPath22)" x2="205" y1="150"/>
             <line y2="82" fill="none" x1="30" clip-path="url(#clipPath22)" x2="205" y1="100"/>

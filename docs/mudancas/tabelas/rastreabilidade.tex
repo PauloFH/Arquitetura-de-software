@@ -1,7 +1,7 @@
 % GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a mao.
 \begin{tabelaabnt}
 \begin{longtable}{|>{\raggedright\arraybackslash}p{0.34\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|>{\raggedright\arraybackslash}p{0.32\textwidth}|}
-\caption{Requisitos cujo \textit{satisfied by} mudou da Entrega 2 para a versão final}\label{tab:rastr}\\
+\caption{Requisitos cujo \textit{satisfied by} mudou ou que são novos na versão final}\label{tab:rastr}\\
 \hline
 \cabtab \cab{Requisito} & \cab{Entrega 2} & \cab{Final} \\ \hline
 \endfirsthead
@@ -15,6 +15,8 @@
 \rqf{2.2} \idf{DesempenhoNFR} & --- & \idf{ControladorEntradaCP}, \idf{ControladorSaidaCP}, \idf{BancoDadosCP} \\ \hline
 \rqf{2.3} \idf{SegurancaNFR} & --- & \idf{ControladorSaidaCP}, \idf{VerificarLiberacaoSaidaEQ} \\ \hline
 \rqf{2.4} \idf{UsabilidadeNFR} & --- & \idf{InterfaceTotemCP} \\ \hline
+\rqf{2.6} \idf{EscalabilidadeNFR} & (requisito novo) & \idf{SistemaEstacionamentoCP}, \idf{ModuloVagasCP} \\ \hline
+\rqf{2.7} \idf{ToleranciaFalhasNFR} & (requisito novo) & \idf{ControladorSaidaCP}, \idf{VerificarLiberacaoSaidaEQ}, \idf{MontarConsultaSessaoEQ} \\ \hline
 \end{longtable}
 \end{tabelaabnt}
 \fonte{Elaborado pelos autores (2026).}

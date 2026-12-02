@@ -52,6 +52,11 @@ def tabela(arq, caption, label, larguras, cols, linhas):
     (SAIDA / arq).write_text("\n".join(o), encoding="utf-8")
 
 
+def estr(M):
+    """Componentes sem as multiplicidades (a versao final so acrescenta multiplicidades)."""
+    return {n: {**c, "pmult": {}, "inst": [(a, b, "", d) for a, b, _, d in c["inst"]]} for n, c in M["comps"].items()}
+
+
 def ordem(num):
     return [int(x) for x in num.split(".")]
 
@@ -215,7 +220,7 @@ def componentes():
         linhas.append([i("e2", n), tipo_comp(E2, n), orig, obs])
     assert cobertos == set(E1["comps"]), set(E1["comps"]) - cobertos
     assert set(ORIGEM) == set(E2["comps"])
-    assert E2["comps"] == F["comps"]
+    assert estr(E2) == estr(F)
     tabela("componentes.tex", "Componentes: Entrega 2 e origem provável na Entrega 1", "tab:componentes",
            [0.23, 0.12, 0.26, 0.25], ["Componente (Entrega 2 = Final)", "Tipo", "Origem na Entrega 1", "Observação"], linhas)
 
@@ -336,13 +341,37 @@ def ibd():
             linhas.append([i(v, n), "E1" if v == "e1" else "E2", str(len(c["inst"])), str(len(c["conn"])),
                            str(len(c["deleg"])), str(len(c["portas"])),
                            "%d / %d" % (n_dup_nomes(c), n_dup_bind(c))])
-    assert E2["comps"] == F["comps"]
-    tabela("ibd.tex", "Hierarquia dos componentes compostos (Final idêntica à Entrega 2). Repetidos: nomes de porta repetidos entre instâncias / pares de \\textit{bindings} repetidos", "tab:ibd",
+    assert estr(E2) == estr(F)
+    tabela("ibd.tex", "Hierarquia dos componentes compostos (Final idêntica à Entrega 2, a menos das multiplicidades). Repetidos: nomes de porta repetidos entre instâncias / pares de \\textit{bindings} repetidos", "tab:ibd",
            [0.17, 0.08, 0.13, 0.14, 0.14, 0.08, 0.12],
            ["Composto", "Versão", "Instâncias", "Conectores", "Delegações", "Portas", "Repetidos"], linhas)
 
 
 # ------------------------------------------------------ 3. E2 -> Final
+def multiplicidades():
+    """Instancias e portas cuja multiplicidade difere da Entrega 2 (so a versao final as declara)."""
+    def mu(s):
+        return re.sub(r"\s+", "", s).strip("[]").replace(",", "..").replace("-1", "*") if s else "---"
+
+    linhas = ["Instâncias"]
+    ni = npt = 0
+    for n, c in F["comps"].items():
+        antes = {x[0]: x[2] for x in E2["comps"][n]["inst"]}
+        for nome, tipo, m, _ in c["inst"]:
+            if m and m != antes[nome]:
+                linhas.append([i("f", n + "." + nome), mu(antes[nome]), mu(m)])
+                ni += 1
+    linhas.append("Portas")
+    for n, c in F["comps"].items():
+        for p, m in c["pmult"].items():
+            assert p not in E2["comps"][n]["pmult"]
+            linhas.append([i("f", n + "." + p), mu(""), mu(m)])
+            npt += 1
+    tabela("multiplicidades.tex", "Multiplicidades acrescentadas na versão final", "tab:mult",
+           [0.52, 0.18, 0.18], ["Elemento", "Entrega 2", "Final"], linhas)
+    return ni, npt
+
+
 def comportamento():
     mod = {}
     for n, c in F["comps"].items():
@@ -379,16 +408,23 @@ def comportamento():
 def rastreabilidade():
     r2 = {r["id"]: r for r in E2["reqs"]}
     rf = {r["id"]: r for r in F["reqs"]}
+    assert set(r2) <= set(rf)
     linhas = []
+    novos = 0
     for num in sorted(rf, key=ordem):
-        a, b = r2[num], rf[num]
+        b = rf[num]
+        a = r2.get(num)
+        if a is None:
+            novos += 1
+            linhas.append([rq("f", num) + " " + i("f", b["nome"]), "(requisito novo)", il("f", [curto(x) for x in b["sat"]])])
+            continue
         assert a["nome"] == b["nome"]
         if a["sat"] != b["sat"]:
             ant = il("e2", [curto(x) for x in a["sat"]]) if a["sat"] else "---"
             linhas.append([rq("f", num) + " " + i("f", b["nome"]), ant, il("f", [curto(x) for x in b["sat"]])])
-    assert len(linhas) == 5, len(linhas)
+    assert len(linhas) == 7 and novos == 2, (len(linhas), novos)
     comp = sum(1 for r in F["reqs"] if r["sat"])
-    tabela("rastreabilidade.tex", "Requisitos cujo \\textit{satisfied by} mudou da Entrega 2 para a versão final",
+    tabela("rastreabilidade.tex", "Requisitos cujo \\textit{satisfied by} mudou ou que são novos na versão final",
            "tab:rastr", [0.34, 0.21, 0.32], ["Requisito", "Entrega 2", "Final"], linhas)
     return comp, len(F["reqs"]), [r["id"] for r in F["reqs"] if not r["sat"]]
 
@@ -544,7 +580,7 @@ def checklist():
         ["Citar o Midway como estudo de caso e tabela Midway $\\times$ decisão $\\times$ justificativa", NAO,
          "``Midway'' não aparece nos três relatórios nem nos modelos."],
         ["Seção de decisões arquiteturais (contexto, decisão, alternativa)", NAO,
-         "Entrega 2: o sumário listava a seção 8, ausente no corpo. Resolvido na versão final (seção 8)."],
+         "Entrega 2: o sumário listava a seção 8, ausente no corpo. Resolvido na versão final (seção 9)."],
         ["Matriz de rastreabilidade requisito $\\times$ componente", OK,
          "Tabela 1 do relatório da Entrega 2 (incompleta: ver seção \\ref{sec:rastr})."],
         ["Um IBD por subsistema e visão geral", OK, "Seção 5 do relatório da Entrega 2: IBD do sistema e cinco IBDs de módulo."],
@@ -566,6 +602,7 @@ def main():
     tipos()
     r = requisitos()
     ibd()
+    mult_i, mult_p = multiplicidades()
     comportamento()
     comp, tot, sem = rastreabilidade()
     assert sem == ["2.0"]
@@ -574,7 +611,7 @@ def main():
     cont, d1, b1 = checklist()
     fatos = {
         "req_e1": r[0], "req_e2": r[1], "req_mantidos": r[2], "sat_e2": r[3],
-        "sat_f": comp, "req_f": tot, "sem_sat_f": ",".join(sem),
+        "sat_f": comp, "req_f": tot, "mult_inst": mult_i, "mult_portas": mult_p, "sem_sat_f": ",".join(sem),
         "svg_novos": dg["A"], "svg_alt": dg["M"],
         "tabs_modelo": nt, "secoes": ns, "figuras": nf, "paisagem": land,
         "chk_ok": cont["Atendido"], "chk_parte": cont["Atendido em parte"], "chk_outra": cont["Atendido de outra forma"],
@@ -584,7 +621,7 @@ def main():
         "hashcomport": commit("visao comportamental"),
         "paginasfinal": paginas(RAIZ / "relatorio" / "main.pdf"),
         "chk_total": sum(cont.values()),
-        "decisoes": len(re.findall(r"(?m)^\d+ & ", (RAIZ / "relatorio" / "secoes" / "08-decisoes.tex").read_text(encoding="utf-8"))),
+        "decisoes": len(re.findall(r"(?m)^\d+ & ", (RAIZ / "relatorio" / "secoes" / "09-decisoes.tex").read_text(encoding="utf-8"))),
         "relnaocommit": int(bool(subprocess.run(
             ["git", "status", "--porcelain", "relatorio/main.tex", "relatorio/main.pdf"],
             cwd=RAIZ, capture_output=True, text=True, check=True).stdout.strip())),

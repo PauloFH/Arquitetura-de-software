@@ -1074,43 +1074,43 @@
                 <path d="M-1 -1 L14892 -1 L14892 379 L-1 379 L-1 -1 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath311">
-                <path d="M12428 169 L12445 169 L12445 180 L12428 180 L12428 169 Z"/>
+                <path d="M11447 169 L11464 169 L11464 180 L11447 180 L11447 169 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath312">
-                <path d="M11459 169 L11476 169 L11476 180 L11459 180 L11459 169 Z"/>
-            </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath313">
-                <path d="M13483 198 L13500 198 L13500 209 L13483 209 L13483 198 Z"/>
-            </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath314">
-                <path d="M13495 199 L13512 199 L13512 210 L13495 210 L13495 199 Z"/>
-            </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath315">
                 <path d="M13489 191 L13500 191 L13500 208 L13489 208 L13489 191 Z"/>
             </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath316">
-                <path d="M14564 154 L14581 154 L14581 165 L14564 165 L14564 154 Z"/>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath313">
+                <path d="M11459 169 L11476 169 L11476 180 L11459 180 L11459 169 Z"/>
             </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath317">
-                <path d="M14073 161 L14084 161 L14084 178 L14073 178 L14073 161 Z"/>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath314">
+                <path d="M13483 198 L13500 198 L13500 209 L13483 209 L13483 198 Z"/>
             </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath318">
-                <path d="M14576 153 L14593 153 L14593 164 L14576 164 L14576 153 Z"/>
-            </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath319">
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath315">
                 <path d="M12440 169 L12457 169 L12457 179 L12440 179 L12440 169 Z"/>
             </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath320">
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath316">
                 <path d="M12440 169 L12457 169 L12457 180 L12440 180 L12440 169 Z"/>
             </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath317">
+                <path d="M12428 169 L12445 169 L12445 180 L12428 180 L12428 169 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath318">
+                <path d="M14564 154 L14581 154 L14581 165 L14564 165 L14564 154 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath319">
+                <path d="M13495 199 L13512 199 L13512 210 L13495 210 L13495 199 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath320">
+                <path d="M14576 153 L14593 153 L14593 164 L14576 164 L14576 153 Z"/>
+            </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath321">
-                <path d="M12429 168 L12445 168 L12445 178 L12429 178 L12429 168 Z"/>
+                <path d="M14073 161 L14084 161 L14084 178 L14073 178 L14073 161 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath322">
-                <path d="M11457 161 L11468 161 L11468 178 L11457 178 L11457 161 Z"/>
+                <path d="M12429 168 L12445 168 L12445 178 L12429 178 L12429 168 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath323">
-                <path d="M11447 169 L11464 169 L11464 180 L11447 180 L11447 169 Z"/>
+                <path d="M11457 161 L11468 161 L11468 178 L11457 178 L11457 161 Z"/>
             </clipPath>
         </defs>
         <g font-size="10px" fill="rgb(131,122,133)" font-family="'Adwaita Sans'" stroke-linejoin="round" stroke="rgb(131,122,133)" stroke-width="0" stroke-miterlimit="1">
@@ -1530,84 +1530,84 @@
             <line y2="29" fill="none" x1="249" clip-path="url(#clipPath1)" x2="254" y1="34"/>
             <line y2="29" fill="none" x1="254" clip-path="url(#clipPath1)" x2="254" y1="29"/>
             <line y2="10" fill="none" x1="254" clip-path="url(#clipPath1)" x2="254" y1="29"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12018" y1="175" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath311)" points=" 12442 175 12436 177 12430 174 12436 171" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath311)" points=" 12442 175 12436 177 12430 174 12436 171" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="11461" x2="11720" y1="175" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath312)" points=" 11461 175 11467 171 11473 173 11467 177" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath312)" points=" 11461 175 11467 171 11473 173 11467 177" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="13497" x2="13175" y1="205" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath313)" points=" 13497 205 13490 206 13485 202 13492 200" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath313)" points=" 13497 205 13490 206 13485 202 13492 200" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="13497" x2="13791" y1="205" y2="169" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath314)" points=" 13497 205 13503 201 13509 204 13503 207" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath314)" points=" 13497 205 13503 201 13509 204 13503 207" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="13494" x2="13494" y1="205" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath315)" points=" 13494 205 13491 199 13494 193 13497 199" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath315)" points=" 13494 205 13491 199 13494 193 13497 199" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="14578" x2="14409" y1="160" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath316)" points=" 14578 160 14572 162 14566 158 14573 156" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath316)" points=" 14578 160 14572 162 14566 158 14573 156" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="14078" x2="14078" y1="175" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath317)" points=" 14078 175 14075 169 14078 163 14081 169" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath317)" points=" 14078 175 14075 169 14078 163 14081 169" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="14578" x2="14744" y1="160" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath318)" points=" 14578 160 14583 155 14590 157 14585 161" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath318)" points=" 14578 160 14583 155 14590 157 14585 161" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12578" y1="175" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath319)" points=" 12442 175 12447 171 12454 172 12449 176" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath319)" points=" 12442 175 12447 171 12454 172 12449 176" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12863" y1="175" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath320)" points=" 12442 175 12448 171 12454 174 12448 177" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath320)" points=" 12442 175 12448 171 12454 174 12448 177" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12309" y1="175" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath321)" points=" 12442 175 12435 175 12431 170 12438 170" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath321)" points=" 12442 175 12435 175 12431 170 12438 170" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="11462" x2="11462" y1="175" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath322)" points=" 11462 175 11459 169 11462 163 11465 169" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath322)" points=" 11462 175 11459 169 11462 163 11465 169" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath310)" fill="none" x1="11461" x2="11188" y1="175" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath323)" points=" 11461 175 11455 177 11449 173 11456 171" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath323)" points=" 11461 175 11455 177 11449 173 11456 171" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="11461" x2="11188" y1="175" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath323)" points=" 11461 175 11455 177 11449 173 11456 171" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath323)" points=" 11461 175 11455 177 11449 173 11456 171" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="11461" x2="11720" y1="175" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath312)" points=" 11461 175 11467 171 11473 173 11467 177" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath312)" points=" 11461 175 11467 171 11473 173 11467 177" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="11462" x2="11462" y1="175" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath322)" points=" 11462 175 11459 169 11462 163 11465 169" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath322)" points=" 11462 175 11459 169 11462 163 11465 169" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12018" y1="175" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath311)" points=" 12442 175 12436 177 12430 174 12436 171" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath311)" points=" 12442 175 12436 177 12430 174 12436 171" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12578" y1="175" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath319)" points=" 12442 175 12447 171 12454 172 12449 176" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath319)" points=" 12442 175 12447 171 12454 172 12449 176" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12863" y1="175" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath320)" points=" 12442 175 12448 171 12454 174 12448 177" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath320)" points=" 12442 175 12448 171 12454 174 12448 177" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12309" y1="175" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath321)" points=" 12442 175 12435 175 12431 170 12438 170" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath321)" points=" 12442 175 12435 175 12431 170 12438 170" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="13497" x2="13175" y1="205" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath313)" points=" 13497 205 13490 206 13485 202 13492 200" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath313)" points=" 13497 205 13490 206 13485 202 13492 200" stroke="rgb(136,136,136)"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath311)" points=" 11461 175 11455 177 11449 173 11456 171" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath311)" points=" 11461 175 11455 177 11449 173 11456 171" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath310)" fill="none" x1="13494" x2="13494" y1="205" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath315)" points=" 13494 205 13491 199 13494 193 13497 199" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath315)" points=" 13494 205 13491 199 13494 193 13497 199" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="13497" x2="13791" y1="205" y2="169" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath314)" points=" 13497 205 13503 201 13509 204 13503 207" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath314)" points=" 13497 205 13503 201 13509 204 13503 207" stroke="rgb(136,136,136)"/>
-            <line clip-path="url(#clipPath310)" fill="none" x1="14078" x2="14078" y1="175" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath317)" points=" 14078 175 14075 169 14078 163 14081 169" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath317)" points=" 14078 175 14075 169 14078 163 14081 169" stroke="rgb(136,136,136)"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath312)" points=" 13494 205 13491 199 13494 193 13497 199" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath312)" points=" 13494 205 13491 199 13494 193 13497 199" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="11461" x2="11720" y1="175" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath313)" points=" 11461 175 11467 171 11473 173 11467 177" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath313)" points=" 11461 175 11467 171 11473 173 11467 177" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="13497" x2="13175" y1="205" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath314)" points=" 13497 205 13490 206 13485 202 13492 200" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath314)" points=" 13497 205 13490 206 13485 202 13492 200" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12578" y1="175" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath315)" points=" 12442 175 12447 171 12454 172 12449 176" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath315)" points=" 12442 175 12447 171 12454 172 12449 176" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12863" y1="175" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath316)" points=" 12442 175 12448 171 12454 174 12448 177" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath316)" points=" 12442 175 12448 171 12454 174 12448 177" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12018" y1="175" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath317)" points=" 12442 175 12436 177 12430 174 12436 171" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath317)" points=" 12442 175 12436 177 12430 174 12436 171" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath310)" fill="none" x1="14578" x2="14409" y1="160" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath316)" points=" 14578 160 14572 162 14566 158 14573 156" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath316)" points=" 14578 160 14572 162 14566 158 14573 156" stroke="rgb(136,136,136)"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath318)" points=" 14578 160 14572 162 14566 158 14573 156" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath318)" points=" 14578 160 14572 162 14566 158 14573 156" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="13497" x2="13791" y1="205" y2="169" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath319)" points=" 13497 205 13503 201 13509 204 13503 207" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath319)" points=" 13497 205 13503 201 13509 204 13503 207" stroke="rgb(136,136,136)"/>
             <line clip-path="url(#clipPath310)" fill="none" x1="14578" x2="14744" y1="160" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath318)" points=" 14578 160 14583 155 14590 157 14585 161" stroke="none"/>
-            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath318)" points=" 14578 160 14583 155 14590 157 14585 161" stroke="rgb(136,136,136)"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath320)" points=" 14578 160 14583 155 14590 157 14585 161" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath320)" points=" 14578 160 14583 155 14590 157 14585 161" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="14078" x2="14078" y1="175" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath321)" points=" 14078 175 14075 169 14078 163 14081 169" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath321)" points=" 14078 175 14075 169 14078 163 14081 169" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12309" y1="175" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath322)" points=" 12442 175 12435 175 12431 170 12438 170" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath322)" points=" 12442 175 12435 175 12431 170 12438 170" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="11462" x2="11462" y1="175" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath323)" points=" 11462 175 11459 169 11462 163 11465 169" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath323)" points=" 11462 175 11459 169 11462 163 11465 169" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="11461" x2="11188" y1="175" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath311)" points=" 11461 175 11455 177 11449 173 11456 171" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath311)" points=" 11461 175 11455 177 11449 173 11456 171" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="11461" x2="11720" y1="175" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath313)" points=" 11461 175 11467 171 11473 173 11467 177" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath313)" points=" 11461 175 11467 171 11473 173 11467 177" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="11462" x2="11462" y1="175" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath323)" points=" 11462 175 11459 169 11462 163 11465 169" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath323)" points=" 11462 175 11459 169 11462 163 11465 169" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12018" y1="175" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath317)" points=" 12442 175 12436 177 12430 174 12436 171" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath317)" points=" 12442 175 12436 177 12430 174 12436 171" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12578" y1="175" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath315)" points=" 12442 175 12447 171 12454 172 12449 176" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath315)" points=" 12442 175 12447 171 12454 172 12449 176" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12863" y1="175" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath316)" points=" 12442 175 12448 171 12454 174 12448 177" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath316)" points=" 12442 175 12448 171 12454 174 12448 177" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="12442" x2="12309" y1="175" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath322)" points=" 12442 175 12435 175 12431 170 12438 170" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath322)" points=" 12442 175 12435 175 12431 170 12438 170" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="13497" x2="13175" y1="205" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath314)" points=" 13497 205 13490 206 13485 202 13492 200" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath314)" points=" 13497 205 13490 206 13485 202 13492 200" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="13494" x2="13494" y1="205" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath312)" points=" 13494 205 13491 199 13494 193 13497 199" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath312)" points=" 13494 205 13491 199 13494 193 13497 199" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="13497" x2="13791" y1="205" y2="169" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath319)" points=" 13497 205 13503 201 13509 204 13503 207" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath319)" points=" 13497 205 13503 201 13509 204 13503 207" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="14078" x2="14078" y1="175" y2="141" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath321)" points=" 14078 175 14075 169 14078 163 14081 169" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath321)" points=" 14078 175 14075 169 14078 163 14081 169" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="14578" x2="14409" y1="160" y2="127" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath318)" points=" 14578 160 14572 162 14566 158 14573 156" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath318)" points=" 14578 160 14572 162 14566 158 14573 156" stroke="rgb(136,136,136)"/>
+            <line clip-path="url(#clipPath310)" fill="none" x1="14578" x2="14744" y1="160" y2="113" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <polygon fill="rgb(136,136,136)" stroke-width="2.1" clip-path="url(#clipPath320)" points=" 14578 160 14583 155 14590 157 14585 161" stroke="none"/>
+            <polygon fill="none" stroke-width="2.1" clip-path="url(#clipPath320)" points=" 14578 160 14583 155 14590 157 14585 161" stroke="rgb(136,136,136)"/>
         </g>
     </g>
 </svg>

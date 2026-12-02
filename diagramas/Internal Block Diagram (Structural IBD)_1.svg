@@ -270,20 +270,20 @@
             <rect fill="none" x="10" width="29" height="29" y="176" clip-path="url(#clipPath46)"/>
             <text x="41" xml:space="preserve" y="188" clip-path="url(#clipPath47)" stroke="none">&lt;&lt;proxy&gt;&gt;</text>
             <text x="41" xml:space="preserve" y="202" clip-path="url(#clipPath48)" stroke="none">infoSaida:InformacoesSaidaOPT</text>
+            <line clip-path="url(#clipPath49)" fill="none" x1="171" x2="471" y1="563" y2="540" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <text x="165" xml:space="preserve" stroke-width="2.1" y="552" clip-path="url(#clipPath50)" stroke="none">passagemParaControleSaida : DeteccaoVeiculoCN</text>
+            <line clip-path="url(#clipPath51)" fill="none" x1="464" x2="471" y1="544" y2="540" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="471" x2="464" y1="540" y2="538" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <line clip-path="url(#clipPath49)" fill="none" x1="1081" x2="881" y1="625" y2="543" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <text x="891" xml:space="preserve" stroke-width="2.1" y="590" clip-path="url(#clipPath52)" stroke="none">placaParaControleSaida : PlacaCN</text>
+            <line clip-path="url(#clipPath53)" fill="none" x1="889" x2="881" y1="543" y2="543" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <line clip-path="url(#clipPath53)" fill="none" x1="881" x2="886" y1="543" y2="548" stroke="rgb(136,136,136)" stroke-width="2.1"/>
         </g>
         <g stroke-linecap="butt" font-size="10px" fill="rgb(136,136,136)" font-family="'Adwaita Sans'" stroke-dasharray="5,5" stroke="rgb(136,136,136)" stroke-width="2.1">
+            <line y2="199" fill="none" x1="449" clip-path="url(#clipPath49)" x2="40" y1="416"/>
+            <line y2="69" fill="none" x1="550" clip-path="url(#clipPath49)" x2="441" y1="254"/>
             <line y2="91" fill="none" x1="453" clip-path="url(#clipPath49)" x2="290" y1="371"/>
             <line y2="69" fill="none" x1="290" clip-path="url(#clipPath49)" x2="282" y1="91"/>
-            <line y2="199" fill="none" x1="449" clip-path="url(#clipPath49)" x2="40" y1="416"/>
-            <line clip-path="url(#clipPath49)" fill="none" x1="171" x2="471" y1="563" y2="540" stroke-dasharray="none"/>
-            <text x="165" y="552" clip-path="url(#clipPath50)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">passagemParaControleSaida : DeteccaoVeiculoCN</text>
-            <line clip-path="url(#clipPath51)" fill="none" x1="464" x2="471" y1="544" y2="540" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath51)" fill="none" x1="471" x2="464" y1="540" y2="538" stroke-dasharray="none"/>
-            <line y2="69" fill="none" x1="550" clip-path="url(#clipPath49)" x2="441" y1="254"/>
-            <line clip-path="url(#clipPath49)" fill="none" x1="1081" x2="881" y1="625" y2="543" stroke-dasharray="none"/>
-            <text x="891" y="590" clip-path="url(#clipPath52)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">placaParaControleSaida : PlacaCN</text>
-            <line clip-path="url(#clipPath53)" fill="none" x1="889" x2="881" y1="543" y2="543" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath53)" fill="none" x1="881" x2="886" y1="543" y2="548" stroke-dasharray="none"/>
             <line clip-path="url(#clipPath49)" fill="none" x1="910" x2="925" y1="321" y2="213" stroke-dasharray="none"/>
             <text x="931" y="263" clip-path="url(#clipPath54)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">abrirCancelaSaida : ComandoCancelaCN</text>
             <line clip-path="url(#clipPath55)" fill="none" x1="927" x2="925" y1="220" y2="213" stroke-dasharray="none"/>

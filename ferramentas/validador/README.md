@@ -1,0 +1,3 @@
+# Validador SysADL
+
+Valida o modelo `EstacionamentoSystem.sysadl` com o parser/validador Xtext do plugin SysADL do Eclipse (`~/opt/eclipse-sysadl/plugins`, Java 21). `./validar.sh validate ../../EstacionamentoSystem.sysadl` carrega o arquivo, resolve todas as referencias, imprime erros de parse/linking/validacao e termina com `TOTAL ERROS: n`. `./validar.sh xrefs <arquivo> <linha_ini> <linha_fim>` lista, para cada elemento que comeca no intervalo, as referencias resolvidas (`L<linha> [texto] .ref -> L<alvo> EClass fragmento`), para conferir que cada referencia aponta para o alvo certo. O caminho dos plugins pode ser trocado com `SYSADL_PLUGINS`.

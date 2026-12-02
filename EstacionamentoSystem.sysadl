@@ -507,11 +507,11 @@ package EstacionamentoComponents {
     //  ENTRA / VOLTA   : ConsultaSessao -> SessaoEstacionamento
     boundary component def BancoDadosCP {
         ports :
-            novaSessaoDB   : TicketIPT ;
-            sessaoTotemDB  : ConsultaSessaoI2O ;
-            sessaoSaidaDB  : ConsultaSessaoI2O ;
-            pagamentoDB    : RegistroPagamentoIPT ;
-            saidaDB        : InformacoesSaidaIPT ;
+            novaSessaoDB   : TicketIPT [ 1 , 4 ] ;
+            sessaoTotemDB  : ConsultaSessaoI2O [ 1 , 6 ] ;
+            sessaoSaidaDB  : ConsultaSessaoI2O [ 1 , 4 ] ;
+            pagamentoDB    : RegistroPagamentoIPT [ 1 , 6 ] ;
+            saidaDB        : InformacoesSaidaIPT [ 1 , 4 ] ;
             configuracaoDB : ConfiguracaoEstacionamentoIPT ;
     }
 
@@ -557,9 +557,9 @@ package EstacionamentoComponents {
     // Vagas: conta vagas livres/ocupadas e entradas/saidas do dia
     component def GerenciadorVagasCP {
         ports :
-            deteccaoVaga         : VagaIPT ;
-            entradaContabilizada : InformacoesEntradaIPT ;
-            saidaContabilizada   : InformacoesSaidaIPT ;
+            deteccaoVaga         : VagaIPT [ 1 , 500 ] ;
+            entradaContabilizada : InformacoesEntradaIPT [ 1 , 4 ] ;
+            saidaContabilizada   : InformacoesSaidaIPT [ 1 , 4 ] ;
             ocupacao             : ControleVagasOPT ;
     }
 
@@ -716,12 +716,12 @@ package EstacionamentoModulos {
     // ---------------- MODULO DE VAGAS ----------------
     component def ModuloVagasCP {
         ports :
-            entradasVagas : InformacoesEntradaIPT ;
-            saidasVagas   : InformacoesSaidaIPT ;
+            entradasVagas : InformacoesEntradaIPT [ 1 , 4 ] ;
+            saidasVagas   : InformacoesSaidaIPT [ 1 , 4 ] ;
             ocupacaoVagas : ControleVagasOPT ;
         configuration {
             components :
-                sensorVaga : SensorVagaCP [ 1 , -1 ] {
+                sensorVaga : SensorVagaCP [ 1 , 500 ] {
                     using ports :
                         statusVaga : VagaOPT ;
                 }
@@ -781,19 +781,19 @@ package EstacionamentoModulos {
     component def SistemaEstacionamentoCP {
         configuration {
             components :
-                entrada : ModuloEntradaCP {
+                entrada : ModuloEntradaCP [ 1 , 4 ] {
                     using ports :
                         vagasEntrada : ControleVagasIPT ;
                         infoEntrada  : InformacoesEntradaOPT ;
                         novaSessao   : TicketOPT ;
                 }
-                saida : ModuloSaidaCP {
+                saida : ModuloSaidaCP [ 1 , 4 ] {
                     using ports :
                         sessaoSaida     : ConsultaSessaoO2I ;
                         emergenciaSaida : ComandoEmergenciaIPT ;
                         infoSaida       : InformacoesSaidaOPT ;
                 }
-                pagamento : ModuloPagamentoCP {
+                pagamento : ModuloPagamentoCP [ 1 , 6 ] {
                     using ports :
                         sessaoTotem       : ConsultaSessaoO2I ;
                         configuracaoTotem : ConfiguracaoEstacionamentoIPT ;
@@ -1072,26 +1072,31 @@ package EstacionamentoComportamento {
         body {
             actions :
                 ao : AtualizarOcupacaoAN {
-                    using pins : vagaAO : Vaga ; entradaAO : InformacoesEntrada ; saidaAO : InformacoesSaida ;
+                    using pins : vagaAO : Vaga ; entradaAO : InformacoesEntrada ; saidaAO : InformacoesSaida ; anteriorAO : ControleVagas ;
                 }
             delegate deteccaoVaga to vagaAO
             delegate entradaContabilizada to entradaAO
             delegate saidaContabilizada to saidaAO
             delegate ocupacao to ao
+            flow from ocupacaoAtual to anteriorAO
+            flow from ao to ocupacaoAtual
+            datastore ocupacaoAtual : ControleVagas
         }
     }
 
-    action def AtualizarOcupacaoAN ( vaga : Vaga , entrada : InformacoesEntrada , saida : InformacoesSaida ) : ControleVagas {
+    action def AtualizarOcupacaoAN ( vaga : Vaga , entrada : InformacoesEntrada , saida : InformacoesSaida , anterior : ControleVagas ) : ControleVagas {
         constraint : post-condition AtualizarOcupacaoEQ
         delegate AtualizarOcupacaoAN to controle
         delegate vaga to vaga
         delegate entrada to entrada
         delegate saida to saida
+        delegate anterior to anterior
     }
 
     // Req 1.4.1 e 1.4.3
-    constraint AtualizarOcupacaoEQ ( vaga : Vaga , entrada : InformacoesEntrada , saida : InformacoesSaida ) : ( controle : ControleVagas ) {
-        equation = controle->vagasLivres >= 0 && controle->lotado == ( controle->vagasLivres == 0 )
+    // A ocupacao anterior vem do datastore da atividade (conservacao da capacidade)
+    constraint AtualizarOcupacaoEQ ( vaga : Vaga , entrada : InformacoesEntrada , saida : InformacoesSaida , anterior : ControleVagas ) : ( controle : ControleVagas ) {
+        equation = controle->vagasLivres >= 0 && controle->lotado == ( controle->vagasLivres == 0 ) && controle->vagasOcupadas + controle->vagasLivres == anterior->vagasOcupadas + anterior->vagasLivres
     }
 
     // ---------------------------------------------------------------
@@ -1288,6 +1293,16 @@ Requirement QualidadeNFR ( 2.0 ) {
 	Requirement ModularidadeNFR ( 2.5 ) {
 		text = "A arquitetura deve ser organizada em módulos com interfaces explícitas, de forma que um módulo ou o banco de dados possam ser substituídos sem alterar os demais"
 		satisfied by EstacionamentoModulos.SistemaEstacionamentoCP ;
+	}
+
+	Requirement EscalabilidadeNFR ( 2.6 ) {
+		text = "O sistema deve suportar até 4 entradas, 4 saídas, 6 totens de pagamento e 500 vagas monitoradas sem alterar a arquitetura"
+		satisfied by EstacionamentoModulos.SistemaEstacionamentoCP , EstacionamentoModulos.ModuloVagasCP ;
+	}
+
+	Requirement ToleranciaFalhasNFR ( 2.7 ) {
+		text = "Se a liberação automática da saída falhar, o operador deve poder abrir a cancela pelo comando de emergência; se a leitura do QR Code falhar no totem, a sessão deve poder ser identificada pela placa"
+		satisfied by EstacionamentoComponents.ControladorSaidaCP , EstacionamentoComportamento.VerificarLiberacaoSaidaEQ , EstacionamentoComportamento.MontarConsultaSessaoEQ ;
 	}
 }
 // =====================================================================

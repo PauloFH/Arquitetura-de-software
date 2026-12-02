@@ -144,11 +144,12 @@ e1pdf = Path("/home/paulorh/projetos/Projeto_AQ_S/projeto/Arquitetura_software_e
 if e1pdf.exists() and pags(e1pdf) != 12:
     falha("E1 deveria ter 12 paginas")
 
-# estrutura da final = Entrega 2 (so entram satisfied by, o pacote de comportamento e as alocacoes)
+# estrutura da final = Entrega 2 (so entram satisfied by, multiplicidades, o pacote de comportamento e as alocacoes)
 def estrutura(k):
     t = modelo.limpo(modelo.VERSOES[k].read_text(encoding="utf-8").replace("\r", ""))
     j = t.index("package EstacionamentoComportamento") if "EstacionamentoComportamento" in t else t.index("Requirement SistemaGestao")
-    return [l.strip() for l in t[:j].split("\n") if l.strip() and not l.strip().startswith("satisfied by")]
+    sem_mult = lambda l: re.sub(r"\s+", " ", re.sub(r"\[\s*-?\d+\s*,\s*-?\d+\s*\]", "", l)).strip()
+    return [sem_mult(l) for l in t[:j].split("\n") if l.strip() and not l.strip().startswith("satisfied by")]
 if estrutura("e2") != estrutura("fin"):
     falha("estrutura (ate o pacote de comportamento) difere entre Entrega 2 e Final")
 if not (M["e1"]["comps"] and "BarcodeTotem" in modelo.limpo((V / "intermediaria.sysadl").read_text(encoding="utf-8"))):

@@ -84,7 +84,7 @@
   <h2>Requisitos e rastreabilidade</h2>
   <div class="two">
     <div class="col-l facts">
-      <p class="fact rise"><b data-n="reqTotal"></b><span>requisitos no modelo:<br><b data-n="reqFR"></b> funcionais (1.0 a 1.6) e <b data-n="reqNFR"></b> não funcionais (2.0 a 2.5)</span></p>
+      <p class="fact rise"><b data-n="reqTotal"></b><span>requisitos no modelo:<br><b data-n="reqFR"></b> funcionais (1.0 a 1.6) e <b data-n="reqNFR"></b> não funcionais (2.0 a 2.7)</span></p>
       <p class="fact" data-step="1"><b data-n="reqSatisfied"></b><span>com <code>satisfied by</code>: todos, exceto o 2.0, que só agrupa os não funcionais</span></p>
       <p class="fact small" data-step="2"><span>Derivações:<br><code>ExibirVagasFR</code><br>deriva de <code>AtualizarVagasFR</code><br><code>CobrarExcedenteToleranciaFR</code><br>deriva de <code>LiberarSaidaFR</code></span></p>
       <p class="fact small" data-step="3"><span>A segurança (2.3) também chega a uma restrição: <code>VerificarLiberacaoSaidaEQ</code></span></p>
@@ -446,12 +446,13 @@
 </section>
 
 <!-- 14. FECHAMENTO -->
-<section class="slide dark" id="s14" data-steps="3">
+<section class="slide dark" id="s14" data-steps="4">
   <h2>O que mudou com o feedback</h2>
   <ul class="fb">
     <li data-step="1"><b>Legibilidade</b><span>um IBD por módulo; diagramas largos em página própria</span></li>
     <li data-step="2"><b>Rastreabilidade e nomes</b><span>todo requisito com <code>satisfied by</code>; nomes únicos nos conectores</span></li>
     <li data-step="3"><b>Visão comportamental</b><span>atividade por controlador, restrições pré e pós, alocação</span></li>
+    <li data-step="4"><b>Atributos de qualidade</b><span>escalabilidade (multiplicidade) e tolerância a falhas (emergência, placa)</span></li>
   </ul>
   <p class="perguntas rise">Perguntas?</p>
 </section>

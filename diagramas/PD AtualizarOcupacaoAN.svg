@@ -47,30 +47,42 @@
                 <path d="M738 105 L782 105 L782 121 L738 121 L738 105 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath14">
-                <path d="M9 90 L31 90 L31 112 L9 112 L9 90 Z"/>
+                <path d="M174 91 L196 91 L196 113 L174 113 L174 91 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath15">
-                <path d="M30 93 L60 93 L60 109 L30 109 L30 93 Z"/>
+                <path d="M195 94 L237 94 L237 110 L195 110 L195 94 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath16">
-                <path d="M9 140 L31 140 L31 162 L9 162 L9 140 Z"/>
+                <path d="M9 90 L31 90 L31 112 L9 112 L9 90 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath17">
-                <path d="M30 143 L72 143 L72 159 L30 159 L30 143 Z"/>
+                <path d="M30 93 L60 93 L60 109 L30 109 L30 93 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath18">
-                <path d="M9 190 L31 190 L31 212 L9 212 L9 190 Z"/>
+                <path d="M9 140 L31 140 L31 162 L9 162 L9 140 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath19">
-                <path d="M30 193 L62 193 L62 209 L30 209 L30 193 Z"/>
+                <path d="M30 143 L72 143 L72 159 L30 159 L30 143 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath20">
-                <path d="M861 147 L883 147 L883 169 L861 169 L861 147 Z"/>
+                <path d="M9 190 L31 190 L31 212 L9 212 L9 190 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath21">
-                <path d="M861 147 L884 147 L884 169 L861 169 L861 147 Z"/>
+                <path d="M30 193 L62 193 L62 209 L30 209 L30 193 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath22">
+                <path d="M861 147 L883 147 L883 169 L861 169 L861 147 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath23">
+                <path d="M861 147 L884 147 L884 169 L861 169 L861 147 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath24">
+                <path d="M9 9 L31 9 L31 31 L9 31 L9 9 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath25">
+                <path d="M30 12 L72 12 L72 28 L30 28 L30 12 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath26">
                 <path d="M-1 -1 L893 -1 L893 291 L-1 291 L-1 -1 Z"/>
             </clipPath>
         </defs>
@@ -84,9 +96,10 @@
             <text x="23" xml:space="preserve" y="25" clip-path="url(#clipPath3)" stroke="none">param [Action] AtualizarOcupacaoAN</text>
             <rect x="187" y="56" clip-path="url(#clipPath4)" fill="rgb(126,177,254)" width="570" height="150" stroke="none"/>
             <rect x="187" y="56" clip-path="url(#clipPath4)" fill="none" width="569" height="149" stroke-width="0.1"/>
-            <text x="432" xml:space="preserve" stroke-width="0.1" y="120" clip-path="url(#clipPath5)" stroke="none">&lt;&lt;Constraint&gt;&gt;</text>
-            <text x="416" xml:space="preserve" stroke-width="0.1" y="134" clip-path="url(#clipPath5)" stroke="none">:AtualizarOcupacaoEQ</text>
-            <text x="265" xml:space="preserve" stroke-width="0.1" y="148" clip-path="url(#clipPath5)" stroke="none">controle-&gt;vagasLivres &gt;= 0 &amp;&amp; controle-&gt;lotado == ( controle-&gt;vagasLivres == 0 )</text>
+            <text x="432" xml:space="preserve" stroke-width="0.1" y="113" clip-path="url(#clipPath5)" stroke="none">&lt;&lt;Constraint&gt;&gt;</text>
+            <text x="416" xml:space="preserve" stroke-width="0.1" y="127" clip-path="url(#clipPath5)" stroke="none">:AtualizarOcupacaoEQ</text>
+            <text x="187" xml:space="preserve" stroke-width="0.1" y="141" clip-path="url(#clipPath5)" stroke="none">controle-&gt;vagasLivres &gt;= 0 &amp;&amp; controle-&gt;lotado == ( controle-&gt;vagasLivres == 0 ) &amp;&amp; controle-&gt;vagasOcupadas </text>
+            <text x="274" xml:space="preserve" stroke-width="0.1" y="155" clip-path="url(#clipPath5)" stroke="none">+ controle-&gt;vagasLivres == anterior-&gt;vagasOcupadas + anterior-&gt;vagasLivres</text>
         </g>
         <g fill="rgb(140,140,232)" stroke-width="0.1" font-family="'Adwaita Sans'" stroke-linecap="butt" stroke="rgb(140,140,232)">
             <rect x="175" width="20" height="20" y="71" clip-path="url(#clipPath6)" stroke="none"/>
@@ -101,6 +114,9 @@
             <rect x="749" y="121" clip-path="url(#clipPath12)" fill="rgb(113,171,203)" width="20" height="20" stroke="none"/>
             <rect x="749" y="121" clip-path="url(#clipPath12)" fill="none" width="19" height="19" stroke="black"/>
             <text x="739" font-size="10px" y="116" clip-path="url(#clipPath13)" fill="black" stroke="none" xml:space="preserve">controle</text>
+            <rect x="175" width="20" height="20" y="92" clip-path="url(#clipPath14)" stroke="none"/>
+            <rect x="175" y="92" clip-path="url(#clipPath14)" fill="none" width="19" height="19" stroke="black"/>
+            <text x="196" font-size="10px" y="105" clip-path="url(#clipPath15)" fill="black" stroke="none" xml:space="preserve">anterior</text>
         </g>
         <g font-size="10px" stroke-width="1.1" font-family="'Adwaita Sans'" stroke-linecap="butt">
             <line y2="34" fill="none" x1="23" clip-path="url(#clipPath1)" x2="210" y1="34"/>
@@ -108,30 +124,35 @@
             <line y2="29" fill="none" x1="210" clip-path="url(#clipPath1)" x2="215" y1="34"/>
             <line y2="29" fill="none" x1="215" clip-path="url(#clipPath1)" x2="215" y1="29"/>
             <line y2="10" fill="none" x1="215" clip-path="url(#clipPath1)" x2="215" y1="29"/>
-            <rect x="10" y="91" clip-path="url(#clipPath14)" fill="rgb(140,140,232)" width="20" height="20" stroke="none"/>
-            <rect x="10" y="91" clip-path="url(#clipPath14)" fill="none" width="19" height="19" stroke-width="0.1"/>
-            <text x="31" xml:space="preserve" stroke-width="0.1" y="104" clip-path="url(#clipPath15)" stroke="none">vaga</text>
+            <rect x="10" y="91" clip-path="url(#clipPath16)" fill="rgb(140,140,232)" width="20" height="20" stroke="none"/>
+            <rect x="10" y="91" clip-path="url(#clipPath16)" fill="none" width="19" height="19" stroke-width="0.1"/>
+            <text x="31" xml:space="preserve" stroke-width="0.1" y="104" clip-path="url(#clipPath17)" stroke="none">vaga</text>
         </g>
         <g fill="rgb(140,140,232)" stroke-width="0.1" font-family="'Adwaita Sans'" stroke-linecap="butt" stroke="rgb(140,140,232)">
-            <rect x="10" width="20" height="20" y="141" clip-path="url(#clipPath16)" stroke="none"/>
-            <rect x="10" y="141" clip-path="url(#clipPath16)" fill="none" width="19" height="19" stroke="black"/>
-            <text x="31" font-size="10px" y="154" clip-path="url(#clipPath17)" fill="black" stroke="none" xml:space="preserve">entrada</text>
-            <rect x="10" width="20" height="20" y="191" clip-path="url(#clipPath18)" stroke="none"/>
-            <rect x="10" y="191" clip-path="url(#clipPath18)" fill="none" width="19" height="19" stroke="black"/>
-            <text x="31" font-size="10px" y="204" clip-path="url(#clipPath19)" fill="black" stroke="none" xml:space="preserve">saida</text>
-            <rect x="862" y="148" clip-path="url(#clipPath20)" fill="rgb(113,171,203)" width="20" height="20" stroke="none"/>
-            <rect x="862" y="148" clip-path="url(#clipPath20)" fill="none" width="19" height="19" stroke="black"/>
-            <text x="862" font-size="10px" y="161" clip-path="url(#clipPath21)" fill="black" stroke="none" xml:space="preserve">:...</text>
+            <rect x="10" width="20" height="20" y="141" clip-path="url(#clipPath18)" stroke="none"/>
+            <rect x="10" y="141" clip-path="url(#clipPath18)" fill="none" width="19" height="19" stroke="black"/>
+            <text x="31" font-size="10px" y="154" clip-path="url(#clipPath19)" fill="black" stroke="none" xml:space="preserve">entrada</text>
+            <rect x="10" width="20" height="20" y="191" clip-path="url(#clipPath20)" stroke="none"/>
+            <rect x="10" y="191" clip-path="url(#clipPath20)" fill="none" width="19" height="19" stroke="black"/>
+            <text x="31" font-size="10px" y="204" clip-path="url(#clipPath21)" fill="black" stroke="none" xml:space="preserve">saida</text>
+            <rect x="862" y="148" clip-path="url(#clipPath22)" fill="rgb(113,171,203)" width="20" height="20" stroke="none"/>
+            <rect x="862" y="148" clip-path="url(#clipPath22)" fill="none" width="19" height="19" stroke="black"/>
+            <text x="862" font-size="10px" y="161" clip-path="url(#clipPath23)" fill="black" stroke="none" xml:space="preserve">:...</text>
+            <rect x="10" width="20" height="20" y="10" clip-path="url(#clipPath24)" stroke="none"/>
+            <rect x="10" y="10" clip-path="url(#clipPath24)" fill="none" width="19" height="19" stroke="black"/>
+            <text x="31" font-size="10px" y="23" clip-path="url(#clipPath25)" fill="black" stroke="none" xml:space="preserve">anterior</text>
         </g>
         <g stroke-linecap="butt" font-size="10px" fill="rgb(136,136,136)" font-family="'Adwaita Sans'" stroke-dasharray="5,5" stroke="rgb(136,136,136)" stroke-width="2.1">
-            <line y2="133" fill="none" x1="862" clip-path="url(#clipPath22)" x2="769" y1="156"/>
-            <line y2="132" fill="none" x1="30" clip-path="url(#clipPath22)" x2="175" y1="150"/>
-            <line y2="82" fill="none" x1="30" clip-path="url(#clipPath22)" x2="175" y1="100"/>
-            <line y2="182" fill="none" x1="30" clip-path="url(#clipPath22)" x2="175" y1="200"/>
-            <line y2="133" fill="none" x1="862" clip-path="url(#clipPath22)" x2="769" y1="156"/>
-            <line y2="82" fill="none" x1="30" clip-path="url(#clipPath22)" x2="175" y1="100"/>
-            <line y2="132" fill="none" x1="30" clip-path="url(#clipPath22)" x2="175" y1="150"/>
-            <line y2="182" fill="none" x1="30" clip-path="url(#clipPath22)" x2="175" y1="200"/>
+            <line y2="82" fill="none" x1="30" clip-path="url(#clipPath26)" x2="175" y1="100"/>
+            <line y2="182" fill="none" x1="30" clip-path="url(#clipPath26)" x2="175" y1="200"/>
+            <line y2="97" fill="none" x1="30" clip-path="url(#clipPath26)" x2="175" y1="25"/>
+            <line y2="132" fill="none" x1="30" clip-path="url(#clipPath26)" x2="175" y1="150"/>
+            <line y2="133" fill="none" x1="862" clip-path="url(#clipPath26)" x2="769" y1="156"/>
+            <line y2="133" fill="none" x1="862" clip-path="url(#clipPath26)" x2="769" y1="156"/>
+            <line y2="82" fill="none" x1="30" clip-path="url(#clipPath26)" x2="175" y1="100"/>
+            <line y2="132" fill="none" x1="30" clip-path="url(#clipPath26)" x2="175" y1="150"/>
+            <line y2="182" fill="none" x1="30" clip-path="url(#clipPath26)" x2="175" y1="200"/>
+            <line y2="97" fill="none" x1="30" clip-path="url(#clipPath26)" x2="175" y1="25"/>
         </g>
     </g>
 </svg>

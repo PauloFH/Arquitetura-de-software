@@ -1,0 +1,24 @@
+\section{Atributos de Qualidade}
+
+Além das funções do sistema, a arquitetura precisa atender atributos de qualidade, que descrevem como o sistema deve se comportar e evoluir. Esta seção relaciona três deles (modificabilidade, escalabilidade e tolerância a falhas) aos requisitos não funcionais do modelo e às táticas que os sustentam, e liga a disponibilidade (2.1) à tolerância a falhas.
+
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.16\textwidth}|>{\raggedright\arraybackslash}p{0.32\textwidth}|>{\raggedright\arraybackslash}p{0.26\textwidth}|}
+\caption{Atributos de qualidade, táticas e elementos do modelo}\\
+\hline
+\cabtab\cab{Atributo} & \cab{Requisito} & \cab{Tática ou decisão} & \cab{Elementos do modelo} \\ \hline
+\endfirsthead
+\hline
+\cabtab\cab{Atributo} & \cab{Requisito} & \cab{Tática ou decisão} & \cab{Elementos do modelo} \\ \hline
+\endhead
+\hline
+\endfoot
+Modificabi\-lidade & 2.5\newline \id{ModularidadeNFR} & Módulos com portas proxy e delegações escondem o interior; um controlador por módulo concentra as decisões; o banco é caixa-preta, modelado só pela interface; a consulta ao banco usa um par composto de porta e conector. & \id{SistemaEstacionamentoCP} e os cinco módulos; \id{BancoDadosCP}; \id{ConsultaSessaoO2I}, \id{ConsultaSessaoI2O} e \id{ConsultaSessaoCN}. \\ \hline
+Escalabilidade & 2.6\newline \id{EscalabilidadeNFR} & Instâncias replicadas com multiplicidade (até 4 entradas, 4 saídas, 6 totens e 500 sensores de vaga) e portas do banco e do gerenciador com multiplicidade. Os controladores só se comunicam por portas, então as réplicas não compartilham estado além do banco. & \id{entrada} [1,4], \id{saida} [1,4], \id{pagamento} [1,6] e \id{sensorVaga} [1,500]; portas de \id{BancoDadosCP} e de \id{GerenciadorVagasCP}. \\ \hline
+Tolerância a falhas & 2.7\newline \id{ToleranciaFalhasNFR} & Comando de emergência abre a cancela de saída se a liberação automática falhar; no totem, a sessão pode ser identificada por QR Code ou por placa; o pagamento é revalidado na saída. & \id{VerificarLiberacaoSaidaEQ}; \id{MontarConsultaSessaoEQ}; \id{ControladorSaidaCP}. \\ \hline
+Disponibilidade & 2.1\newline \id{DisponibilidadeNFR} & Operação contínua, apoiada pelas táticas de tolerância a falhas acima; o modelo não especifica redundância. & \id{SistemaEstacionamentoCP}; os elementos de 2.7. \\
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}
+
+O modelo não especifica tudo o que esses atributos exigiriam em produção. Não há balanceamento de carga entre as réplicas de entrada, saída e totem, nem redundância do banco de dados, que é caixa-preta e portanto único no modelo. Também não há porta de relógio no controlador de saída: a comparação de horários fica na restrição \id{RegistrarSaidaEQ}. As multiplicidades declaram a capacidade suportada, mas a arquitetura não detalha como as réplicas são distribuídas.

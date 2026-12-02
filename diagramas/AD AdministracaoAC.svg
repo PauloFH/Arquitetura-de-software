@@ -159,13 +159,13 @@
             <text x="427" font-size="10px" y="293" clip-path="url(#clipPath25)" fill="black" stroke="none" xml:space="preserve">EstatisticasOperacionais</text>
         </g>
         <g stroke-linecap="butt" font-size="10px" fill="rgb(136,136,136)" font-family="'Adwaita Sans'" stroke-dasharray="5,5" stroke="rgb(136,136,136)" stroke-width="1.1">
-            <line y2="188" fill="none" x1="495" clip-path="url(#clipPath26)" x2="495" y1="268"/>
-            <line y2="188" fill="none" x1="175" clip-path="url(#clipPath26)" x2="175" y1="268"/>
             <line y2="68" fill="none" x1="483" clip-path="url(#clipPath26)" x2="483" y1="40"/>
             <line y2="68" fill="none" x1="483" clip-path="url(#clipPath26)" x2="459" y1="68"/>
             <line y2="96" fill="none" x1="459" clip-path="url(#clipPath26)" x2="459" y1="68"/>
+            <line y2="188" fill="none" x1="495" clip-path="url(#clipPath26)" x2="495" y1="268"/>
             <line y2="99" fill="none" x1="265" clip-path="url(#clipPath26)" x2="265" y1="40"/>
             <line y2="99" fill="none" x1="265" clip-path="url(#clipPath26)" x2="148" y1="99"/>
+            <line y2="188" fill="none" x1="175" clip-path="url(#clipPath26)" x2="175" y1="268"/>
             <line y2="99" fill="none" x1="265" clip-path="url(#clipPath26)" x2="265" y1="40"/>
             <line y2="99" fill="none" x1="265" clip-path="url(#clipPath26)" x2="148" y1="99"/>
             <line y2="68" fill="none" x1="483" clip-path="url(#clipPath26)" x2="483" y1="40"/>

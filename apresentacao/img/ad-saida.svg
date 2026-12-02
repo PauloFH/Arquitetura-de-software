@@ -283,59 +283,59 @@
             <text x="384" font-size="10px" y="479" clip-path="url(#clipPath50)" fill="black" stroke="none" xml:space="preserve">saidaRegistrada : </text>
             <text x="384" font-size="10px" y="493" clip-path="url(#clipPath50)" fill="black" stroke="none" xml:space="preserve">InformacoesSaida</text>
         </g>
-        <g stroke-linecap="butt" font-size="10px" fill="rgb(136,136,136)" font-family="'Adwaita Sans'" stroke-dasharray="5,5" stroke="rgb(136,136,136)" stroke-width="1.1">
-            <line y2="168" fill="none" x1="322" clip-path="url(#clipPath51)" x2="322" y1="40"/>
-            <line y2="168" fill="none" x1="322" clip-path="url(#clipPath51)" x2="267" y1="168"/>
-            <line y2="296" fill="none" x1="267" clip-path="url(#clipPath51)" x2="267" y1="168"/>
-            <line y2="168" fill="none" x1="474" clip-path="url(#clipPath51)" x2="474" y1="40"/>
-            <line y2="168" fill="none" x1="474" clip-path="url(#clipPath51)" x2="342" y1="168"/>
-            <line y2="296" fill="none" x1="342" clip-path="url(#clipPath51)" x2="342" y1="168"/>
-            <line y2="188" fill="none" x1="225" clip-path="url(#clipPath51)" x2="225" y1="468"/>
-            <line y2="68" fill="none" x1="628" clip-path="url(#clipPath51)" x2="628" y1="40"/>
-            <line y2="68" fill="none" x1="628" clip-path="url(#clipPath51)" x2="617" y1="68"/>
-            <line y2="96" fill="none" x1="617" clip-path="url(#clipPath51)" x2="617" y1="68"/>
-            <line y2="188" fill="none" x1="645" clip-path="url(#clipPath51)" x2="645" y1="468"/>
-            <line y2="98" fill="none" x1="300" clip-path="url(#clipPath51)" x2="300" y1="40"/>
-            <line y2="98" fill="none" x1="300" clip-path="url(#clipPath51)" x2="201" y1="98"/>
-            <line y2="388" fill="none" x1="435" clip-path="url(#clipPath51)" x2="435" y1="468"/>
-            <line y2="168" fill="none" x1="621" clip-path="url(#clipPath51)" x2="621" y1="40"/>
-            <line y2="168" fill="none" x1="621" clip-path="url(#clipPath51)" x2="452" y1="168"/>
-            <line y2="296" fill="none" x1="452" clip-path="url(#clipPath51)" x2="452" y1="168"/>
-            <line y2="96" fill="none" x1="491" clip-path="url(#clipPath51)" x2="491" y1="40"/>
-            <line y2="68" fill="none" x1="760" clip-path="url(#clipPath51)" x2="760" y1="40"/>
-            <line y2="68" fill="none" x1="760" clip-path="url(#clipPath51)" x2="720" y1="68"/>
-            <line y2="96" fill="none" x1="720" clip-path="url(#clipPath51)" x2="720" y1="68"/>
-            <line clip-path="url(#clipPath51)" fill="none" x1="640" x2="640" y1="188" y2="242" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath51)" fill="none" x1="640" x2="539" y1="242" y2="242" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath51)" fill="none" x1="539" x2="539" y1="242" y2="296" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath52)" fill="none" x1="536" x2="539" y1="289" y2="296" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath52)" fill="none" x1="539" x2="542" y1="296" y2="289" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath51)" fill="none" x1="640" x2="640" y1="188" y2="242" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath51)" fill="none" x1="640" x2="539" y1="242" y2="242" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath51)" fill="none" x1="539" x2="539" y1="242" y2="296" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath52)" fill="none" x1="536" x2="539" y1="289" y2="296" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath52)" fill="none" x1="539" x2="542" y1="296" y2="289" stroke-dasharray="none"/>
-            <line y2="98" fill="none" x1="300" clip-path="url(#clipPath51)" x2="300" y1="40"/>
-            <line y2="98" fill="none" x1="300" clip-path="url(#clipPath51)" x2="201" y1="98"/>
-            <line y2="168" fill="none" x1="322" clip-path="url(#clipPath51)" x2="322" y1="40"/>
-            <line y2="168" fill="none" x1="322" clip-path="url(#clipPath51)" x2="267" y1="168"/>
-            <line y2="296" fill="none" x1="267" clip-path="url(#clipPath51)" x2="267" y1="168"/>
-            <line y2="68" fill="none" x1="628" clip-path="url(#clipPath51)" x2="628" y1="40"/>
-            <line y2="68" fill="none" x1="628" clip-path="url(#clipPath51)" x2="617" y1="68"/>
-            <line y2="96" fill="none" x1="617" clip-path="url(#clipPath51)" x2="617" y1="68"/>
-            <line y2="68" fill="none" x1="760" clip-path="url(#clipPath51)" x2="760" y1="40"/>
-            <line y2="68" fill="none" x1="760" clip-path="url(#clipPath51)" x2="720" y1="68"/>
-            <line y2="96" fill="none" x1="720" clip-path="url(#clipPath51)" x2="720" y1="68"/>
-            <line y2="96" fill="none" x1="491" clip-path="url(#clipPath51)" x2="491" y1="40"/>
-            <line y2="168" fill="none" x1="621" clip-path="url(#clipPath51)" x2="621" y1="40"/>
-            <line y2="168" fill="none" x1="621" clip-path="url(#clipPath51)" x2="452" y1="168"/>
-            <line y2="296" fill="none" x1="452" clip-path="url(#clipPath51)" x2="452" y1="168"/>
-            <line y2="168" fill="none" x1="474" clip-path="url(#clipPath51)" x2="474" y1="40"/>
-            <line y2="168" fill="none" x1="474" clip-path="url(#clipPath51)" x2="342" y1="168"/>
-            <line y2="296" fill="none" x1="342" clip-path="url(#clipPath51)" x2="342" y1="168"/>
-            <line y2="188" fill="none" x1="225" clip-path="url(#clipPath51)" x2="225" y1="468"/>
-            <line y2="188" fill="none" x1="645" clip-path="url(#clipPath51)" x2="645" y1="468"/>
-            <line y2="388" fill="none" x1="435" clip-path="url(#clipPath51)" x2="435" y1="468"/>
+        <g fill="rgb(136,136,136)" font-size="10px" stroke-width="1.1" font-family="'Adwaita Sans'" stroke-linecap="butt" stroke="rgb(136,136,136)">
+            <line y2="242" fill="none" x1="640" clip-path="url(#clipPath51)" x2="640" y1="188"/>
+            <line y2="242" fill="none" x1="640" clip-path="url(#clipPath51)" x2="539" y1="242"/>
+            <line y2="296" fill="none" x1="539" clip-path="url(#clipPath51)" x2="539" y1="242"/>
+            <line y2="296" fill="none" x1="536" clip-path="url(#clipPath52)" x2="539" y1="289"/>
+            <line y2="289" fill="none" x1="539" clip-path="url(#clipPath52)" x2="542" y1="296"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="760" x2="760" y1="40" y2="68" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="760" x2="720" y1="68" y2="68" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="720" x2="720" y1="68" y2="96" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="491" x2="491" y1="40" y2="96" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="621" x2="621" y1="40" y2="168" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="621" x2="452" y1="168" y2="168" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="452" x2="452" y1="168" y2="296" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="474" x2="474" y1="40" y2="168" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="474" x2="342" y1="168" y2="168" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="342" x2="342" y1="168" y2="296" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="435" x2="435" y1="468" y2="388" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="645" x2="645" y1="468" y2="188" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="300" x2="300" y1="40" y2="98" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="300" x2="201" y1="98" y2="98" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="225" x2="225" y1="468" y2="188" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="322" x2="322" y1="40" y2="168" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="322" x2="267" y1="168" y2="168" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="267" x2="267" y1="168" y2="296" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="628" x2="628" y1="40" y2="68" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="628" x2="617" y1="68" y2="68" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="617" x2="617" y1="68" y2="96" stroke-dasharray="5,5"/>
+            <line y2="242" fill="none" x1="640" clip-path="url(#clipPath51)" x2="640" y1="188"/>
+            <line y2="242" fill="none" x1="640" clip-path="url(#clipPath51)" x2="539" y1="242"/>
+            <line y2="296" fill="none" x1="539" clip-path="url(#clipPath51)" x2="539" y1="242"/>
+            <line y2="296" fill="none" x1="536" clip-path="url(#clipPath52)" x2="539" y1="289"/>
+            <line y2="289" fill="none" x1="539" clip-path="url(#clipPath52)" x2="542" y1="296"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="300" x2="300" y1="40" y2="98" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="300" x2="201" y1="98" y2="98" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="322" x2="322" y1="40" y2="168" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="322" x2="267" y1="168" y2="168" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="267" x2="267" y1="168" y2="296" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="628" x2="628" y1="40" y2="68" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="628" x2="617" y1="68" y2="68" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="617" x2="617" y1="68" y2="96" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="760" x2="760" y1="40" y2="68" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="760" x2="720" y1="68" y2="68" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="720" x2="720" y1="68" y2="96" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="491" x2="491" y1="40" y2="96" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="621" x2="621" y1="40" y2="168" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="621" x2="452" y1="168" y2="168" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="452" x2="452" y1="168" y2="296" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="474" x2="474" y1="40" y2="168" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="474" x2="342" y1="168" y2="168" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="342" x2="342" y1="168" y2="296" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="225" x2="225" y1="468" y2="188" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="645" x2="645" y1="468" y2="188" stroke-dasharray="5,5"/>
+            <line clip-path="url(#clipPath51)" fill="none" x1="435" x2="435" y1="468" y2="388" stroke-dasharray="5,5"/>
         </g>
     </g>
 </svg>

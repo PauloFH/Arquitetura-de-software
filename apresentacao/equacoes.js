@@ -1,10 +1,10 @@
 // GERADO por gerar-equacoes.py a partir de ../EstacionamentoSystem.sysadl. Nao editar a mao.
 window.MODELO = {
  "contagens": {
-  "reqTotal": 29,
+  "reqTotal": 31,
   "reqFR": 23,
-  "reqNFR": 6,
-  "reqSatisfied": 28,
+  "reqNFR": 8,
+  "reqSatisfied": 30,
   "pacotes": 6,
   "modulos": 5,
   "controladores": 5,
@@ -26,7 +26,7 @@ window.MODELO = {
   "ConsultarSessaoPorPlacaEQ": "consulta->placa == placa",
   "VerificarLiberacaoSaidaEQ": "emergencia == ComandoEmergencia::Ativar || ( passagem == DeteccaoVeiculo::Presenca && sessao->encontrada == true && sessao->statusPagamento == StatusPagamento::PagoDentroTolerancia ) ? cmd == ComandoCancela::Abrir : cmd == ComandoCancela::Fechar",
   "RegistrarSaidaEQ": "saida->placa == placa && ( emergenciaRS == ComandoEmergencia::Ativar || saida->horario <= sessaoRS->limiteSaida )",
-  "AtualizarOcupacaoEQ": "controle->vagasLivres >= 0 && controle->lotado == ( controle->vagasLivres == 0 )",
+  "AtualizarOcupacaoEQ": "controle->vagasLivres >= 0 && controle->lotado == ( controle->vagasLivres == 0 ) && controle->vagasOcupadas + controle->vagasLivres == anterior->vagasOcupadas + anterior->vagasLivres",
   "ConfiguracaoValidaEQ": "configCV->capacidade > 0 && configCV->tarifaPorHora >= 0",
   "ValidarConfiguracaoEQ": "validada == config",
   "GerarEstatisticasEQ": "estatisticas->vagasLivres == ocupacao->vagasLivres && estatisticas->entradasDia == ocupacao->entradasDia && estatisticas->saidasDia == ocupacao->saidasDia && estatisticas->taxaOcupacao == ocupacao->vagasOcupadas / ( ocupacao->vagasOcupadas + ocupacao->vagasLivres )"

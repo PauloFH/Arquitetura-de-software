@@ -89,7 +89,9 @@ def analisar(bruto):
         cab = c[:conf] if conf >= 0 else c
         info = {
             "boundary": bool(m.group(1)),
-            "portas": re.findall(r"(\w+)\s*:\s*(\w+)\s*;", secao(cab, r"\bports", r"\Z")),
+            "portas": re.findall(r"(\w+)\s*:\s*(\w+)\s*(?:\[[^\]]*\])?\s*;", secao(cab, r"\bports", r"\Z")),
+            "pmult": {n: re.sub(r"\s+", "", mu).strip("[]") for n, mu in re.findall(
+                r"(\w+)\s*:\s*\w+\s*(\[[^\]]*\])\s*;", secao(cab, r"\bports", r"\Z"))},
             "inst": [], "conn": [], "deleg": [],
         }
         if conf >= 0:

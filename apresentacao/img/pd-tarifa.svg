@@ -126,10 +126,10 @@
             <text x="922" font-size="10px" y="206" clip-path="url(#clipPath21)" fill="black" stroke="none" xml:space="preserve">:...</text>
         </g>
         <g stroke-linecap="butt" font-size="10px" fill="rgb(136,136,136)" font-family="'Adwaita Sans'" stroke-dasharray="5,5" stroke="rgb(136,136,136)" stroke-width="2.1">
-            <line y2="82" fill="none" x1="30" clip-path="url(#clipPath22)" x2="175" y1="100"/>
-            <line y2="136" fill="none" x1="30" clip-path="url(#clipPath22)" x2="175" y1="206"/>
-            <line y2="250" fill="none" x1="30" clip-path="url(#clipPath22)" x2="315" y1="212"/>
             <line y2="115" fill="none" x1="922" clip-path="url(#clipPath22)" x2="839" y1="194"/>
+            <line y2="136" fill="none" x1="30" clip-path="url(#clipPath22)" x2="175" y1="206"/>
+            <line y2="82" fill="none" x1="30" clip-path="url(#clipPath22)" x2="175" y1="100"/>
+            <line y2="250" fill="none" x1="30" clip-path="url(#clipPath22)" x2="315" y1="212"/>
             <line y2="115" fill="none" x1="922" clip-path="url(#clipPath22)" x2="839" y1="194"/>
             <line y2="136" fill="none" x1="30" clip-path="url(#clipPath22)" x2="175" y1="206"/>
             <line y2="250" fill="none" x1="30" clip-path="url(#clipPath22)" x2="315" y1="212"/>

@@ -30,11 +30,13 @@ Com essas funcionalidades, o Sistema de Controle de Estacionamento configura-se 
   \item \textbf{Segurança (2.3):} QR Code único por sessão e revalidação do pagamento na saída, evitando reutilização de ticket e saída após a tolerância.
   \item \textbf{Usabilidade (2.4):} interface do totem simples e intuitiva.
   \item \textbf{Modularidade (2.5):} módulos com interfaces explícitas, permitindo substituir um módulo ou o banco de dados sem alterar os demais.
+  \item \textbf{Escalabilidade (2.6):} suporte a até 4 entradas, 4 saídas, 6 totens de pagamento e 500 vagas monitoradas sem alterar a arquitetura.
+  \item \textbf{Tolerância a falhas (2.7):} se a liberação automática da saída falhar, o operador abre a cancela pelo comando de emergência; se a leitura do QR Code falhar no totem, a sessão é identificada pela placa.
 \end{itemize}
 
 \subsection{Diagrama de Requisitos e Rastreabilidade}
 
-O Diagrama de Requisitos apresenta os requisitos com suas relações de composição e derivação: ExibirVagasFR deriva de AtualizarVagasFR, e CobrarExcedenteToleranciaFR deriva de LiberarSaidaFR. Cada requisito foi associado, pela relação \textbf{satisfied by}, ao componente responsável por atendê-lo. Todos os requisitos, inclusive os não funcionais, têm um elemento responsável (com exceção de 2.0, que apenas agrupa os não funcionais), e o requisito de segurança (2.3) também é rastreado até uma restrição da visão comportamental (seção 6).
+O Diagrama de Requisitos apresenta os requisitos com suas relações de composição e derivação: ExibirVagasFR deriva de AtualizarVagasFR, e CobrarExcedenteToleranciaFR deriva de LiberarSaidaFR. Cada requisito foi associado, pela relação \textbf{satisfied by}, ao componente responsável por atendê-lo. O modelo tem 31 requisitos (23 funcionais e 8 não funcionais, contando o agrupador 2.0). Todos, inclusive os não funcionais, têm um elemento responsável pela relação \textit{satisfied by}, com exceção de 2.0, que apenas agrupa os não funcionais. Os requisitos de segurança (2.3) e de tolerância a falhas (2.7) também são rastreados até restrições da visão comportamental (seção 6).
 
 % diagrama largo: pagina em paisagem para ficar legivel
 \begin{landscape}
@@ -47,3 +49,5 @@ O Diagrama de Requisitos apresenta os requisitos com suas relações de composi�
 \end{landscape}
 
 \input{secoes/tab-rastreabilidade}
+
+\medskip\noindent\textbf{Evolução em relação à entrega anterior.} Os requisitos 1.2 e 2.1 a 2.4, que não tinham elemento responsável, passaram a ter \textit{satisfied by}. Foram acrescentados os requisitos não funcionais 2.6 (escalabilidade) e 2.7 (tolerância a falhas), também rastreados. Com isso, apenas o agrupador 2.0 permanece sem elemento responsável.

@@ -63,7 +63,7 @@ A emergência é um pino da atividade de saída, lido por \id{VerificarLiberacao
 
 \subsection{Vagas}
 
-A atividade \id{VagasAC} tem uma única ação, \id{AtualizarOcupacaoAN}, que combina a detecção de vaga com as entradas e saídas informadas pelos módulos e produz o \id{ControleVagas}. A restrição \id{AtualizarOcupacaoEQ} exige vagas livres não negativas e lotação somente quando não há vaga livre.
+A atividade \id{VagasAC} tem uma única ação, \id{AtualizarOcupacaoAN}, que combina a detecção de vaga com as entradas e saídas informadas pelos módulos e produz o \id{ControleVagas}. Contar vagas exige lembrar a contagem anterior, e por isso a atividade tem um \textit{datastore}, \id{ocupacaoAtual}, do tipo \id{ControleVagas}. A ação lê a ocupação anterior do datastore, pelo pino \id{anterior}, e grava nele a nova ocupação que produz. A restrição \id{AtualizarOcupacaoEQ} exige vagas livres não negativas, lotação somente quando não há vaga livre e conservação da capacidade: a soma de vagas ocupadas e livres na nova ocupação é igual à da ocupação anterior. O modelo não calcula a contagem em si (quais vagas mudaram de estado), apenas restringe o resultado.
 
 \begin{figure}[H]
   \caption{Diagrama de atividade VagasAC}
@@ -137,3 +137,5 @@ A cancela de saída abre com a emergência ativa ou com veículo presente, sess�
 \end{figure}
 
 A saída só é registrada com horário até o \id{limiteSaida}, salvo emergência.
+
+\medskip\noindent\textbf{Evolução em relação à entrega anterior.} A visão comportamental é nova nesta entrega: as cinco atividades, suas ações, as 16 restrições e a alocação das atividades aos controladores. Nesta versão, \id{VagasAC} ganhou o datastore \id{ocupacaoAtual}, e \id{AtualizarOcupacaoAN} passou a receber o pino \id{anterior}, com a equação de conservação da capacidade em \id{AtualizarOcupacaoEQ}.

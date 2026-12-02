@@ -108,9 +108,9 @@
             <text x="902" font-size="10px" y="156" clip-path="url(#clipPath17)" fill="black" stroke="none" xml:space="preserve">:...</text>
         </g>
         <g stroke-linecap="butt" font-size="10px" fill="rgb(136,136,136)" font-family="'Adwaita Sans'" stroke-dasharray="5,5" stroke="rgb(136,136,136)" stroke-width="2.1">
-            <line y2="162" fill="none" x1="30" clip-path="url(#clipPath18)" x2="195" y1="180"/>
             <line y2="128" fill="none" x1="902" clip-path="url(#clipPath18)" x2="809" y1="151"/>
             <line y2="92" fill="none" x1="30" clip-path="url(#clipPath18)" x2="195" y1="110"/>
+            <line y2="162" fill="none" x1="30" clip-path="url(#clipPath18)" x2="195" y1="180"/>
             <line y2="128" fill="none" x1="902" clip-path="url(#clipPath18)" x2="809" y1="151"/>
             <line y2="92" fill="none" x1="30" clip-path="url(#clipPath18)" x2="195" y1="110"/>
             <line y2="162" fill="none" x1="30" clip-path="url(#clipPath18)" x2="195" y1="180"/>

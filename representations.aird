@@ -20,7 +20,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']"/>
         <target xmi:type="sysadl:ActivityBody" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='SaidaAC']/@body"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_hkZZ8OzWEfG2hbu4vUuf7Q" name="AD VagasAC" repPath="#_hkYL0OzWEfG2hbu4vUuf7Q" changeId="1796054156252">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_hkZZ8OzWEfG2hbu4vUuf7Q" name="AD VagasAC" repPath="#_hkYL0OzWEfG2hbu4vUuf7Q" changeId="1796174236659">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']"/>
         <target xmi:type="sysadl:ActivityBody" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body"/>
       </ownedRepresentationDescriptors>
@@ -56,7 +56,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']"/>
         <target xmi:type="sysadl:ActionDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='RegistrarSaidaAN']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_PN9_wOzXEfG2hbu4vUuf7Q" name="PD AtualizarOcupacaoAN" repPath="#_PN9YsOzXEfG2hbu4vUuf7Q" changeId="1796054463498">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_PN9_wOzXEfG2hbu4vUuf7Q" name="PD AtualizarOcupacaoAN" repPath="#_PN9YsOzXEfG2hbu4vUuf7Q" changeId="1796174004738">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']"/>
         <target xmi:type="sysadl:ActionDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='AtualizarOcupacaoAN']"/>
       </ownedRepresentationDescriptors>
@@ -86,7 +86,7 @@
     </ownedViews>
     <ownedViews xmi:type="viewpoint:DView" uid="_08TLgLdcEfGHRpSFG-6PTA">
       <viewpoint xmi:type="description:Viewpoint" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']"/>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_08VnwLdcEfGHRpSFG-6PTA" name="Requirements Diagram" repPath="#_08UZoLdcEfGHRpSFG-6PTA" changeId="1796076767736">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_08VnwLdcEfGHRpSFG-6PTA" name="Requirements Diagram" repPath="#_08UZoLdcEfGHRpSFG-6PTA" changeId="1796173771691">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']"/>
         <target xmi:type="sysadl:Model" href="EstacionamentoSystem.sysadl#/"/>
       </ownedRepresentationDescriptors>
@@ -128,7 +128,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.BDD']"/>
         <target xmi:type="sysadl:Package" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoLogica']"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_hmSsAMETEfGXGMLkfXUE1g" name="Block Definition Diagram (Structural BDD)" repPath="#_hmRd4METEfGXGMLkfXUE1g" changeId="1791249556606">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_hmSsAMETEfGXGMLkfXUE1g" name="Block Definition Diagram (Structural BDD)" repPath="#_hmRd4METEfGXGMLkfXUE1g" changeId="1796173905181">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.BDD']"/>
         <target xmi:type="sysadl:Package" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']"/>
       </ownedRepresentationDescriptors>
@@ -144,7 +144,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.IBD']"/>
         <target xmi:type="sysadl:Configuration" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloAdministracaoCP']/@composite"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_cM49YsEeEfGXGMLkfXUE1g" name="Internal Block Diagram (Structural IBD)" repPath="#_cM49YMEeEfGXGMLkfXUE1g" changeId="1791247370940">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_cM49YsEeEfGXGMLkfXUE1g" name="Internal Block Diagram (Structural IBD)" repPath="#_cM49YMEeEfGXGMLkfXUE1g" changeId="1796173953140">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.IBD']"/>
         <target xmi:type="sysadl:Configuration" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='SistemaEstacionamentoCP']/@composite"/>
       </ownedRepresentationDescriptors>
@@ -156,7 +156,7 @@
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.IBD']"/>
         <target xmi:type="sysadl:Configuration" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloEntradaCP']/@composite"/>
       </ownedRepresentationDescriptors>
-      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_w-K-gsEfEfGXGMLkfXUE1g" name="Internal Block Diagram (Structural IBD)" repPath="#_w-K-gMEfEfGXGMLkfXUE1g" changeId="1791247862152">
+      <ownedRepresentationDescriptors xmi:type="viewpoint:DRepresentationDescriptor" uid="_w-K-gsEfEfGXGMLkfXUE1g" name="Internal Block Diagram (Structural IBD)" repPath="#_w-K-gMEfEfGXGMLkfXUE1g" changeId="1796173939776">
         <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.IBD']"/>
         <target xmi:type="sysadl:Configuration" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloVagasCP']/@composite"/>
       </ownedRepresentationDescriptors>
@@ -854,11 +854,56 @@
               <styles xmi:type="notation:ShapeStyle" xmi:id="_c3JKY-0HEfGzvfmDNix01w" fontName="Adwaita Sans" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Bounds" xmi:id="_c3JKZO0HEfGzvfmDNix01w" x="3035" y="3930" width="186" height="75"/>
             </children>
+            <children xmi:type="notation:Node" xmi:id="_s1bwAO3sEfGvf5IQV4mzlg" type="3007" element="_s1OUou3sEfGvf5IQV4mzlg">
+              <children xmi:type="notation:Node" xmi:id="_s1dlMO3sEfGvf5IQV4mzlg" type="5003">
+                <layoutConstraint xmi:type="notation:Location" xmi:id="_s1dlMe3sEfGvf5IQV4mzlg" y="5"/>
+              </children>
+              <children xmi:type="notation:Node" xmi:id="_s1gBc-3sEfGvf5IQV4mzlg" type="3003" element="_s1OUo-3sEfGvf5IQV4mzlg">
+                <styles xmi:type="notation:ShapeStyle" xmi:id="_s1gBdO3sEfGvf5IQV4mzlg" fontName="Adwaita Sans"/>
+                <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1gBde3sEfGvf5IQV4mzlg"/>
+              </children>
+              <styles xmi:type="notation:ShapeStyle" xmi:id="_s1bwAe3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1bwAu3sEfGvf5IQV4mzlg" x="3145" y="4509" width="181" height="84"/>
+            </children>
+            <children xmi:type="notation:Node" xmi:id="_s1faYO3sEfGvf5IQV4mzlg" type="3009" element="_s016KO3sEfGvf5IQV4mzlg">
+              <children xmi:type="notation:Node" xmi:id="_s1faY-3sEfGvf5IQV4mzlg" type="5004"/>
+              <children xmi:type="notation:Node" xmi:id="_s1faZO3sEfGvf5IQV4mzlg" type="7003">
+                <children xmi:type="notation:Node" xmi:id="_s1gBdu3sEfGvf5IQV4mzlg" type="3010" element="_s03vUO3sEfGvf5IQV4mzlg">
+                  <styles xmi:type="notation:FontStyle" xmi:id="_s1gBd-3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+                  <layoutConstraint xmi:type="notation:Location" xmi:id="_s1gogO3sEfGvf5IQV4mzlg"/>
+                </children>
+                <children xmi:type="notation:Node" xmi:id="_s1goge3sEfGvf5IQV4mzlg" type="3010" element="_s07Zse3sEfGvf5IQV4mzlg">
+                  <styles xmi:type="notation:FontStyle" xmi:id="_s1gogu3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+                  <layoutConstraint xmi:type="notation:Location" xmi:id="_s1gog-3sEfGvf5IQV4mzlg"/>
+                </children>
+                <styles xmi:type="notation:SortingStyle" xmi:id="_s1faZe3sEfGvf5IQV4mzlg"/>
+                <styles xmi:type="notation:FilteringStyle" xmi:id="_s1faZu3sEfGvf5IQV4mzlg"/>
+              </children>
+              <styles xmi:type="notation:ShapeStyle" xmi:id="_s1faYe3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1faYu3sEfGvf5IQV4mzlg" x="1885" y="4034"/>
+            </children>
+            <children xmi:type="notation:Node" xmi:id="_s1faZ-3sEfGvf5IQV4mzlg" type="3009" element="_s03IQe3sEfGvf5IQV4mzlg">
+              <children xmi:type="notation:Node" xmi:id="_s1faau3sEfGvf5IQV4mzlg" type="5004"/>
+              <children xmi:type="notation:Node" xmi:id="_s1gBcO3sEfGvf5IQV4mzlg" type="7003">
+                <children xmi:type="notation:Node" xmi:id="_s1gohO3sEfGvf5IQV4mzlg" type="3010" element="_s0-dAe3sEfGvf5IQV4mzlg">
+                  <styles xmi:type="notation:FontStyle" xmi:id="_s1gohe3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+                  <layoutConstraint xmi:type="notation:Location" xmi:id="_s1gohu3sEfGvf5IQV4mzlg"/>
+                </children>
+                <children xmi:type="notation:Node" xmi:id="_s1goh-3sEfGvf5IQV4mzlg" type="3010" element="_s0_EEO3sEfGvf5IQV4mzlg">
+                  <styles xmi:type="notation:FontStyle" xmi:id="_s1goiO3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+                  <layoutConstraint xmi:type="notation:Location" xmi:id="_s1goie3sEfGvf5IQV4mzlg"/>
+                </children>
+                <styles xmi:type="notation:SortingStyle" xmi:id="_s1gBce3sEfGvf5IQV4mzlg"/>
+                <styles xmi:type="notation:FilteringStyle" xmi:id="_s1gBcu3sEfGvf5IQV4mzlg"/>
+              </children>
+              <styles xmi:type="notation:ShapeStyle" xmi:id="_s1faaO3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1faae3sEfGvf5IQV4mzlg" x="1715" y="4204"/>
+            </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_09zAUbdcEfGHRpSFG-6PTA"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_09zAUrdcEfGHRpSFG-6PTA"/>
           </children>
           <styles xmi:type="notation:ShapeStyle" xmi:id="_09vV8bdcEfGHRpSFG-6PTA" fontName="Adwaita Sans" fontHeight="8"/>
-          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_09vV8rdcEfGHRpSFG-6PTA" x="1120" y="40" width="6166" height="4079"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_09vV8rdcEfGHRpSFG-6PTA" x="1120" y="40" width="6166" height="4899"/>
         </children>
         <styles xmi:type="notation:DiagramStyle" xmi:id="_08exsrdcEfGHRpSFG-6PTA"/>
         <edges xmi:type="notation:Edge" xmi:id="_GiwPYLdeEfGHRpSFG-6PTA" type="4001" element="_GiS8YLdeEfGHRpSFG-6PTA" source="_Gil3cLdeEfGHRpSFG-6PTA" target="_Gil3abdeEfGHRpSFG-6PTA">
@@ -1837,6 +1882,118 @@
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_c3hk9-0HEfGzvfmDNix01w" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_c3hk-O0HEfGzvfmDNix01w" id="(0.5,0.5)"/>
         </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_s1idsO3sEfGvf5IQV4mzlg" type="4001" element="_s1VpmO3sEfGvf5IQV4mzlg" source="_GinsirdeEfGHRpSFG-6PTA" target="_s1faYO3sEfGvf5IQV4mzlg">
+          <children xmi:type="notation:Node" xmi:id="_s1idtO3sEfGvf5IQV4mzlg" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1idte3sEfGvf5IQV4mzlg" x="-10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1jEwO3sEfGvf5IQV4mzlg" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1jEwe3sEfGvf5IQV4mzlg" x="10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1jEwu3sEfGvf5IQV4mzlg" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1jEw-3sEfGvf5IQV4mzlg" x="10" y="-1"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_s1idse3sEfGvf5IQV4mzlg"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_s1idsu3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_s1ids-3sEfGvf5IQV4mzlg" points="[201, 35, -1697, -295]$[1702, 296, -196, -34]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1lhAO3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1lhAe3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+        </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_s1lhAu3sEfGvf5IQV4mzlg" type="4001" element="_s1WQcu3sEfGvf5IQV4mzlg" source="_GinsirdeEfGHRpSFG-6PTA" target="_s1faZ-3sEfGvf5IQV4mzlg">
+          <children xmi:type="notation:Node" xmi:id="_s1mIE-3sEfGvf5IQV4mzlg" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mIFO3sEfGvf5IQV4mzlg" x="-10" y="-3"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1mIFe3sEfGvf5IQV4mzlg" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mIFu3sEfGvf5IQV4mzlg" x="10" y="3"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1mIF-3sEfGvf5IQV4mzlg" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mIGO3sEfGvf5IQV4mzlg" x="10" y="3"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_s1mIEO3sEfGvf5IQV4mzlg"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_s1mIEe3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_s1mIEu3sEfGvf5IQV4mzlg" points="[134, 35, -1787, -465]$[1790, 466, -131, -34]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1mIGe3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1mIGu3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+        </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_s1mIG-3sEfGvf5IQV4mzlg" type="4001" element="_s1XesO3sEfGvf5IQV4mzlg" source="_s1faYO3sEfGvf5IQV4mzlg" target="_WewwMMEOEfGXGMLkfXUE1g">
+          <children xmi:type="notation:Node" xmi:id="_s1mIH-3sEfGvf5IQV4mzlg" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mIIO3sEfGvf5IQV4mzlg" x="8" y="-9"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1mIIe3sEfGvf5IQV4mzlg" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mIIu3sEfGvf5IQV4mzlg" x="-8" y="5"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1mII-3sEfGvf5IQV4mzlg" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mIJO3sEfGvf5IQV4mzlg" x="-9" y="6"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_s1mIHO3sEfGvf5IQV4mzlg"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_s1mIHe3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_s1mIHu3sEfGvf5IQV4mzlg" points="[41, -34, -3489, 2887]$[3471, -2873, -59, 48]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1mvIO3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1mvIe3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+        </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_s1mvIu3sEfGvf5IQV4mzlg" type="4001" element="_s1Xete3sEfGvf5IQV4mzlg" source="_s1faYO3sEfGvf5IQV4mzlg" target="_WezzhcEOEfGXGMLkfXUE1g">
+          <children xmi:type="notation:Node" xmi:id="_s1mvJu3sEfGvf5IQV4mzlg" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mvJ-3sEfGvf5IQV4mzlg" x="7" y="-7"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1mvKO3sEfGvf5IQV4mzlg" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mvKe3sEfGvf5IQV4mzlg" x="-9" y="6"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1mvKu3sEfGvf5IQV4mzlg" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mvK-3sEfGvf5IQV4mzlg" x="-7" y="6"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_s1mvI-3sEfGvf5IQV4mzlg"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_s1mvJO3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_s1mvJe3sEfGvf5IQV4mzlg" points="[122, -34, -3291, 917]$[3330, -928, -83, 23]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1mvLO3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1mvLe3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+        </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_s1mvLu3sEfGvf5IQV4mzlg" type="4001" element="_s1Xeuu3sEfGvf5IQV4mzlg" source="_s1faZ-3sEfGvf5IQV4mzlg" target="_UTe5h8EQEfGXGMLkfXUE1g">
+          <children xmi:type="notation:Node" xmi:id="_s1mvMu3sEfGvf5IQV4mzlg" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mvM-3sEfGvf5IQV4mzlg" x="8" y="-6"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1mvNO3sEfGvf5IQV4mzlg" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mvNe3sEfGvf5IQV4mzlg" x="-11" y="5"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1mvNu3sEfGvf5IQV4mzlg" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mvN-3sEfGvf5IQV4mzlg" x="-9" y="5"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_s1mvL-3sEfGvf5IQV4mzlg"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_s1mvMO3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_s1mvMe3sEfGvf5IQV4mzlg" points="[33, -34, -3485, 3500]$[3468, -3484, -50, 50]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1mvOO3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1mvOe3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+        </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_s1mvOu3sEfGvf5IQV4mzlg" type="4001" element="_s1YFoO3sEfGvf5IQV4mzlg" source="_s1faZ-3sEfGvf5IQV4mzlg" target="_c3JKYu0HEfGzvfmDNix01w">
+          <children xmi:type="notation:Node" xmi:id="_s1mvPu3sEfGvf5IQV4mzlg" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1mvP-3sEfGvf5IQV4mzlg" x="11"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1nWMO3sEfGvf5IQV4mzlg" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1nWMe3sEfGvf5IQV4mzlg" x="-10" y="-1"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1nWMu3sEfGvf5IQV4mzlg" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1nWM-3sEfGvf5IQV4mzlg" x="-11" y="-1"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_s1mvO-3sEfGvf5IQV4mzlg"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_s1mvPO3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_s1mvPe3sEfGvf5IQV4mzlg" points="[111, -34, -779, 237]$[797, -243, -93, 28]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1nWNO3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1nWNe3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+        </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_s1nWNu3sEfGvf5IQV4mzlg" type="4001" element="_s1YFpe3sEfGvf5IQV4mzlg" source="_s1faZ-3sEfGvf5IQV4mzlg" target="_s1bwAO3sEfGvf5IQV4mzlg">
+          <children xmi:type="notation:Node" xmi:id="_s1nWOu3sEfGvf5IQV4mzlg" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1nWO-3sEfGvf5IQV4mzlg" x="7" y="-1"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1nWPO3sEfGvf5IQV4mzlg" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1nWPe3sEfGvf5IQV4mzlg" x="-16"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_s1nWPu3sEfGvf5IQV4mzlg" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_s1nWP-3sEfGvf5IQV4mzlg" x="-13"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_s1nWN-3sEfGvf5IQV4mzlg"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_s1nWOO3sEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_s1nWOe3sEfGvf5IQV4mzlg" points="[112, 35, -810, -251]$[907, 281, -15, -5]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1nWQO3sEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_s1nWQe3sEfGvf5IQV4mzlg" id="(0.08287292817679558,0.17857142857142858)"/>
+        </edges>
       </data>
     </ownedAnnotationEntries>
     <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_09pPULdcEfGHRpSFG-6PTA" source="DANNOTATION_CUSTOMIZATION_KEY">
@@ -2401,7 +2558,7 @@
           <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']/@subNodeMappings[name='SysADL.Req.Text']"/>
         </ownedElements>
       </ownedDiagramElements>
-      <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_Gh8-IbdeEfGHRpSFG-6PTA" name="&lt;&lt;requirement>>&#xA;QualidadeNFR" tooltipText="" outgoingEdges="_GiXN6LdeEfGHRpSFG-6PTA _GiXN7bdeEfGHRpSFG-6PTA _GiXN8rdeEfGHRpSFG-6PTA _GiXN97deEfGHRpSFG-6PTA _WeRoDMEOEfGXGMLkfXUE1g">
+      <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_Gh8-IbdeEfGHRpSFG-6PTA" name="&lt;&lt;requirement>>&#xA;QualidadeNFR" tooltipText="" outgoingEdges="_GiXN6LdeEfGHRpSFG-6PTA _GiXN7bdeEfGHRpSFG-6PTA _GiXN8rdeEfGHRpSFG-6PTA _GiXN97deEfGHRpSFG-6PTA _WeRoDMEOEfGXGMLkfXUE1g _s1VpmO3sEfGvf5IQV4mzlg _s1WQcu3sEfGvf5IQV4mzlg">
         <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.0"/>
         <semanticElements xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.0"/>
         <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_Gh8-IrdeEfGHRpSFG-6PTA" showIcon="false" borderSize="1" borderSizeComputationExpression="1">
@@ -2545,7 +2702,7 @@
           <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']/@subNodeMappings[name='SysADL.Req.Text']"/>
         </ownedElements>
       </ownedDiagramElements>
-      <ownedDiagramElements xmi:type="diagram:DNode" uid="_WeGo4MEOEfGXGMLkfXUE1g" name="&lt;&lt;Component>>&#xA;SistemaEstacionamentoCP" tooltipText="" incomingEdges="_WeWghcEOEfGXGMLkfXUE1g _9K26oMEbEfGXGMLkfXUE1g _c17pee0HEfGzvfmDNix01w" width="3" height="3" resizeKind="NSEW">
+      <ownedDiagramElements xmi:type="diagram:DNode" uid="_WeGo4MEOEfGXGMLkfXUE1g" name="&lt;&lt;Component>>&#xA;SistemaEstacionamentoCP" tooltipText="" incomingEdges="_WeWghcEOEfGXGMLkfXUE1g _9K26oMEbEfGXGMLkfXUE1g _c17pee0HEfGzvfmDNix01w _s1XesO3sEfGvf5IQV4mzlg" width="3" height="3" resizeKind="NSEW">
         <target xmi:type="sysadl:ComponentDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='SistemaEstacionamentoCP']"/>
         <semanticElements xmi:type="sysadl:ComponentDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='SistemaEstacionamentoCP']"/>
         <ownedStyle xmi:type="diagram:Square" uid="_WeHP8MEOEfGXGMLkfXUE1g" showIcon="false" labelPosition="node" color="126,177,254">
@@ -2585,7 +2742,7 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subNodeMappings[name='SysADL.Req.Imports.Element']"/>
       </ownedDiagramElements>
-      <ownedDiagramElements xmi:type="diagram:DNode" uid="_UTVvkMEQEfGXGMLkfXUE1g" name="&lt;&lt;Component>>&#xA;ControladorSaidaCP" tooltipText="" incomingEdges="_UTb2T8EQEfGXGMLkfXUE1g _UTb2VMEQEfGXGMLkfXUE1g _c18Qie0HEfGzvfmDNix01w _c183lO0HEfGzvfmDNix01w" width="3" height="3" resizeKind="NSEW">
+      <ownedDiagramElements xmi:type="diagram:DNode" uid="_UTVvkMEQEfGXGMLkfXUE1g" name="&lt;&lt;Component>>&#xA;ControladorSaidaCP" tooltipText="" incomingEdges="_UTb2T8EQEfGXGMLkfXUE1g _UTb2VMEQEfGXGMLkfXUE1g _c18Qie0HEfGzvfmDNix01w _c183lO0HEfGzvfmDNix01w _s1Xeuu3sEfGvf5IQV4mzlg" width="3" height="3" resizeKind="NSEW">
         <target xmi:type="sysadl:ComponentDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComponents']/@definitions[name='ControladorSaidaCP']"/>
         <semanticElements xmi:type="sysadl:ComponentDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComponents']/@definitions[name='ControladorSaidaCP']"/>
         <ownedStyle xmi:type="diagram:Square" uid="_UTVvkcEQEfGXGMLkfXUE1g" showIcon="false" labelPosition="node" color="126,177,254">
@@ -2641,7 +2798,7 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subNodeMappings[name='SysADL.Req.Imports.Element']"/>
       </ownedDiagramElements>
-      <ownedDiagramElements xmi:type="diagram:DNode" uid="_WeK6UsEOEfGXGMLkfXUE1g" name="&lt;&lt;Component>>&#xA;ModuloVagasCP" tooltipText="" incomingEdges="_WeY8xMEOEfGXGMLkfXUE1g" width="3" height="3" resizeKind="NSEW">
+      <ownedDiagramElements xmi:type="diagram:DNode" uid="_WeK6UsEOEfGXGMLkfXUE1g" name="&lt;&lt;Component>>&#xA;ModuloVagasCP" tooltipText="" incomingEdges="_WeY8xMEOEfGXGMLkfXUE1g _s1Xete3sEfGvf5IQV4mzlg" width="3" height="3" resizeKind="NSEW">
         <target xmi:type="sysadl:ComponentDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloVagasCP']"/>
         <semanticElements xmi:type="sysadl:ComponentDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloVagasCP']"/>
         <ownedStyle xmi:type="diagram:Square" uid="_WeK6U8EOEfGXGMLkfXUE1g" showIcon="false" labelPosition="node" color="126,177,254">
@@ -2673,13 +2830,69 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subNodeMappings[name='SysADL.Req.Imports.Element']"/>
       </ownedDiagramElements>
-      <ownedDiagramElements xmi:type="diagram:DNode" uid="_c1p8qO0HEfGzvfmDNix01w" name="&lt;&lt;Constraint>>&#xA;VerificarLiberacaoSaidaEQ" tooltipText="" incomingEdges="_c183me0HEfGzvfmDNix01w" width="3" height="3" resizeKind="NSEW">
+      <ownedDiagramElements xmi:type="diagram:DNode" uid="_c1p8qO0HEfGzvfmDNix01w" name="&lt;&lt;Constraint>>&#xA;VerificarLiberacaoSaidaEQ" tooltipText="" incomingEdges="_c183me0HEfGzvfmDNix01w _s1YFoO3sEfGvf5IQV4mzlg" width="3" height="3" resizeKind="NSEW">
         <target xmi:type="sysadl:ConstraintDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VerificarLiberacaoSaidaEQ']"/>
         <semanticElements xmi:type="sysadl:ConstraintDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VerificarLiberacaoSaidaEQ']"/>
         <ownedStyle xmi:type="diagram:Square" uid="_c1xRYO0HEfGzvfmDNix01w" showIcon="false" labelPosition="node" color="126,177,254">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subNodeMappings[name='SysADL.Req.Imports.Element']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subNodeMappings[name='SysADL.Req.Imports.Element']"/>
+      </ownedDiagramElements>
+      <ownedDiagramElements xmi:type="diagram:DNode" uid="_s1OUou3sEfGvf5IQV4mzlg" name="&lt;&lt;Constraint>>&#xA;MontarConsultaSessaoEQ" incomingEdges="_s1YFpe3sEfGvf5IQV4mzlg" width="3" height="3" resizeKind="NSEW">
+        <target xmi:type="sysadl:ConstraintDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='MontarConsultaSessaoEQ']"/>
+        <semanticElements xmi:type="sysadl:ConstraintDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='MontarConsultaSessaoEQ']"/>
+        <ownedStyle xmi:type="diagram:Square" uid="_s1OUo-3sEfGvf5IQV4mzlg" showIcon="false" labelPosition="node" color="126,177,254">
+          <description xmi:type="style:SquareDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subNodeMappings[name='SysADL.Req.Imports.Element']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subNodeMappings[name='SysADL.Req.Imports.Element']"/>
+      </ownedDiagramElements>
+      <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_s016KO3sEfGvf5IQV4mzlg" name="&lt;&lt;requirement>>&#xA;EscalabilidadeNFR" outgoingEdges="_s1XesO3sEfGvf5IQV4mzlg _s1Xete3sEfGvf5IQV4mzlg" incomingEdges="_s1VpmO3sEfGvf5IQV4mzlg">
+        <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.6"/>
+        <semanticElements xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.6"/>
+        <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_s02hMO3sEfGvf5IQV4mzlg" showIcon="false" borderSize="1" borderSizeComputationExpression="1">
+          <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']"/>
+        <ownedElements xmi:type="diagram:DNodeListElement" uid="_s03vUO3sEfGvf5IQV4mzlg" name="id=2.6">
+          <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.6"/>
+          <semanticElements xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.6"/>
+          <ownedStyle xmi:type="diagram:Dot" uid="_s07ZsO3sEfGvf5IQV4mzlg" showIcon="false" labelPosition="node">
+            <description xmi:type="style:DotDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']/@subNodeMappings[name='SysADL.Red.ID']/@style"/>
+          </ownedStyle>
+          <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']/@subNodeMappings[name='SysADL.Red.ID']"/>
+        </ownedElements>
+        <ownedElements xmi:type="diagram:DNodeListElement" uid="_s07Zse3sEfGvf5IQV4mzlg" name="text=O sistema deve suportar até 4 entradas, 4 saídas, 6 totens de pagamento e 500 vagas monitoradas sem alterar a arquitetura">
+          <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.6"/>
+          <semanticElements xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.6"/>
+          <ownedStyle xmi:type="diagram:Dot" uid="_s0-dAO3sEfGvf5IQV4mzlg" showIcon="false" labelPosition="node">
+            <description xmi:type="style:DotDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']/@subNodeMappings[name='SysADL.Req.Text']/@style"/>
+          </ownedStyle>
+          <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']/@subNodeMappings[name='SysADL.Req.Text']"/>
+        </ownedElements>
+      </ownedDiagramElements>
+      <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_s03IQe3sEfGvf5IQV4mzlg" name="&lt;&lt;requirement>>&#xA;ToleranciaFalhasNFR" outgoingEdges="_s1Xeuu3sEfGvf5IQV4mzlg _s1YFoO3sEfGvf5IQV4mzlg _s1YFpe3sEfGvf5IQV4mzlg" incomingEdges="_s1WQcu3sEfGvf5IQV4mzlg">
+        <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.7"/>
+        <semanticElements xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.7"/>
+        <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_s03IQu3sEfGvf5IQV4mzlg" showIcon="false" borderSize="1" borderSizeComputationExpression="1">
+          <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']"/>
+        <ownedElements xmi:type="diagram:DNodeListElement" uid="_s0-dAe3sEfGvf5IQV4mzlg" name="id=2.7">
+          <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.7"/>
+          <semanticElements xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.7"/>
+          <ownedStyle xmi:type="diagram:Dot" uid="_s0-dAu3sEfGvf5IQV4mzlg" showIcon="false" labelPosition="node">
+            <description xmi:type="style:DotDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']/@subNodeMappings[name='SysADL.Red.ID']/@style"/>
+          </ownedStyle>
+          <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']/@subNodeMappings[name='SysADL.Red.ID']"/>
+        </ownedElements>
+        <ownedElements xmi:type="diagram:DNodeListElement" uid="_s0_EEO3sEfGvf5IQV4mzlg" name="text=Se a liberação automática da saída falhar, o operador deve poder abrir a cancela pelo comando de emergência; se a leitura do QR Code falhar no totem, a sessão deve poder ser identificada pela placa">
+          <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.7"/>
+          <semanticElements xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.7"/>
+          <ownedStyle xmi:type="diagram:Dot" uid="_s0_EEe3sEfGvf5IQV4mzlg" showIcon="false" labelPosition="node">
+            <description xmi:type="style:DotDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']/@subNodeMappings[name='SysADL.Req.Text']/@style"/>
+          </ownedStyle>
+          <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@containerMappings[name='SysADL.Req.Self']/@subContainerMappings[name='SysADL.Req.Requirement']/@subNodeMappings[name='SysADL.Req.Text']"/>
+        </ownedElements>
       </ownedDiagramElements>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_GiS8YLdeEfGHRpSFG-6PTA" name="&lt;&lt;derive>>" sourceNode="_Gh7I-rdeEfGHRpSFG-6PTA" targetNode="_Gh7I97deEfGHRpSFG-6PTA">
@@ -3167,6 +3380,62 @@
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_c19eoe0HEfGzvfmDNix01w" sourceArrow="InputArrow" targetArrow="NoDecoration" size="2">
         <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.SatisfiedBy']/@style"/>
         <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_c19eou0HEfGzvfmDNix01w" showIcon="false"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.SatisfiedBy']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_s1VpmO3sEfGvf5IQV4mzlg" sourceNode="_Gh8-IbdeEfGHRpSFG-6PTA" targetNode="_s016KO3sEfGvf5IQV4mzlg">
+      <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.0"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_s1Vpme3sEfGvf5IQV4mzlg" lineStyle="dash" sourceArrow="FillDiamond" targetArrow="InputFillClosedArrow" size="2" strokeColor="0,0,0">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.Composition']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_s1Vpmu3sEfGvf5IQV4mzlg"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.Composition']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_s1WQcu3sEfGvf5IQV4mzlg" sourceNode="_Gh8-IbdeEfGHRpSFG-6PTA" targetNode="_s03IQe3sEfGvf5IQV4mzlg">
+      <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.0"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_s1WQc-3sEfGvf5IQV4mzlg" lineStyle="dash" sourceArrow="FillDiamond" targetArrow="InputFillClosedArrow" size="2" strokeColor="0,0,0">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.Composition']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_s1WQdO3sEfGvf5IQV4mzlg"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.Composition']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_s1XesO3sEfGvf5IQV4mzlg" name="&lt;&lt;satisfies>>" sourceNode="_s016KO3sEfGvf5IQV4mzlg" targetNode="_WeGo4MEOEfGXGMLkfXUE1g">
+      <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.6"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_s1Xese3sEfGvf5IQV4mzlg" sourceArrow="InputArrow" targetArrow="NoDecoration" size="2">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.SatisfiedBy']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_s1Xesu3sEfGvf5IQV4mzlg" showIcon="false"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.SatisfiedBy']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_s1Xete3sEfGvf5IQV4mzlg" name="&lt;&lt;satisfies>>" sourceNode="_s016KO3sEfGvf5IQV4mzlg" targetNode="_WeK6UsEOEfGXGMLkfXUE1g">
+      <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.6"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_s1Xetu3sEfGvf5IQV4mzlg" sourceArrow="InputArrow" targetArrow="NoDecoration" size="2">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.SatisfiedBy']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_s1Xet-3sEfGvf5IQV4mzlg" showIcon="false"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.SatisfiedBy']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_s1Xeuu3sEfGvf5IQV4mzlg" name="&lt;&lt;satisfies>>" sourceNode="_s03IQe3sEfGvf5IQV4mzlg" targetNode="_UTVvkMEQEfGXGMLkfXUE1g">
+      <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.7"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_s1Xeu-3sEfGvf5IQV4mzlg" sourceArrow="InputArrow" targetArrow="NoDecoration" size="2">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.SatisfiedBy']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_s1XevO3sEfGvf5IQV4mzlg" showIcon="false"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.SatisfiedBy']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_s1YFoO3sEfGvf5IQV4mzlg" name="&lt;&lt;satisfies>>" sourceNode="_s03IQe3sEfGvf5IQV4mzlg" targetNode="_c1p8qO0HEfGzvfmDNix01w">
+      <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.7"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_s1YFoe3sEfGvf5IQV4mzlg" sourceArrow="InputArrow" targetArrow="NoDecoration" size="2">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.SatisfiedBy']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_s1YFou3sEfGvf5IQV4mzlg" showIcon="false"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.SatisfiedBy']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_s1YFpe3sEfGvf5IQV4mzlg" name="&lt;&lt;satisfies>>" sourceNode="_s03IQe3sEfGvf5IQV4mzlg" targetNode="_s1OUou3sEfGvf5IQV4mzlg">
+      <target xmi:type="sysadl:Requirement" href="EstacionamentoSystem.sysadl#2.7"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_s1YFpu3sEfGvf5IQV4mzlg" sourceArrow="InputArrow" targetArrow="NoDecoration" size="2">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.SatisfiedBy']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_s1YFp-3sEfGvf5IQV4mzlg" showIcon="false"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Requirements']/@ownedRepresentations[name='SysADL.Requirements.Main']/@defaultLayer/@edgeMappings[name='SysADL.Req.SatisfiedBy']"/>
     </ownedDiagramElements>
@@ -10391,7 +10660,7 @@
       <ownedDiagramElements xmi:type="diagram:DNodeList" uid="_hmdEF8ETEfGXGMLkfXUE1g" name="&lt;&lt;component>>&#xA;ModuloVagasCP" tooltipText="Component ModuloVagasCP" incomingEdges="_hmjKvsETEfGXGMLkfXUE1g">
         <target xmi:type="sysadl:ComponentDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloVagasCP']"/>
         <semanticElements xmi:type="sysadl:ComponentDef" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloVagasCP']"/>
-        <ownedBorderedNodes xmi:type="diagram:DNode" uid="_hmgufcETEfGXGMLkfXUE1g" name="entradasVagas : InformacoesEntradaIPT [1,1] " tooltipText="Port entradasVagas" width="2" height="2" resizeKind="NSEW">
+        <ownedBorderedNodes xmi:type="diagram:DNode" uid="_hmgufcETEfGXGMLkfXUE1g" name="entradasVagas : InformacoesEntradaIPT [1,4] " tooltipText="Port entradasVagas" width="2" height="2" resizeKind="NSEW">
           <target xmi:type="sysadl:PortUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloVagasCP']/@ports[name='entradasVagas']"/>
           <semanticElements xmi:type="sysadl:PortUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloVagasCP']/@ports[name='entradasVagas']"/>
           <ownedStyle xmi:type="diagram:Square" uid="_hmgufsETEfGXGMLkfXUE1g" showIcon="false" labelAlignment="LEFT" width="2" height="2" color="255,255,255">
@@ -10399,7 +10668,7 @@
           </ownedStyle>
           <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.BDD']/@defaultLayer/@containerMappings[name='BDD']/@subContainerMappings[name='BDD.ComponentDef']/@borderedNodeMappings[name='BDD.ComDef.Ports']"/>
         </ownedBorderedNodes>
-        <ownedBorderedNodes xmi:type="diagram:DNode" uid="_hmgugMETEfGXGMLkfXUE1g" name="saidasVagas : InformacoesSaidaIPT [1,1] " tooltipText="Port saidasVagas" width="2" height="2" resizeKind="NSEW">
+        <ownedBorderedNodes xmi:type="diagram:DNode" uid="_hmgugMETEfGXGMLkfXUE1g" name="saidasVagas : InformacoesSaidaIPT [1,4] " tooltipText="Port saidasVagas" width="2" height="2" resizeKind="NSEW">
           <target xmi:type="sysadl:PortUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloVagasCP']/@ports[name='saidasVagas']"/>
           <semanticElements xmi:type="sysadl:PortUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloVagasCP']/@ports[name='saidasVagas']"/>
           <ownedStyle xmi:type="diagram:Square" uid="_hmgugcETEfGXGMLkfXUE1g" showIcon="false" labelAlignment="LEFT" width="2" height="2" color="255,255,255">
@@ -13149,7 +13418,7 @@
         <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.IBD']/@defaultLayer/@containerMappings[name='IBD.Config']/@style"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.IBD']/@defaultLayer/@containerMappings[name='IBD.Config']"/>
-      <ownedDiagramElements xmi:type="diagram:DNode" uid="_cM9O0MEeEfGXGMLkfXUE1g" name="&lt;&lt;component>>&#xA;entrada:ModuloEntradaCP [1..1]" width="15" height="7" resizeKind="NSEW">
+      <ownedDiagramElements xmi:type="diagram:DNode" uid="_cM9O0MEeEfGXGMLkfXUE1g" name="&lt;&lt;component>>&#xA;entrada:ModuloEntradaCP [1..4]" width="15" height="7" resizeKind="NSEW">
         <target xmi:type="sysadl:ComponentUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='SistemaEstacionamentoCP']/@composite/@components[name='entrada']"/>
         <semanticElements xmi:type="sysadl:ComponentUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='SistemaEstacionamentoCP']/@composite/@components[name='entrada']"/>
         <ownedBorderedNodes xmi:type="diagram:DNode" uid="_cM918MEeEfGXGMLkfXUE1g" name="vagasEntrada : ControleVagasIPT" incomingEdges="_cNASIMEeEfGXGMLkfXUE1g" width="2" height="2" resizeKind="NSEW">
@@ -13181,7 +13450,7 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.IBD']/@defaultLayer/@containerMappings[name='IBD.Config']/@subNodeMappings[name='IBD.Component%20']"/>
       </ownedDiagramElements>
-      <ownedDiagramElements xmi:type="diagram:DNode" uid="_cM914cEeEfGXGMLkfXUE1g" name="&lt;&lt;component>>&#xA;saida:ModuloSaidaCP [1..1]" width="15" height="7" resizeKind="NSEW">
+      <ownedDiagramElements xmi:type="diagram:DNode" uid="_cM914cEeEfGXGMLkfXUE1g" name="&lt;&lt;component>>&#xA;saida:ModuloSaidaCP [1..4]" width="15" height="7" resizeKind="NSEW">
         <target xmi:type="sysadl:ComponentUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='SistemaEstacionamentoCP']/@composite/@components[name='saida']"/>
         <semanticElements xmi:type="sysadl:ComponentUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='SistemaEstacionamentoCP']/@composite/@components[name='saida']"/>
         <ownedBorderedNodes xmi:type="diagram:DNode" uid="_cM-c8MEeEfGXGMLkfXUE1g" name="sessaoSaida : ConsultaSessaoO2I" outgoingEdges="_cNA5ScEeEfGXGMLkfXUE1g" width="2" height="2" resizeKind="NSEW">
@@ -13213,7 +13482,7 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.IBD']/@defaultLayer/@containerMappings[name='IBD.Config']/@subNodeMappings[name='IBD.Component%20']"/>
       </ownedDiagramElements>
-      <ownedDiagramElements xmi:type="diagram:DNode" uid="_cM915MEeEfGXGMLkfXUE1g" name="&lt;&lt;component>>&#xA;pagamento:ModuloPagamentoCP [1..1]" width="15" height="7" resizeKind="NSEW">
+      <ownedDiagramElements xmi:type="diagram:DNode" uid="_cM915MEeEfGXGMLkfXUE1g" name="&lt;&lt;component>>&#xA;pagamento:ModuloPagamentoCP [1..6]" width="15" height="7" resizeKind="NSEW">
         <target xmi:type="sysadl:ComponentUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='SistemaEstacionamentoCP']/@composite/@components[name='pagamento']"/>
         <semanticElements xmi:type="sysadl:ComponentUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='SistemaEstacionamentoCP']/@composite/@components[name='pagamento']"/>
         <ownedBorderedNodes xmi:type="diagram:DNode" uid="_cM-c-cEeEfGXGMLkfXUE1g" name="sessaoTotem : ConsultaSessaoO2I" outgoingEdges="_cNA5TsEeEfGXGMLkfXUE1g" width="2" height="2" resizeKind="NSEW">
@@ -14918,7 +15187,7 @@
         <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.IBD']/@defaultLayer/@containerMappings[name='IBD.Config']/@style"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Structural']/@ownedRepresentations[name='SysADL.IBD']/@defaultLayer/@containerMappings[name='IBD.Config']"/>
-      <ownedDiagramElements xmi:type="diagram:DNode" uid="_w-OB2cEfEfGXGMLkfXUE1g" name="&lt;&lt;component>>&#xA;sensorVaga:SensorVagaCP [1..*]" width="15" height="7" resizeKind="NSEW">
+      <ownedDiagramElements xmi:type="diagram:DNode" uid="_w-OB2cEfEfGXGMLkfXUE1g" name="&lt;&lt;component>>&#xA;sensorVaga:SensorVagaCP [1..500]" width="15" height="7" resizeKind="NSEW">
         <target xmi:type="sysadl:ComponentUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloVagasCP']/@composite/@components[name='sensorVaga']"/>
         <semanticElements xmi:type="sysadl:ComponentUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoModulos']/@definitions[name='ModuloVagasCP']/@composite/@components[name='sensorVaga']"/>
         <ownedBorderedNodes xmi:type="diagram:DNode" uid="_w-OB4sEfEfGXGMLkfXUE1g" name="statusVaga : VagaOPT" outgoingEdges="_w-Oo6sEfEfGXGMLkfXUE1g" width="2" height="2" resizeKind="NSEW">
@@ -19568,7 +19837,7 @@
                   <layoutConstraint xmi:type="notation:Bounds" xmi:id="_hkmOTOzWEfG2hbu4vUuf7Q"/>
                 </children>
                 <styles xmi:type="notation:ShapeStyle" xmi:id="_hklAL-zWEfG2hbu4vUuf7Q" fontName="Adwaita Sans" fontHeight="8"/>
-                <layoutConstraint xmi:type="notation:Bounds" xmi:id="_hklAMOzWEfG2hbu4vUuf7Q" x="125" y="85" width="10" height="10"/>
+                <layoutConstraint xmi:type="notation:Bounds" xmi:id="_hklAMOzWEfG2hbu4vUuf7Q" x="180" y="80" width="10" height="10"/>
               </children>
               <children xmi:type="notation:Node" xmi:id="_hklnMuzWEfG2hbu4vUuf7Q" type="3012" element="_hke5gezWEfG2hbu4vUuf7Q">
                 <children xmi:type="notation:Node" xmi:id="_hklnNezWEfG2hbu4vUuf7Q" type="5010">
@@ -19603,8 +19872,30 @@
                 <styles xmi:type="notation:ShapeStyle" xmi:id="_hkmORuzWEfG2hbu4vUuf7Q" fontName="Adwaita Sans" fontHeight="8"/>
                 <layoutConstraint xmi:type="notation:Bounds" xmi:id="_hkmOR-zWEfG2hbu4vUuf7Q" x="180" y="-5" width="10" height="10"/>
               </children>
+              <children xmi:type="notation:Node" xmi:id="_mc_x0u3tEfGvf5IQV4mzlg" type="3012" element="_mc0ysu3tEfGvf5IQV4mzlg">
+                <children xmi:type="notation:Node" xmi:id="_mc_x1e3tEfGvf5IQV4mzlg" type="5010">
+                  <layoutConstraint xmi:type="notation:Location" xmi:id="_mc_x1u3tEfGvf5IQV4mzlg" x="11" y="-2"/>
+                </children>
+                <children xmi:type="notation:Node" xmi:id="_mc_x1-3tEfGvf5IQV4mzlg" type="3003" element="_mc0ys-3tEfGvf5IQV4mzlg">
+                  <styles xmi:type="notation:ShapeStyle" xmi:id="_mc_x2O3tEfGvf5IQV4mzlg" fontName="Adwaita Sans"/>
+                  <layoutConstraint xmi:type="notation:Bounds" xmi:id="_mc_x2e3tEfGvf5IQV4mzlg"/>
+                </children>
+                <styles xmi:type="notation:ShapeStyle" xmi:id="_mc_x0-3tEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+                <layoutConstraint xmi:type="notation:Bounds" xmi:id="_mc_x1O3tEfGvf5IQV4mzlg" x="-2" y="64" width="10" height="10"/>
+              </children>
               <styles xmi:type="notation:ShapeStyle" xmi:id="_hklAKOzWEfG2hbu4vUuf7Q" fontName="Adwaita Sans" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Bounds" xmi:id="_hklAKezWEfG2hbu4vUuf7Q" x="170" y="60" width="260" height="90"/>
+            </children>
+            <children xmi:type="notation:Node" xmi:id="_mc_KwO3tEfGvf5IQV4mzlg" type="3007" element="_mc1Zw-3tEfGvf5IQV4mzlg">
+              <children xmi:type="notation:Node" xmi:id="_mc_x0O3tEfGvf5IQV4mzlg" type="5003">
+                <layoutConstraint xmi:type="notation:Location" xmi:id="_mc_x0e3tEfGvf5IQV4mzlg" y="5"/>
+              </children>
+              <children xmi:type="notation:Node" xmi:id="_mc_x2u3tEfGvf5IQV4mzlg" type="3003" element="_mc3O8O3tEfGvf5IQV4mzlg">
+                <styles xmi:type="notation:ShapeStyle" xmi:id="_mc_x2-3tEfGvf5IQV4mzlg" fontName="Adwaita Sans"/>
+                <layoutConstraint xmi:type="notation:Bounds" xmi:id="_mc_x3O3tEfGvf5IQV4mzlg"/>
+              </children>
+              <styles xmi:type="notation:ShapeStyle" xmi:id="_mc_Kwe3tEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_mc_Kwu3tEfGvf5IQV4mzlg" x="35" y="234" width="126" height="55"/>
             </children>
             <styles xmi:type="notation:SortingStyle" xmi:id="_hkjyAuzWEfG2hbu4vUuf7Q"/>
             <styles xmi:type="notation:FilteringStyle" xmi:id="_hkjyA-zWEfG2hbu4vUuf7Q"/>
@@ -19651,10 +19942,10 @@
               <layoutConstraint xmi:type="notation:Bounds" xmi:id="_hkm1ZOzWEfG2hbu4vUuf7Q"/>
             </children>
             <styles xmi:type="notation:ShapeStyle" xmi:id="_hklAI-zWEfG2hbu4vUuf7Q" fontName="Adwaita Sans" fontHeight="8"/>
-            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_hklAJOzWEfG2hbu4vUuf7Q" x="255" y="231" width="90" height="30"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_hklAJOzWEfG2hbu4vUuf7Q" x="255" y="328" width="90" height="30"/>
           </children>
           <styles xmi:type="notation:ShapeStyle" xmi:id="_hkjK8ezWEfG2hbu4vUuf7Q" fontName="Adwaita Sans" fontHeight="8"/>
-          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_hkjK8uzWEfG2hbu4vUuf7Q" x="20" y="20" width="600" height="246"/>
+          <layoutConstraint xmi:type="notation:Bounds" xmi:id="_hkjK8uzWEfG2hbu4vUuf7Q" x="20" y="20" width="773" height="343"/>
         </children>
         <styles xmi:type="notation:DiagramStyle" xmi:id="_hkaBAuzWEfG2hbu4vUuf7Q"/>
         <edges xmi:type="notation:Edge" xmi:id="_hkncYOzWEfG2hbu4vUuf7Q" type="4001" element="_hkgHoOzWEfG2hbu4vUuf7Q" source="_hkjyBOzWEfG2hbu4vUuf7Q" target="_hklnMuzWEfG2hbu4vUuf7Q">
@@ -19717,9 +20008,41 @@
           </children>
           <styles xmi:type="notation:ConnectorStyle" xmi:id="_hkoDhezWEfG2hbu4vUuf7Q" routing="Rectilinear"/>
           <styles xmi:type="notation:FontStyle" xmi:id="_hkoDhuzWEfG2hbu4vUuf7Q" fontName="Adwaita Sans" fontHeight="8"/>
-          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_hkoDh-zWEfG2hbu4vUuf7Q" points="[0, 0, 0, -70]$[0, 70, 0, 0]"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_hkoDh-zWEfG2hbu4vUuf7Q" points="[60, -15, 0, 182]$[60, -192, 0, 5]"/>
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_hkoqgOzWEfG2hbu4vUuf7Q" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_hkoqgezWEfG2hbu4vUuf7Q" id="(0.5,0.5)"/>
+        </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_mdAY4O3tEfGvf5IQV4mzlg" type="4001" element="_mc5EIO3tEfGvf5IQV4mzlg" source="_mc_KwO3tEfGvf5IQV4mzlg" target="_mc_x0u3tEfGvf5IQV4mzlg">
+          <children xmi:type="notation:Node" xmi:id="_mdAY5O3tEfGvf5IQV4mzlg" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_mdAY5e3tEfGvf5IQV4mzlg" x="51" y="10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_mdAY5u3tEfGvf5IQV4mzlg" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_mdAY5-3tEfGvf5IQV4mzlg" x="86" y="-7"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_mdAY6O3tEfGvf5IQV4mzlg" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_mdAY6e3tEfGvf5IQV4mzlg" x="1" y="6"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_mdAY4e3tEfGvf5IQV4mzlg" routing="Rectilinear"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_mdAY4u3tEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_mdAY4-3tEfGvf5IQV4mzlg" points="[107, -15, -16, 105]$[107, -121, -16, -1]$[118, -121, -5, -1]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_mdAY6u3tEfGvf5IQV4mzlg" id="(0.11904761904761904,0.2727272727272727)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_mdAY6-3tEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+        </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_mdAY7O3tEfGvf5IQV4mzlg" type="4001" element="_mc5EJe3tEfGvf5IQV4mzlg" source="_hklALuzWEfG2hbu4vUuf7Q" target="_mc_KwO3tEfGvf5IQV4mzlg">
+          <children xmi:type="notation:Node" xmi:id="_mdAY8O3tEfGvf5IQV4mzlg" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_mdAY8e3tEfGvf5IQV4mzlg" x="96"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_mdAY8u3tEfGvf5IQV4mzlg" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_mdAY8-3tEfGvf5IQV4mzlg" x="7" y="122"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_mdAY9O3tEfGvf5IQV4mzlg" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_mdAY9e3tEfGvf5IQV4mzlg" x="7" y="-10"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_mdAY7e3tEfGvf5IQV4mzlg" routing="Rectilinear"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_mdAY7u3tEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_mdAY7-3tEfGvf5IQV4mzlg" points="[0, 5, 305, -99]$[0, 64, 305, -40]$[-179, 64, 126, -40]$[-179, 95, 126, -9]$[-194, 95, 111, -9]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_mdAY9u3tEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_mdAY9-3tEfGvf5IQV4mzlg" id="(0.11904761904761904,0.2727272727272727)"/>
         </edges>
       </data>
     </ownedAnnotationEntries>
@@ -19768,7 +20091,7 @@
       <ownedDiagramElements xmi:type="diagram:DNodeContainer" uid="_hkeScOzWEfG2hbu4vUuf7Q" name="&lt;&lt;action>>&#xA;ao : AtualizarOcupacaoAN">
         <target xmi:type="sysadl:ActionUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body/@actions[name='ao']"/>
         <semanticElements xmi:type="sysadl:ActionUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body/@actions[name='ao']"/>
-        <ownedBorderedNodes xmi:type="diagram:DNode" uid="_hkeSc-zWEfG2hbu4vUuf7Q" name=":ControleVagas" incomingEdges="_hkh80OzWEfG2hbu4vUuf7Q" width="1" height="1">
+        <ownedBorderedNodes xmi:type="diagram:DNode" uid="_hkeSc-zWEfG2hbu4vUuf7Q" name=":ControleVagas" outgoingEdges="_mc5EJe3tEfGvf5IQV4mzlg" incomingEdges="_hkh80OzWEfG2hbu4vUuf7Q" width="1" height="1">
           <target xmi:type="sysadl:ActionUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body/@actions[name='ao']"/>
           <semanticElements xmi:type="sysadl:ActionUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body/@actions[name='ao']"/>
           <ownedStyle xmi:type="diagram:Square" uid="_hkeSdOzWEfG2hbu4vUuf7Q" showIcon="false" color="113,171,203">
@@ -19800,10 +20123,26 @@
           </ownedStyle>
           <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']/@defaultLayer/@containerMappings[name='ADNew.Self']/@subContainerMappings[name='ADNew.Actions']/@borderedNodeMappings[name='ADNew.Actions.Input']"/>
         </ownedBorderedNodes>
+        <ownedBorderedNodes xmi:type="diagram:DNode" uid="_mc0ysu3tEfGvf5IQV4mzlg" name="anteriorAO" incomingEdges="_mc5EIO3tEfGvf5IQV4mzlg" width="1" height="1">
+          <target xmi:type="sysadl:Pin" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body/@actions[name='ao']/@pinIn[name='anteriorAO']"/>
+          <semanticElements xmi:type="sysadl:Pin" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body/@actions[name='ao']/@pinIn[name='anteriorAO']"/>
+          <ownedStyle xmi:type="diagram:Square" uid="_mc0ys-3tEfGvf5IQV4mzlg" showIcon="false" color="140,140,232">
+            <description xmi:type="style:SquareDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']/@defaultLayer/@containerMappings[name='ADNew.Self']/@subContainerMappings[name='ADNew.Actions']/@borderedNodeMappings[name='ADNew.Actions.Input']/@style"/>
+          </ownedStyle>
+          <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']/@defaultLayer/@containerMappings[name='ADNew.Self']/@subContainerMappings[name='ADNew.Actions']/@borderedNodeMappings[name='ADNew.Actions.Input']"/>
+        </ownedBorderedNodes>
         <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_hkeScezWEfG2hbu4vUuf7Q" showIcon="false" iconPath="/org.sysadl.viewpoints/icons/Action.gif" borderSize="1" borderSizeComputationExpression="1" backgroundColor="247,220,159" foregroundColor="247,220,159">
           <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']/@defaultLayer/@containerMappings[name='ADNew.Self']/@subContainerMappings[name='ADNew.Actions']/@style"/>
         </ownedStyle>
         <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']/@defaultLayer/@containerMappings[name='ADNew.Self']/@subContainerMappings[name='ADNew.Actions']"/>
+      </ownedDiagramElements>
+      <ownedDiagramElements xmi:type="diagram:DNode" uid="_mc1Zw-3tEfGvf5IQV4mzlg" name="&lt;&lt;datastore>>&#xA;ocupacaoAtual : ControleVagas" outgoingEdges="_mc5EIO3tEfGvf5IQV4mzlg" incomingEdges="_mc5EJe3tEfGvf5IQV4mzlg" width="3" height="3" resizeKind="NSEW">
+        <target xmi:type="sysadl:DataStore" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body/@dataObjects.0"/>
+        <semanticElements xmi:type="sysadl:DataStore" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body/@dataObjects.0"/>
+        <ownedStyle xmi:type="diagram:Square" uid="_mc3O8O3tEfGvf5IQV4mzlg" showIcon="false" iconPath="/org.sysadl.viewpoints/icons/Property.gif" labelPosition="node" color="247,220,159">
+          <description xmi:type="style:SquareDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']/@defaultLayer/@containerMappings[name='ADNew.Self']/@subNodeMappings[name='ADNew.DataStore']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']/@defaultLayer/@containerMappings[name='ADNew.Self']/@subNodeMappings[name='ADNew.DataStore']"/>
       </ownedDiagramElements>
     </ownedDiagramElements>
     <ownedDiagramElements xmi:type="diagram:DEdge" uid="_hkgHoOzWEfG2hbu4vUuf7Q" sourceNode="_hkcdQOzWEfG2hbu4vUuf7Q" targetNode="_hke5gezWEfG2hbu4vUuf7Q">
@@ -19841,6 +20180,24 @@
         <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_hkh80uzWEfG2hbu4vUuf7Q"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']/@defaultLayer/@edgeMappings[name='ADNew.Delegation.Out']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_mc5EIO3tEfGvf5IQV4mzlg" sourceNode="_mc1Zw-3tEfGvf5IQV4mzlg" targetNode="_mc0ysu3tEfGvf5IQV4mzlg">
+      <target xmi:type="sysadl:ActivityFlow" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body/@flows.4"/>
+      <semanticElements xmi:type="sysadl:ActivityFlow" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body/@flows.4"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_mc5EIe3tEfGvf5IQV4mzlg" routingStyle="manhattan">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']/@defaultLayer/@edgeMappings[name='ADNew.Flows']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_mc5EIu3tEfGvf5IQV4mzlg"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']/@defaultLayer/@edgeMappings[name='ADNew.Flows']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_mc5EJe3tEfGvf5IQV4mzlg" sourceNode="_hkeSc-zWEfG2hbu4vUuf7Q" targetNode="_mc1Zw-3tEfGvf5IQV4mzlg">
+      <target xmi:type="sysadl:ActivityFlow" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body/@flows.5"/>
+      <semanticElements xmi:type="sysadl:ActivityFlow" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='VagasAC']/@body/@flows.5"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_mc5EJu3tEfGvf5IQV4mzlg" routingStyle="manhattan">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']/@defaultLayer/@edgeMappings[name='ADNew.Flows']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_mc5EJ-3tEfGvf5IQV4mzlg"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']/@defaultLayer/@edgeMappings[name='ADNew.Flows']"/>
     </ownedDiagramElements>
     <description xmi:type="description_1:DiagramDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='SysADL.AD']"/>
     <filterVariableHistory xmi:type="diagram:FilterVariableHistory" uid="_hkYy4OzWEfG2hbu4vUuf7Q"/>
@@ -22040,6 +22397,17 @@
                 <styles xmi:type="notation:ShapeStyle" xmi:id="_POI-4ezXEfG2hbu4vUuf7Q" fontName="Adwaita Sans"/>
                 <layoutConstraint xmi:type="notation:Bounds" xmi:id="_POI-4uzXEfG2hbu4vUuf7Q"/>
               </children>
+              <children xmi:type="notation:Node" xmi:id="_kpNgAO3tEfGvf5IQV4mzlg" type="3001" element="_kpLDwO3tEfGvf5IQV4mzlg">
+                <children xmi:type="notation:Node" xmi:id="_kpNgA-3tEfGvf5IQV4mzlg" type="5001">
+                  <layoutConstraint xmi:type="notation:Location" xmi:id="_kpNgBO3tEfGvf5IQV4mzlg" x="21" y="3"/>
+                </children>
+                <children xmi:type="notation:Node" xmi:id="_kpNgBe3tEfGvf5IQV4mzlg" type="3003" element="_kpLDwe3tEfGvf5IQV4mzlg">
+                  <styles xmi:type="notation:ShapeStyle" xmi:id="_kpNgBu3tEfGvf5IQV4mzlg" fontName="Adwaita Sans"/>
+                  <layoutConstraint xmi:type="notation:Bounds" xmi:id="_kpNgB-3tEfGvf5IQV4mzlg"/>
+                </children>
+                <styles xmi:type="notation:ShapeStyle" xmi:id="_kpNgAe3tEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+                <layoutConstraint xmi:type="notation:Bounds" xmi:id="_kpNgAu3tEfGvf5IQV4mzlg" x="-12" y="36" width="20" height="20"/>
+              </children>
               <styles xmi:type="notation:ShapeStyle" xmi:id="_POGipuzXEfG2hbu4vUuf7Q" fontName="Adwaita Sans" fontHeight="8"/>
               <layoutConstraint xmi:type="notation:Bounds" xmi:id="_POGip-zXEfG2hbu4vUuf7Q" x="160" y="40" width="570" height="150"/>
             </children>
@@ -22089,6 +22457,17 @@
             </children>
             <styles xmi:type="notation:ShapeStyle" xmi:id="_POGioezXEfG2hbu4vUuf7Q" fontName="Adwaita Sans" fontHeight="8"/>
             <layoutConstraint xmi:type="notation:Bounds" xmi:id="_POGiouzXEfG2hbu4vUuf7Q" x="840" y="138" width="20" height="20"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_kpMR4O3tEfGvf5IQV4mzlg" type="3012" element="_kouX0u3tEfGvf5IQV4mzlg">
+            <children xmi:type="notation:Node" xmi:id="_kpMR4-3tEfGvf5IQV4mzlg" type="5010">
+              <layoutConstraint xmi:type="notation:Location" xmi:id="_kpMR5O3tEfGvf5IQV4mzlg" x="21" y="3"/>
+            </children>
+            <children xmi:type="notation:Node" xmi:id="_kpOHEO3tEfGvf5IQV4mzlg" type="3003" element="_kouX0-3tEfGvf5IQV4mzlg">
+              <styles xmi:type="notation:ShapeStyle" xmi:id="_kpOHEe3tEfGvf5IQV4mzlg" fontName="Adwaita Sans"/>
+              <layoutConstraint xmi:type="notation:Bounds" xmi:id="_kpOHEu3tEfGvf5IQV4mzlg"/>
+            </children>
+            <styles xmi:type="notation:ShapeStyle" xmi:id="_kpMR4e3tEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_kpMR4u3tEfGvf5IQV4mzlg" x="-12" width="20" height="20"/>
           </children>
           <styles xmi:type="notation:ShapeStyle" xmi:id="_POEGYezXEfG2hbu4vUuf7Q" fontName="Adwaita Sans" fontHeight="8"/>
           <layoutConstraint xmi:type="notation:Bounds" xmi:id="_POEGYuzXEfG2hbu4vUuf7Q" x="20" y="20" width="850" height="270"/>
@@ -22158,6 +22537,22 @@
           <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_POK0IuzXEfG2hbu4vUuf7Q" id="(0.5,0.5)"/>
           <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_POK0I-zXEfG2hbu4vUuf7Q" id="(0.5,0.5)"/>
         </edges>
+        <edges xmi:type="notation:Edge" xmi:id="_kpOHE-3tEfGvf5IQV4mzlg" type="4001" element="_kpLq4O3tEfGvf5IQV4mzlg" source="_kpMR4O3tEfGvf5IQV4mzlg" target="_kpNgAO3tEfGvf5IQV4mzlg">
+          <children xmi:type="notation:Node" xmi:id="_kpOHF-3tEfGvf5IQV4mzlg" type="6001">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_kpOHGO3tEfGvf5IQV4mzlg" y="-10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_kpOHGe3tEfGvf5IQV4mzlg" type="6002">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_kpOHGu3tEfGvf5IQV4mzlg" y="10"/>
+          </children>
+          <children xmi:type="notation:Node" xmi:id="_kpOHG-3tEfGvf5IQV4mzlg" type="6003">
+            <layoutConstraint xmi:type="notation:Bounds" xmi:id="_kpOHHO3tEfGvf5IQV4mzlg" y="10"/>
+          </children>
+          <styles xmi:type="notation:ConnectorStyle" xmi:id="_kpOHFO3tEfGvf5IQV4mzlg"/>
+          <styles xmi:type="notation:FontStyle" xmi:id="_kpOHFe3tEfGvf5IQV4mzlg" fontName="Adwaita Sans" fontHeight="8"/>
+          <bendpoints xmi:type="notation:RelativeBendpoints" xmi:id="_kpOHFu3tEfGvf5IQV4mzlg" points="[10, 4, -150, -72]$[150, 71, -10, -5]"/>
+          <sourceAnchor xmi:type="notation:IdentityAnchor" xmi:id="_kpOHHe3tEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+          <targetAnchor xmi:type="notation:IdentityAnchor" xmi:id="_kpOHHu3tEfGvf5IQV4mzlg" id="(0.5,0.5)"/>
+        </edges>
       </data>
     </ownedAnnotationEntries>
     <ownedAnnotationEntries xmi:type="description:AnnotationEntry" uid="_PODfUuzXEfG2hbu4vUuf7Q" source="DANNOTATION_CUSTOMIZATION_KEY">
@@ -22198,11 +22593,19 @@
         </ownedStyle>
         <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@containerMappings[name='Parametric.Activity.Self']/@borderedNodeMappings[name='Parametric.ParamOut.Action']"/>
       </ownedBorderedNodes>
+      <ownedBorderedNodes xmi:type="diagram:DNode" uid="_kouX0u3tEfGvf5IQV4mzlg" name="anterior" outgoingEdges="_kpLq4O3tEfGvf5IQV4mzlg" width="2" height="2">
+        <target xmi:type="sysadl:Pin" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='AtualizarOcupacaoAN']/@inParameters[name='anterior']"/>
+        <semanticElements xmi:type="sysadl:Pin" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='AtualizarOcupacaoAN']/@inParameters[name='anterior']"/>
+        <ownedStyle xmi:type="diagram:Square" uid="_kouX0-3tEfGvf5IQV4mzlg" showIcon="false" labelAlignment="LEFT" color="140,140,232">
+          <description xmi:type="style:SquareDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@containerMappings[name='Parametric.Activity.Self']/@borderedNodeMappings[name='Parametric.ParamIn']/@style"/>
+        </ownedStyle>
+        <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@containerMappings[name='Parametric.Activity.Self']/@borderedNodeMappings[name='Parametric.ParamIn']"/>
+      </ownedBorderedNodes>
       <ownedStyle xmi:type="diagram:FlatContainerStyle" uid="_PN_08OzXEfG2hbu4vUuf7Q" showIcon="false" labelAlignment="LEFT" borderSize="1" borderSizeComputationExpression="1" foregroundColor="255,255,255">
         <description xmi:type="style:FlatContainerStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@containerMappings[name='Parametric.Activity.Self']/@style"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:ContainerMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@containerMappings[name='Parametric.Activity.Self']"/>
-      <ownedDiagramElements xmi:type="diagram:DNode" uid="_POBDEuzXEfG2hbu4vUuf7Q" name="&lt;&lt;Constraint>>&#xA;:AtualizarOcupacaoEQ&#xA;controle->vagasLivres >= 0 &amp;&amp; controle->lotado == ( controle->vagasLivres == 0 )" width="12" height="7" resizeKind="NSEW">
+      <ownedDiagramElements xmi:type="diagram:DNode" uid="_POBDEuzXEfG2hbu4vUuf7Q" name="&lt;&lt;Constraint>>&#xA;:AtualizarOcupacaoEQ&#xA;controle->vagasLivres >= 0 &amp;&amp; controle->lotado == ( controle->vagasLivres == 0 ) &amp;&amp; controle->vagasOcupadas + controle->vagasLivres == anterior->vagasOcupadas + anterior->vagasLivres" width="12" height="7" resizeKind="NSEW">
         <target xmi:type="sysadl:ConstraintUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='AtualizarOcupacaoAN']/@constraints.0"/>
         <semanticElements xmi:type="sysadl:ConstraintUse" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='AtualizarOcupacaoAN']/@constraints.0"/>
         <ownedBorderedNodes xmi:type="diagram:DNode" uid="_POBqIezXEfG2hbu4vUuf7Q" name="vaga" incomingEdges="_POC4ROzXEfG2hbu4vUuf7Q" width="2" height="2">
@@ -22236,6 +22639,14 @@
             <description xmi:type="style:SquareDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@containerMappings[name='Parametric.Activity.Self']/@subNodeMappings[name='Parametric.Activity.Constraints']/@borderedNodeMappings[name='Parametric.Activity.Constraints.ParamOut']/@style"/>
           </ownedStyle>
           <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@containerMappings[name='Parametric.Activity.Self']/@subNodeMappings[name='Parametric.Activity.Constraints']/@borderedNodeMappings[name='Parametric.Activity.Constraints.ParamOut']"/>
+        </ownedBorderedNodes>
+        <ownedBorderedNodes xmi:type="diagram:DNode" uid="_kpLDwO3tEfGvf5IQV4mzlg" name="anterior" incomingEdges="_kpLq4O3tEfGvf5IQV4mzlg" width="2" height="2">
+          <target xmi:type="sysadl:Pin" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='AtualizarOcupacaoEQ']/@inParameters[name='anterior']"/>
+          <semanticElements xmi:type="sysadl:Pin" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='AtualizarOcupacaoEQ']/@inParameters[name='anterior']"/>
+          <ownedStyle xmi:type="diagram:Square" uid="_kpLDwe3tEfGvf5IQV4mzlg" showIcon="false" color="140,140,232">
+            <description xmi:type="style:SquareDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@containerMappings[name='Parametric.Activity.Self']/@subNodeMappings[name='Parametric.Activity.Constraints']/@borderedNodeMappings[name='Parametric.Activity.Constraints.ParamIn']/@style"/>
+          </ownedStyle>
+          <actualMapping xmi:type="description_1:NodeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@containerMappings[name='Parametric.Activity.Self']/@subNodeMappings[name='Parametric.Activity.Constraints']/@borderedNodeMappings[name='Parametric.Activity.Constraints.ParamIn']"/>
         </ownedBorderedNodes>
         <ownedStyle xmi:type="diagram:Square" uid="_POBDE-zXEfG2hbu4vUuf7Q" showIcon="false" labelPosition="node" width="12" height="7" color="126,177,254">
           <description xmi:type="style:SquareDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@containerMappings[name='Parametric.Activity.Self']/@subNodeMappings[name='Parametric.Activity.Constraints']/@style"/>
@@ -22276,6 +22687,15 @@
       <ownedStyle xmi:type="diagram:EdgeStyle" uid="_POC4T-zXEfG2hbu4vUuf7Q" lineStyle="dash" targetArrow="NoDecoration" size="2">
         <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@edgeMappings[name='Parametric.PinBinding']/@style"/>
         <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_POC4UOzXEfG2hbu4vUuf7Q"/>
+      </ownedStyle>
+      <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@edgeMappings[name='Parametric.PinBinding']"/>
+    </ownedDiagramElements>
+    <ownedDiagramElements xmi:type="diagram:DEdge" uid="_kpLq4O3tEfGvf5IQV4mzlg" sourceNode="_kouX0u3tEfGvf5IQV4mzlg" targetNode="_kpLDwO3tEfGvf5IQV4mzlg">
+      <target xmi:type="sysadl:ActivityDelegation" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='AtualizarOcupacaoAN']/@delegations.4"/>
+      <semanticElements xmi:type="sysadl:ActivityDelegation" href="EstacionamentoSystem.sysadl#//@packages[name='EstacionamentoComportamento']/@definitions[name='AtualizarOcupacaoAN']/@delegations.4"/>
+      <ownedStyle xmi:type="diagram:EdgeStyle" uid="_kpLq4e3tEfGvf5IQV4mzlg" lineStyle="dash" targetArrow="NoDecoration" size="2">
+        <description xmi:type="style:EdgeStyleDescription" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@edgeMappings[name='Parametric.PinBinding']/@style"/>
+        <centerLabelStyle xmi:type="diagram:CenterLabelStyle" uid="_kpLq4u3tEfGvf5IQV4mzlg"/>
       </ownedStyle>
       <actualMapping xmi:type="description_1:EdgeMapping" href="platform:/plugin/org.sysadl.viewpoints/description/SysADL_vp.odesign#//@ownedViewpoints[name='SysADL.Behavioral']/@ownedRepresentations[name='Parametric']/@defaultLayer/@edgeMappings[name='Parametric.PinBinding']"/>
     </ownedDiagramElements>

@@ -180,7 +180,7 @@ table.alloc code{font-size:24px;background:none;padding:0}
 .dec article.cur{box-shadow:0 0 0 3px var(--ink)}
 
 /* SLIDE 14 */
-ul.fb li{margin-bottom:54px;border-left:8px solid var(--signal);padding-left:26px}
+ul.fb li{margin-bottom:34px;border-left:8px solid var(--signal);padding-left:26px}
 ul.fb b{display:block;font:700 68px/1.1 var(--cond);margin-bottom:10px}
 ul.fb span{font-size:40px;color:#CFD8E1}
 .perguntas{position:absolute;right:96px;bottom:96px;margin:0;font:700 150px/1 var(--cond);color:var(--signal)}

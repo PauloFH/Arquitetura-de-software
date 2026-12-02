@@ -116,16 +116,16 @@
                 <path d="M-1 -1 L891 -1 L891 730 L-1 730 L-1 -1 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath37">
-                <path d="M236 488 L509 488 L509 504 L236 504 L236 488 Z"/>
-            </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath38">
-                <path d="M387 429 L397 429 L397 441 L387 441 L387 429 Z"/>
-            </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath39">
                 <path d="M483 521 L716 521 L716 537 L483 537 L483 521 Z"/>
             </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath40">
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath38">
                 <path d="M583 612 L594 612 L594 624 L583 624 L583 612 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath39">
+                <path d="M236 488 L509 488 L509 504 L236 504 L236 488 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath40">
+                <path d="M387 429 L397 429 L397 441 L387 441 L387 429 Z"/>
             </clipPath>
         </defs>
         <g font-size="10px" fill="rgb(131,122,133)" font-family="'Adwaita Sans'" stroke-linejoin="round" stroke="rgb(131,122,133)" stroke-width="0" stroke-miterlimit="1">
@@ -202,27 +202,27 @@
             <rect fill="none" x="10" width="29" height="29" y="271" clip-path="url(#clipPath34)"/>
             <text x="41" xml:space="preserve" y="283" clip-path="url(#clipPath35)" stroke="none">&lt;&lt;proxy&gt;&gt;</text>
             <text x="41" xml:space="preserve" y="297" clip-path="url(#clipPath35)" stroke="none">emergenciaAdm:ComandoEmergenciaOPT</text>
-            <line clip-path="url(#clipPath36)" fill="none" x1="366" x2="393" y1="549" y2="431" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <text x="237" xml:space="preserve" stroke-width="2.1" y="499" clip-path="url(#clipPath37)" stroke="none">configParaControle : ConfiguracaoEstacionamentoCN</text>
-            <line clip-path="url(#clipPath38)" fill="none" x1="394" x2="393" y1="438" y2="431" stroke="rgb(136,136,136)" stroke-width="2.1"/>
-            <line clip-path="url(#clipPath38)" fill="none" x1="393" x2="389" y1="431" y2="437" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <line clip-path="url(#clipPath36)" fill="none" x1="611" x2="587" y1="464" y2="621" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <text x="484" xml:space="preserve" stroke-width="2.1" y="532" clip-path="url(#clipPath37)" stroke="none">estatParaPainel : EstatisticasOperacionaisCN</text>
+            <line clip-path="url(#clipPath38)" fill="none" x1="585" x2="587" y1="614" y2="621" stroke="rgb(136,136,136)" stroke-width="2.1"/>
+            <line clip-path="url(#clipPath38)" fill="none" x1="587" x2="591" y1="621" y2="615" stroke="rgb(136,136,136)" stroke-width="2.1"/>
         </g>
         <g stroke-linecap="butt" font-size="10px" fill="rgb(136,136,136)" font-family="'Adwaita Sans'" stroke-dasharray="5,5" stroke="rgb(136,136,136)" stroke-width="2.1">
+            <line y2="163" fill="none" x1="407" clip-path="url(#clipPath36)" x2="40" y1="203"/>
             <line y2="69" fill="none" x1="487" clip-path="url(#clipPath36)" x2="554" y1="194"/>
             <line y2="301" fill="none" x1="183" clip-path="url(#clipPath36)" x2="34" y1="549"/>
-            <line y2="163" fill="none" x1="407" clip-path="url(#clipPath36)" x2="40" y1="203"/>
-            <line clip-path="url(#clipPath36)" fill="none" x1="611" x2="587" y1="464" y2="621" stroke-dasharray="none"/>
-            <text x="484" y="532" clip-path="url(#clipPath39)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">estatParaPainel : EstatisticasOperacionaisCN</text>
-            <line clip-path="url(#clipPath40)" fill="none" x1="585" x2="587" y1="614" y2="621" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath40)" fill="none" x1="587" x2="591" y1="621" y2="615" stroke-dasharray="none"/>
             <line clip-path="url(#clipPath36)" fill="none" x1="366" x2="393" y1="549" y2="431" stroke-dasharray="none"/>
-            <text x="237" y="499" clip-path="url(#clipPath37)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">configParaControle : ConfiguracaoEstacionamentoCN</text>
-            <line clip-path="url(#clipPath38)" fill="none" x1="394" x2="393" y1="438" y2="431" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath38)" fill="none" x1="393" x2="389" y1="431" y2="437" stroke-dasharray="none"/>
+            <text x="237" y="499" clip-path="url(#clipPath39)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">configParaControle : ConfiguracaoEstacionamentoCN</text>
+            <line clip-path="url(#clipPath40)" fill="none" x1="394" x2="393" y1="438" y2="431" stroke-dasharray="none"/>
+            <line clip-path="url(#clipPath40)" fill="none" x1="393" x2="389" y1="431" y2="437" stroke-dasharray="none"/>
+            <line clip-path="url(#clipPath36)" fill="none" x1="366" x2="393" y1="549" y2="431" stroke-dasharray="none"/>
+            <text x="237" y="499" clip-path="url(#clipPath39)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">configParaControle : ConfiguracaoEstacionamentoCN</text>
+            <line clip-path="url(#clipPath40)" fill="none" x1="394" x2="393" y1="438" y2="431" stroke-dasharray="none"/>
+            <line clip-path="url(#clipPath40)" fill="none" x1="393" x2="389" y1="431" y2="437" stroke-dasharray="none"/>
             <line clip-path="url(#clipPath36)" fill="none" x1="611" x2="587" y1="464" y2="621" stroke-dasharray="none"/>
-            <text x="484" y="532" clip-path="url(#clipPath39)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">estatParaPainel : EstatisticasOperacionaisCN</text>
-            <line clip-path="url(#clipPath40)" fill="none" x1="585" x2="587" y1="614" y2="621" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath40)" fill="none" x1="587" x2="591" y1="621" y2="615" stroke-dasharray="none"/>
+            <text x="484" y="532" clip-path="url(#clipPath37)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">estatParaPainel : EstatisticasOperacionaisCN</text>
+            <line clip-path="url(#clipPath38)" fill="none" x1="585" x2="587" y1="614" y2="621" stroke-dasharray="none"/>
+            <line clip-path="url(#clipPath38)" fill="none" x1="587" x2="591" y1="621" y2="615" stroke-dasharray="none"/>
             <line y2="69" fill="none" x1="487" clip-path="url(#clipPath36)" x2="554" y1="194"/>
             <line y2="163" fill="none" x1="407" clip-path="url(#clipPath36)" x2="40" y1="203"/>
             <line y2="301" fill="none" x1="183" clip-path="url(#clipPath36)" x2="34" y1="549"/>

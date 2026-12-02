@@ -110,16 +110,16 @@
                 <path d="M-1 -1 L1138 -1 L1138 719 L-1 719 L-1 -1 Z"/>
             </clipPath>
             <clipPath clipPathUnits="userSpaceOnUse" id="clipPath35">
-                <path d="M718 183 L892 183 L892 199 L718 199 L718 183 Z"/>
-            </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath36">
-                <path d="M808 228 L821 228 L821 239 L808 239 L808 228 Z"/>
-            </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath37">
                 <path d="M456 472 L662 472 L662 488 L456 488 L456 472 Z"/>
             </clipPath>
-            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath38">
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath36">
                 <path d="M676 572 L688 572 L688 584 L676 584 L676 572 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath37">
+                <path d="M718 183 L892 183 L892 199 L718 199 L718 183 Z"/>
+            </clipPath>
+            <clipPath clipPathUnits="userSpaceOnUse" id="clipPath38">
+                <path d="M808 228 L821 228 L821 239 L808 239 L808 228 Z"/>
             </clipPath>
         </defs>
         <g font-size="10px" fill="rgb(131,122,133)" font-family="'Adwaita Sans'" stroke-linejoin="round" stroke="rgb(131,122,133)" stroke-width="0" stroke-miterlimit="1">
@@ -133,7 +133,7 @@
             <rect x="879" y="80" clip-path="url(#clipPath4)" fill="rgb(126,177,254)" width="200" height="105" stroke="none"/>
             <rect x="879" y="80" clip-path="url(#clipPath4)" fill="none" width="199" height="104" stroke-width="0.1"/>
             <text x="937" xml:space="preserve" stroke-width="0.1" y="128" clip-path="url(#clipPath5)" stroke="none">&lt;&lt;component&gt;&gt;</text>
-            <text x="896" xml:space="preserve" stroke-width="0.1" y="142" clip-path="url(#clipPath6)" stroke="none">sensorVaga:SensorVagaCP [1..*]</text>
+            <text x="889" xml:space="preserve" stroke-width="0.1" y="142" clip-path="url(#clipPath6)" stroke="none">sensorVaga:SensorVagaCP [1..500]</text>
         </g>
         <g fill="rgb(204,242,166)" stroke-width="0.1" font-family="'Adwaita Sans'" stroke-linecap="butt" stroke="rgb(204,242,166)">
             <rect x="954" width="20" height="20" y="177" clip-path="url(#clipPath7)" stroke="none"/>
@@ -186,25 +186,25 @@
             <text x="123" font-size="10px" y="570" clip-path="url(#clipPath33)" fill="black" stroke="none" xml:space="preserve">ocupacaoVagas:ControleVagasOPT</text>
         </g>
         <g stroke-linecap="butt" font-size="10px" fill="rgb(136,136,136)" font-family="'Adwaita Sans'" stroke-dasharray="5,5" stroke="rgb(136,136,136)" stroke-width="2.1">
-            <line y2="217" fill="none" x1="417" clip-path="url(#clipPath34)" x2="122" y1="263"/>
-            <line clip-path="url(#clipPath34)" fill="none" x1="954" x2="810" y1="190" y2="235" stroke-dasharray="none"/>
-            <text x="719" y="194" clip-path="url(#clipPath35)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">sensorParaGerenciador : VagaCN</text>
-            <line clip-path="url(#clipPath36)" fill="none" x1="816" x2="810" y1="230" y2="235" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath36)" fill="none" x1="810" x2="818" y1="235" y2="236" stroke-dasharray="none"/>
             <line y2="552" fill="none" x1="417" clip-path="url(#clipPath34)" x2="122" y1="400"/>
             <line clip-path="url(#clipPath34)" fill="none" x1="437" x2="685" y1="402" y2="581" stroke-dasharray="none"/>
-            <text x="457" y="483" clip-path="url(#clipPath37)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">ocupacaoParaPainel : ControleVagasCN</text>
-            <line clip-path="url(#clipPath38)" fill="none" x1="678" x2="685" y1="579" y2="581" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath38)" fill="none" x1="685" x2="681" y1="581" y2="574" stroke-dasharray="none"/>
+            <text x="457" y="483" clip-path="url(#clipPath35)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">ocupacaoParaPainel : ControleVagasCN</text>
+            <line clip-path="url(#clipPath36)" fill="none" x1="678" x2="685" y1="579" y2="581" stroke-dasharray="none"/>
+            <line clip-path="url(#clipPath36)" fill="none" x1="685" x2="681" y1="581" y2="574" stroke-dasharray="none"/>
             <line y2="305" fill="none" x1="417" clip-path="url(#clipPath34)" x2="122" y1="324"/>
             <line clip-path="url(#clipPath34)" fill="none" x1="954" x2="810" y1="190" y2="235" stroke-dasharray="none"/>
-            <text x="719" y="194" clip-path="url(#clipPath35)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">sensorParaGerenciador : VagaCN</text>
-            <line clip-path="url(#clipPath36)" fill="none" x1="816" x2="810" y1="230" y2="235" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath36)" fill="none" x1="810" x2="818" y1="235" y2="236" stroke-dasharray="none"/>
+            <text x="719" y="194" clip-path="url(#clipPath37)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">sensorParaGerenciador : VagaCN</text>
+            <line clip-path="url(#clipPath38)" fill="none" x1="816" x2="810" y1="230" y2="235" stroke-dasharray="none"/>
+            <line clip-path="url(#clipPath38)" fill="none" x1="810" x2="818" y1="235" y2="236" stroke-dasharray="none"/>
+            <line y2="217" fill="none" x1="417" clip-path="url(#clipPath34)" x2="122" y1="263"/>
+            <line clip-path="url(#clipPath34)" fill="none" x1="954" x2="810" y1="190" y2="235" stroke-dasharray="none"/>
+            <text x="719" y="194" clip-path="url(#clipPath37)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">sensorParaGerenciador : VagaCN</text>
+            <line clip-path="url(#clipPath38)" fill="none" x1="816" x2="810" y1="230" y2="235" stroke-dasharray="none"/>
+            <line clip-path="url(#clipPath38)" fill="none" x1="810" x2="818" y1="235" y2="236" stroke-dasharray="none"/>
             <line clip-path="url(#clipPath34)" fill="none" x1="437" x2="685" y1="402" y2="581" stroke-dasharray="none"/>
-            <text x="457" y="483" clip-path="url(#clipPath37)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">ocupacaoParaPainel : ControleVagasCN</text>
-            <line clip-path="url(#clipPath38)" fill="none" x1="678" x2="685" y1="579" y2="581" stroke-dasharray="none"/>
-            <line clip-path="url(#clipPath38)" fill="none" x1="685" x2="681" y1="581" y2="574" stroke-dasharray="none"/>
+            <text x="457" y="483" clip-path="url(#clipPath35)" fill="black" stroke-dasharray="none" stroke="none" xml:space="preserve">ocupacaoParaPainel : ControleVagasCN</text>
+            <line clip-path="url(#clipPath36)" fill="none" x1="678" x2="685" y1="579" y2="581" stroke-dasharray="none"/>
+            <line clip-path="url(#clipPath36)" fill="none" x1="685" x2="681" y1="581" y2="574" stroke-dasharray="none"/>
             <line y2="217" fill="none" x1="417" clip-path="url(#clipPath34)" x2="122" y1="263"/>
             <line y2="305" fill="none" x1="417" clip-path="url(#clipPath34)" x2="122" y1="324"/>
             <line y2="552" fill="none" x1="417" clip-path="url(#clipPath34)" x2="122" y1="400"/>

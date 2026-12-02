@@ -23,7 +23,9 @@ A tabela resume as principais decisões do modelo, o contexto de cada uma e a al
 6 & A saída depende do prazo de tolerância após o pagamento. & O \id{limiteSaida} é calculado e gravado no pagamento. & Recalcular na saída a partir do horário do pagamento e da configuração. \\ \hline
 7 & Alocar o comportamento aos componentes. & Uma atividade por controlador, com pinos iguais às portas do controlador. & Uma atividade por fluxo de ponta a ponta, que não seria alocável a um único componente. \\ \hline
 8 & O \id{ControladorSaidaCP} não tem porta de relógio. & O status do pagamento vem do banco, e a regra de horário é formalizada no registro da saída (\id{RegistrarSaidaEQ}). & Adicionar porta de relógio ao \id{ControladorSaidaCP}, o que mudaria a visão estrutural. \\ \hline
-9 & Os requisitos não funcionais também precisam de responsável. & Rastrear cada requisito não funcional a componentes e, no caso de 2.3, também a uma restrição (\id{VerificarLiberacaoSaidaEQ}). & Rastrear apenas os requisitos funcionais. \\
+9 & Os requisitos não funcionais também precisam de responsável. & Rastrear cada requisito não funcional a componentes e, no caso de 2.3, também a uma restrição (\id{VerificarLiberacaoSaidaEQ}). & Rastrear apenas os requisitos funcionais. \\ \hline
+10 & Há vários acessos, totens e vagas no mesmo estacionamento (2.6). & Multiplicidade nas instâncias: [1,4] entradas, [1,4] saídas, [1,6] totens e [1,500] sensores de vaga. & Um único módulo de cada tipo. \\ \hline
+11 & Contar vagas livres e ocupadas exige lembrar a contagem anterior. & Datastore \id{ocupacaoAtual} na \id{VagasAC}: a ação lê a ocupação anterior e grava a nova, e a equação conserva a capacidade. & O banco de dados calcular a ocupação. \\
 \end{longtable}
 \end{tabelaabnt}
 \fonte{Elaborado pelos autores (2026).}

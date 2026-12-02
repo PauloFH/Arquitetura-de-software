@@ -111,22 +111,22 @@ A hierarquia tem dois níveis. No nível 0, o sistema raiz SistemaEstacionamento
 \begingroup\SingleSpacing\small
 \begin{verbatim}
 SistemaEstacionamentoCP (raiz, sem portas)
-├── entrada       : ModuloEntradaCP
+├── entrada       : ModuloEntradaCP [1..4]
 │   cameraEntrada, sensorPassagemEntrada, cancelaEntrada,
 │   impressoraTicket, controladorEntrada
-├── saida         : ModuloSaidaCP
+├── saida         : ModuloSaidaCP [1..4]
 │   cameraSaida, sensorPassagemSaida, cancelaSaida, controladorSaida
-├── pagamento     : ModuloPagamentoCP (totem)
+├── pagamento     : ModuloPagamentoCP [1..6] (totem)
 │   leitorQRTotem, interfaceTotem, controladorPagamento
 ├── vagas         : ModuloVagasCP
-│   sensorVaga [1..*], gerenciadorVagas, painelVagas
+│   sensorVaga [1..500], gerenciadorVagas, painelVagas
 ├── administracao : ModuloAdministracaoCP
 │   painelOperador, controladorAdministracao
 └── bancoDados    : BancoDadosCP (caixa-preta)
 \end{verbatim}
 \endgroup
 
-CameraPlacaCP, CancelaCP e SensorPassagemCP são definidos uma vez e usados tanto na entrada quanto na saída. A multiplicidade [1..*] em \id{sensorVaga} indica um sensor por vaga física.
+CameraPlacaCP, CancelaCP e SensorPassagemCP são definidos uma vez e usados tanto na entrada quanto na saída. As multiplicidades indicam quantas instâncias de cada componente o sistema admite: de 1 a 4 entradas, de 1 a 4 saídas, de 1 a 6 totens de pagamento e de 1 a 500 sensores de vaga (um por vaga física).
 
 \begin{figure}[H]
   \caption{BDD de componentes com a hierarquia de composição}
@@ -174,3 +174,5 @@ CameraPlacaCP, CancelaCP e SensorPassagemCP são definidos uma vez e usados tant
 \end{longtable}
 \end{tabelaabnt}
 \fonte{Elaborado pelos autores (2026).}
+
+\medskip\noindent\textbf{Evolução em relação à entrega anterior.} A visão comportamental passou a ter pacote próprio, \id{EstacionamentoComportamento}, que não existia na entrega anterior. As instâncias de módulos e de sensores ganharam multiplicidade, e as portas do \id{BancoDadosCP}, do \id{GerenciadorVagasCP} e as portas proxy \id{entradasVagas} e \id{saidasVagas} do módulo de vagas receberam multiplicidades coerentes com elas (por exemplo, \id{sessaoTotemDB} com [1,6] e \id{deteccaoVaga} com [1,500]).

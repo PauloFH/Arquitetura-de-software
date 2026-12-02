@@ -1,0 +1,17 @@
+% GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a mao.
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.46\textwidth}|>{\raggedright\arraybackslash}p{0.24\textwidth}|}
+\caption{Atributos de qualidade novos na versão final}\label{tab:aq}\\
+\hline
+\cabtab \cab{Requisito} & \cab{Como o modelo trata} & \cab{\textit{Satisfied by}} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Requisito} & \cab{Como o modelo trata} & \cab{\textit{Satisfied by}} \\ \hline
+\endhead
+\hline
+\endfoot
+\rqf{2.6} \idf{EscalabilidadeNFR} & 6 cancelas de entrada, 6 de saída, 4 totens e 100 vagas monitoradas, por cardinalidade (15 multiplicidades; Tabela \ref{tab:mult}): \idf{entrada} [1..6], \idf{saida} [1..6], \idf{pagamento} [1..4], \idf{sensorVaga} [1..100] e \idf{painelVagas} [1..6]. & \idf{SistemaEstacionamentoCP}, \idf{ModuloVagasCP} \\ \hline
+\rqf{2.7} \idf{ToleranciaFalhasNFR} & Emergência: o operador abre as cancelas de saída (parâmetro \idf{emergencia} de \idf{VerificarLiberacaoSaidaEQ}); falha na leitura do QR Code: a sessão é identificada pela placa (\idf{IdentificarSessaoEQ}). & \idf{ControladorSaidaCP}, \idf{VerificarLiberacaoSaidaEQ}, \idf{IdentificarSessaoEQ} \\ \hline
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

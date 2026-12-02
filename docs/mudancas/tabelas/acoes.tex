@@ -1,28 +1,30 @@
 % GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a mao.
 \begin{tabelaabnt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.26\textwidth}|>{\raggedright\arraybackslash}p{0.16\textwidth}|>{\raggedright\arraybackslash}p{0.27\textwidth}|>{\raggedright\arraybackslash}p{0.16\textwidth}|}
-\caption{Ações, pós-condições e pré-condições (versão final)}\label{tab:acoes}\\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.2\textwidth}|>{\raggedright\arraybackslash}p{0.13\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.18\textwidth}|>{\raggedright\arraybackslash}p{0.19\textwidth}|}
+\caption{Ações, restrições e executáveis (versão final)}\label{tab:acoes}\\
 \hline
-\cabtab \cab{Ação} & \cab{Atividade} & \cab{Pós-condição} & \cab{Pré-condição} \\ \hline
+\cabtab \cab{Ação} & \cab{Atividade} & \cab{Pós-condição} & \cab{Pré-condição} & \cab{Executável} \\ \hline
 \endfirsthead
 \hline
-\cabtab \cab{Ação} & \cab{Atividade} & \cab{Pós-condição} & \cab{Pré-condição} \\ \hline
+\cabtab \cab{Ação} & \cab{Atividade} & \cab{Pós-condição} & \cab{Pré-condição} & \cab{Executável} \\ \hline
 \endhead
 \hline
 \endfoot
-\idf{VerificarLiberacaoEntradaAN} & \idf{EntradaAC} & \idf{VerificarLiberacaoEntradaEQ} & --- \\ \hline
-\idf{RegistrarEntradaAN} & \idf{EntradaAC} & \idf{RegistrarEntradaEQ} & \idf{CancelaAbertaEQ} \\ \hline
-\idf{GerarTicketAN} & \idf{EntradaAC} & \idf{GerarTicketEQ} & --- \\ \hline
-\idf{MontarConsultaSessaoAN} & \idf{PagamentoAC} & \idf{MontarConsultaSessaoEQ} & --- \\ \hline
-\idf{CalcularTarifaAN} & \idf{PagamentoAC} & \idf{CalcularTarifaEQ} & \idf{SessaoEncontradaEQ} \\ \hline
-\idf{RegistrarPagamentoAN} & \idf{PagamentoAC} & \idf{RegistrarPagamentoEQ} & --- \\ \hline
-\idf{EmitirComprovanteAN} & \idf{PagamentoAC} & \idf{EmitirComprovanteEQ} & --- \\ \hline
-\idf{ConsultarSessaoPorPlacaAN} & \idf{SaidaAC} & \idf{ConsultarSessaoPorPlacaEQ} & --- \\ \hline
-\idf{VerificarLiberacaoSaidaAN} & \idf{SaidaAC} & \idf{VerificarLiberacaoSaidaEQ} & --- \\ \hline
-\idf{RegistrarSaidaAN} & \idf{SaidaAC} & \idf{RegistrarSaidaEQ} & \idf{CancelaAbertaEQ} \\ \hline
-\idf{AtualizarOcupacaoAN} & \idf{VagasAC} & \idf{AtualizarOcupacaoEQ} & --- \\ \hline
-\idf{ValidarConfiguracaoAN} & \idf{AdministracaoAC} & \idf{ValidarConfiguracaoEQ} & \idf{ConfiguracaoValidaEQ} \\ \hline
-\idf{GerarEstatisticasAN} & \idf{AdministracaoAC} & \idf{GerarEstatisticasEQ} & --- \\ \hline
+\idf{VerificarLiberacaoEntradaAN} & \idf{EntradaAC} & \idf{VerificarLiberacaoEntradaEQ} & --- & \idf{VerificarLiberacaoEntradaEX} \\ \hline
+\idf{RegistrarEntradaAN} & \idf{EntradaAC} & \idf{RegistrarEntradaEQ} & \idf{CancelaAbertaEQ} & \idf{RegistrarEntradaEX} (verifica a pré-condição) \\ \hline
+\idf{GerarTicketAN} & \idf{EntradaAC} & \idf{GerarTicketEQ} & --- & \idf{GerarTicketEX} \\ \hline
+\idf{IdentificarSessaoAN} & \idf{PagamentoAC} & \idf{IdentificarSessaoEQ} & --- & \idf{IdentificarSessaoEX} \\ \hline
+\idf{CalcularTarifaAN} & \idf{PagamentoAC} & \idf{CalcularTarifaEQ} & \idf{SessaoEncontradaEQ} & \idf{CalcularTarifaEX} (verifica a pré-condição) \\ \hline
+\idf{RegistrarPagamentoAN} & \idf{PagamentoAC} & \idf{RegistrarPagamentoEQ} & \idf{PagamentoSuficienteEQ} & \idf{RegistrarPagamentoEX} (verifica a pré-condição) \\ \hline
+\idf{EmitirComprovanteAN} & \idf{PagamentoAC} & \idf{EmitirComprovanteEQ} & --- & \idf{EmitirComprovanteEX} \\ \hline
+\idf{ConsultarSessaoPorPlacaAN} & \idf{SaidaAC} & \idf{ConsultarSessaoPorPlacaEQ} & --- & \idf{ConsultarSessaoPorPlacaEX} \\ \hline
+\idf{VerificarLiberacaoSaidaAN} & \idf{SaidaAC} & \idf{VerificarLiberacaoSaidaEQ} & --- & \idf{VerificarLiberacaoSaidaEX} \\ \hline
+\idf{RegistrarSaidaAN} & \idf{SaidaAC} & \idf{RegistrarSaidaEQ} & \idf{CancelaAbertaEQ} & \idf{RegistrarSaidaEX} (verifica a pré-condição) \\ \hline
+\idf{AtualizarOcupacaoAN} & \idf{VagasAC} & \idf{AtualizarOcupacaoEQ} & --- & \idf{AtualizarOcupacaoEX} \\ \hline
+\idf{ValidarConfiguracaoAN} & \idf{AdministracaoAC} & \idf{ValidarConfiguracaoEQ} & \idf{ConfiguracaoValidaEQ} & \idf{ValidarConfiguracaoEX} (verifica a pré-condição) \\ \hline
+\idf{ContabilizarEntradaAN} & \idf{MonitorOperacaoAC} & \idf{ContabilizarEntradaEQ} & --- & \idf{ContabilizarEntradaEX} \\ \hline
+\idf{ContabilizarSaidaAN} & \idf{MonitorOperacaoAC} & \idf{ContabilizarSaidaEQ} & --- & \idf{ContabilizarSaidaEX} \\ \hline
+\idf{GerarEstatisticasAN} & \idf{MonitorOperacaoAC} & \idf{GerarEstatisticasEQ} & --- & \idf{GerarEstatisticasEX} \\ \hline
 \end{longtable}
 \end{tabelaabnt}
 \fonte{Elaborado pelos autores (2026).}

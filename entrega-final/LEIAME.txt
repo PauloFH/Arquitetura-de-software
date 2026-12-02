@@ -1,0 +1,54 @@
+ARQUITETURA DE SOFTWARE - SISTEMA DE CONTROLE DE ESTACIONAMENTO (ENTREGA FINAL)
+UFRN - Bacharelado em Engenharia de Software - Dezembro de 2026
+Autores: Luis Eduardo Fernandes Cândido e Paulo Roberto Fernandes Holanda
+
+CONTEUDO DA PASTA
+-----------------
+Relatorio_Arquitetura_Estacionamento.docx
+    Relatorio final (editavel no Word). Os quadros "[Inserir aqui a imagem
+    exportada do SysADL Studio]" devem receber as imagens dos diagramas.
+
+Relatorio_Arquitetura_Estacionamento.pdf
+    Mesmo relatorio em PDF (30 paginas).
+
+EstacionamentoSystemRevisado.sysadl
+    Codigo SysADL final do modelo: tipos, portas, conectores, componentes,
+    modulos, visao comportamental (6 atividades, 15 acoes, 19 restricoes),
+    visao de execucao (15 executaveis), requisitos e alocacoes.
+
+execution/scenarios.json e diagrams/
+    Cenarios de teste e diagramas usados quando a pasta EstacionamentoShopping2 e
+    importada no SysADL Studio (os diagramas sao gerados pelo proprio Studio).
+
+sysadl_studio_projeto/
+    Copia do projeto pronta para o SysADL Studio Web
+    (https://sysadl.imd.ufrn.br/sysadlstudio-web/):
+      EstacionamentoShopping.sysadl   mesmo codigo do arquivo acima
+      execution/scenarios.json        6 cenarios de teste com saidas esperadas
+
+COMO EXECUTAR NO SYSADL STUDIO WEB
+----------------------------------
+1. Abrir o site e entrar (Sign in) ou usar "Use without an account".
+2. Na tela inicial, "Import a folder" > "Choose folder..." e escolher a propria
+   pasta EstacionamentoShopping2 (ela ja tem execution/scenarios.json para o arquivo
+   EstacionamentoSystemRevisado.sysadl). Tambem funciona escolher a subpasta
+   sysadl_studio_projeto, que traz o mesmo modelo com o nome
+   EstacionamentoShopping.sysadl.
+   - Funciona no Chrome ou no Edge (usa a File System Access API; Firefox e
+     Safari nao tem esse recurso).
+   - O Studio trabalha direto na pasta: le o .sysadl e o execution/scenarios.json
+     e grava ali o project.json, os diagramas e os cenarios editados. Para manter
+     a entrega intacta, importe uma copia da pasta.
+   (Alternativa: criar um projeto novo e colar o conteudo do .sysadl no editor;
+   nesse caso os 6 cenarios precisam ser recriados na aba Run.)
+3. Aba "Run" > "Open the execution view" > "Build".
+4. "Validate all scenarios": resultado esperado 6 aprovados, 0 reprovados.
+
+CENARIOS DE TESTE
+-----------------
+C1 Jornada completa QR pago                  entrada Abrir / saida Abrir
+C2 Estacionamento lotado bloqueia entrada    entrada Fechar / saida Abrir
+C3 Pagamento pela placa no totem             entrada Abrir / saida Abrir
+C4 Tolerancia expirada (cobra excedente)     entrada Abrir / saida Fechar
+C5 Emergencia libera saida sem pagamento     entrada Abrir / saida Abrir
+C6 Saida sem pagamento bloqueada             entrada Abrir / saida Fechar

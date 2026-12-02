@@ -1,20 +1,21 @@
 % GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a mao.
 \begin{tabelaabnt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.2\textwidth}|>{\raggedright\arraybackslash}p{0.19\textwidth}|>{\raggedright\arraybackslash}p{0.3\textwidth}|}
-\caption{Atividades, alocação e ações (versão final)}\label{tab:atividades}\\
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.2\textwidth}|>{\raggedright\arraybackslash}p{0.19\textwidth}|>{\raggedright\arraybackslash}p{0.24\textwidth}|>{\raggedright\arraybackslash}p{0.13\textwidth}|}
+\caption{Atividades, alocação, ações e \textit{datastores} (versão final)}\label{tab:atividades}\\
 \hline
-\cabtab \cab{Atividade} & \cab{Alocada a} & \cab{Módulo} & \cab{Ações} \\ \hline
+\cabtab \cab{Atividade} & \cab{Alocada a} & \cab{Módulo} & \cab{Ações} & \cab{\textit{Datastore}} \\ \hline
 \endfirsthead
 \hline
-\cabtab \cab{Atividade} & \cab{Alocada a} & \cab{Módulo} & \cab{Ações} \\ \hline
+\cabtab \cab{Atividade} & \cab{Alocada a} & \cab{Módulo} & \cab{Ações} & \cab{\textit{Datastore}} \\ \hline
 \endhead
 \hline
 \endfoot
-\idf{EntradaAC} & \idf{ControladorEntradaCP} & \idf{ModuloEntradaCP} & \idf{VerificarLiberacaoEntradaAN}, \idf{RegistrarEntradaAN}, \idf{GerarTicketAN} \\ \hline
-\idf{PagamentoAC} & \idf{ControladorPagamentoCP} & \idf{ModuloPagamentoCP} & \idf{MontarConsultaSessaoAN}, \idf{CalcularTarifaAN}, \idf{RegistrarPagamentoAN}, \idf{EmitirComprovanteAN} \\ \hline
-\idf{SaidaAC} & \idf{ControladorSaidaCP} & \idf{ModuloSaidaCP} & \idf{ConsultarSessaoPorPlacaAN}, \idf{VerificarLiberacaoSaidaAN}, \idf{RegistrarSaidaAN} \\ \hline
-\idf{VagasAC} & \idf{GerenciadorVagasCP} & \idf{ModuloVagasCP} & \idf{AtualizarOcupacaoAN} \\ \hline
-\idf{AdministracaoAC} & \idf{ControladorAdministracaoCP} & \idf{ModuloAdministracaoCP} & \idf{ValidarConfiguracaoAN}, \idf{GerarEstatisticasAN} \\ \hline
+\idf{EntradaAC} & \idf{ControladorEntradaCP} & \idf{ModuloEntradaCP} & \idf{VerificarLiberacaoEntradaAN}, \idf{RegistrarEntradaAN}, \idf{GerarTicketAN} & \idf{idCancelaEntrada} \\ \hline
+\idf{PagamentoAC} & \idf{ControladorPagamentoCP} & \idf{ModuloPagamentoCP} & \idf{IdentificarSessaoAN}, \idf{CalcularTarifaAN}, \idf{RegistrarPagamentoAN}, \idf{EmitirComprovanteAN} & --- \\ \hline
+\idf{SaidaAC} & \idf{ControladorSaidaCP} & \idf{ModuloSaidaCP} & \idf{ConsultarSessaoPorPlacaAN}, \idf{VerificarLiberacaoSaidaAN}, \idf{RegistrarSaidaAN} & \idf{idCancelaSaida} \\ \hline
+\idf{VagasAC} & \idf{GerenciadorVagasCP} & \idf{ModuloVagasCP} & \idf{AtualizarOcupacaoAN} & --- \\ \hline
+\idf{AdministracaoAC} & \idf{ControladorAdministracaoCP} & \idf{ModuloAdministracaoCP} & \idf{ValidarConfiguracaoAN} & --- \\ \hline
+\idf{MonitorOperacaoAC} & \idf{MonitorOperacaoCP} & \idf{ModuloAdministracaoCP} & \idf{ContabilizarEntradaAN}, \idf{ContabilizarSaidaAN}, \idf{GerarEstatisticasAN} & \idf{fluxoAtual} \\ \hline
 \end{longtable}
 \end{tabelaabnt}
 \fonte{Elaborado pelos autores (2026).}

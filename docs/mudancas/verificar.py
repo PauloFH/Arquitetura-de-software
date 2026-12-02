@@ -4,7 +4,8 @@
 1. Todo \\ida/\\idb/\\idf{X} existe no modelo da versao (Entrega 1, Entrega 2, Final);
    todo \\rqa/\\rqb/\\rqf{N} e um requisito daquela versao.
 2. Todo \\texttt{X} com cara de identificador existe em algum modelo ou no CORRECOES.md.
-3. Fatos sobre os relatorios (PDFs) citados no texto.
+3. Fatos sobre os relatorios (PDFs/textos) citados no texto.
+4. Todo \\nrf{N} (secao do relatorio final) existe no sumario de versoes/final-relatorio.txt.
 """
 import re
 import subprocess
@@ -33,10 +34,11 @@ def pdf_txt(p):
 arqs = [AQUI / "main.tex"] + sorted((AQUI / "tabelas").glob("*.tex"))
 corr = set(re.findall(r"[A-Za-z_]\w*", (V / "CORRECOES.md").read_text(encoding="utf-8")))
 todos = set().union(*(m["tokens"] for m in M.values()))
-LIVRES = {"IPT", "OPT", "git", "diff", "satisfied", "by", "gerar", "tabelas", "py", "make"}
-LIVRES_FULL = {"_organized",  "CORRECOES.md", "Estacionamentosystem.sysadl", "EstacionamentoSystem.sysadl", ".sysadl",
-               "aq_software_2026_2.pdf", "relatorio/main.pdf", "relatorio/main.tex", "relatorio/", "relatorio/figuras",
-               "gerar-tabelas.py", "verificar.py", "Makefile", "diagramas/", "git diff", "projeto_u1", "rascunho",
+LIVRES = {"IPT", "OPT", "git", "diff", "satisfied", "by", "gerar", "tabelas", "py", "make", "new", "return", "let",
+          "json", "execution", "scenarios", "final", "sysadl", "Revisado"}
+LIVRES_FULL = {"_organized",  "CORRECOES.md", "Estacionamentosystem.sysadl", ".sysadl", "EstacionamentoSystemRevisado.sysadl",
+               "execution/scenarios.json", "aq_software_2026_2.pdf", "relatorio_final.pdf", "LEIAME.txt", ".docx",
+               "gerar-tabelas.py", "verificar.py", "Makefile", "projeto_u1", "return ;", "versoes/",
                "System", "<<proxy>>", "satisfied by", "allocations"}
 n_id = n_rq = 0
 for f in arqs:
@@ -56,7 +58,7 @@ for f in arqs:
         if not re.match(r"\\(newcommand\{\\id[abf]\}|NewDocumentCommand)", linha.strip()):
             falha("%s: \\id sem etiqueta de versao" % f.name)
     for m in re.finditer(r"\\texttt\{((?:[^{}]|\\\{|\\\})*)\}", t):
-        txt = m.group(1).replace("\\_", "_").replace("\\textbackslash ", "").replace("\\{", "").replace("\\}", "")
+        txt = m.group(1).replace("\\-", "").replace("\\_", "_").replace("\\textbackslash ", "").replace("\\{", "").replace("\\}", "")
         if txt in LIVRES_FULL:
             continue
         if re.fullmatch(r"[0-9a-f]{7,40}", txt):  # hash de commit: tem que existir no repositorio
@@ -67,6 +69,15 @@ for f in arqs:
             if tok not in todos and tok not in corr and tok not in LIVRES:
                 falha("%s: \\texttt{%s}: '%s' nao encontrado nos modelos nem no CORRECOES.md" % (f.name, txt, tok))
 
+# secoes do relatorio final citadas por \\nrf
+# (as de 1 nivel tambem entram no sumario; o texto do sumario esta em versoes/final-relatorio.txt)
+SECS = {m.group(1) for l in (V / "final-relatorio.txt").read_text(encoding="utf-8").split("\n")
+        for m in [re.match(r"^\s*(\d+(?:\.\d+)?)\.?\s+\S.*\.{4,}", l)] if m}
+for f in arqs:
+    for m in re.finditer(r"\\nrf\{([^}]*)\}", re.sub(r"(?m)^\s*%.*$", "", f.read_text(encoding="utf-8"))):
+        if m.group(1) not in SECS:
+            falha("%s: \\nrf{%s}: secao inexistente no relatorio final" % (f.name, m.group(1)))
+
 # CamelCase fora das macros: tem que estar etiquetado (\\idX), para entrar na conferencia acima
 PERMITIDOS = {"SysADL", "LaTeX", "abnTeX2", "camelCase", "PascalCase", "UFRN", "DataHorario"}
 for f in arqs:
@@ -74,7 +85,7 @@ for f in arqs:
         continue
     t = re.sub(r"(?m)^\s*%.*$", "", f.read_text(encoding="utf-8"))
     t = t.split("\\begin{document}")[-1]
-    t = re.sub(r"\\(?:id[abf]|rq[abf]|fato|commit|ref|label|input|texttt)\{(?:[^{}]|\\[{}])*\}", " ", t)
+    t = re.sub(r"\\(?:id[abf]|rq[abf]|fato|nrf|ref|label|input|texttt)\{(?:[^{}]|\\[{}])*\}", " ", t)
     t = re.sub(r"\\[A-Za-z@]+", " ", t)
     for tok in sorted(set(re.findall(r"\b[a-z]+[A-Z]\w*|\b[A-Z][a-z]+[A-Z]\w*", t))):
         if tok not in PERMITIDOS:
@@ -83,8 +94,9 @@ for f in arqs:
 # ---------------------------------------------------------------- 3 fatos
 e1t = (V / "entrega1-relatorio.txt").read_text(encoding="utf-8")
 e2t = (V / "entrega2-relatorio.txt").read_text(encoding="utf-8")
-fin_pdf = RAIZ / "relatorio" / "main.pdf"
-fint = pdf_txt(fin_pdf)
+fint = (V / "final-relatorio.txt").read_text(encoding="utf-8")
+if pdf_txt(V / "final-relatorio.pdf") != fint:
+    falha("versoes/final-relatorio.txt nao e o texto de versoes/final-relatorio.pdf")
 camel = re.compile(r"\b[a-z]+[A-Z]\w*|\b[A-Z][a-z]+[A-Z]\w*")
 
 sem1 = sorted(x for x in set(camel.findall(e1t)) if x not in M["e1"]["tokens"] and x != "DataTypes")
@@ -112,10 +124,41 @@ for nome in ("ControlarEntradaSaidaFR", "DisponibilidadeNFR", "DesempenhoNFR", "
     if nome in blob2:
         falha("E2: %s aparece no relatorio (tabela de rastreabilidade deveria omiti-lo)" % nome)
 blobf = re.sub(r"\s+", "", fint)
-for nome in ("ControlarEntradaSaidaFR", "DisponibilidadeNFR", "DesempenhoNFR", "SegurancaNFR", "UsabilidadeNFR",
-             "VerificarLiberacaoSaidaEQ"):
-    if nome not in blobf:
-        falha("Final: %s nao aparece no relatorio" % nome)
+# Requisitos do modelo final que o relatorio final nao cita (a Tabela 1 do relatorio agrupa e omite alguns)
+SEM_NO_RELATORIO = sorted(r["id"] for r in M["fin"]["reqs"] if r["nome"][:18] not in blobf)  # nomes longos quebram em celulas
+if SEM_NO_RELATORIO != ["1.2", "2.0", "2.1", "2.2", "2.4"]:
+    falha("Final: requisitos do modelo ausentes do relatorio mudaram: %s" % SEM_NO_RELATORIO)
+if re.search(r"Escalabilidade \(2\.5\)", fint) is None or "Tolerância a falhas (2.6)" not in fint:
+    falha("Final: numeracao dos NFRs no texto da secao 2.2 deveria diferir do modelo (2.5/2.6 contra 2.6/2.7)")
+if {r["id"]: r["nome"] for r in M["fin"]["reqs"]}["2.6"] != "EscalabilidadeNFR":
+    falha("modelo final: 2.6 deveria ser EscalabilidadeNFR")
+# identificadores do relatorio final: existem no modelo final (ou sao de versoes anteriores; pedacos de celula quebrada sao ignorados)
+sem_f = sorted(x for x in set(camel.findall(fint)) if x not in M["fin"]["tokens"]
+               and not any(x in t for t in todos))
+if sem_f != ["JavaScript"]:
+    falha("relatorio Final: identificadores sem correspondencia em nenhum modelo: %s" % sem_f)
+so_antigos = sorted(x for x in set(camel.findall(fint)) if x not in M["fin"]["tokens"] and x in todos)
+if so_antigos != ["GerenciadorEstacionamentoCP", "LeitorQRCodeCP"]:
+    falha("relatorio Final: identificadores que so existem em versoes anteriores: %s" % so_antigos)
+if len(set(re.findall(r"Figura (\d+a?) –", fint))) != 19 or "Usabilidade" in fint:
+    falha("relatorio Final: esperadas 19 figuras (1 a 18 e 6a) e nenhuma citacao de Usabilidade")
+if "balanceamento" in fint.lower() or "redund" in fint.lower():
+    falha("relatorio Final passou a falar de balanceamento/redundancia; ajustar o texto sobre limites")
+leiame = RAIZ / "entrega-final" / "LEIAME.txt"
+if leiame.exists() and "(30 paginas)" not in leiame.read_text(encoding="utf-8"):
+    falha("LEIAME.txt nao diz mais 30 paginas")
+FF = M["fin"]
+for rot, n in (("atividades", len(FF["atividades"])), ("ações", len(FF["acoes"])), ("restrições", len(FF["restricoes"])),
+               ("executáveis", len(FF["executaveis"]))):
+    if not re.search(r"\b%d %s\b" % (n, rot), re.sub(r"\s+", " ", fint)):
+        falha("relatorio Final: '%d %s' nao aparece" % (n, rot))
+n_comp = sum(len(c["inst"]) for c in FF["comps"].values()) + 1
+n_conn = sum(len(c["conn"]) for c in FF["comps"].values())
+n_del = sum(len(c["deleg"]) for c in FF["comps"].values())
+if "leu %d componentes, %d conectores, %d delegações" % (n_comp, n_conn, n_del) not in re.sub(r"\s+", " ", fint):
+    falha("relatorio Final: contagem do build (24/27/15) nao confere com o modelo (%d/%d/%d)" % (n_comp, n_conn, n_del))
+if "6 aprovados e 0 reprovados" not in re.sub(r"\s+", " ", fint):
+    falha("relatorio Final: 6 aprovados e 0 reprovados nao aparece")
 for c in M["e2"]["comps"].values():
     for n, *_ in c["conn"]:
         if n[:18] not in blob2:  # nomes longos quebram em celulas de tabela
@@ -124,7 +167,7 @@ for c in M["e2"]["comps"].values():
 # sumario da versao final confere com o corpo
 toc, corpo = set(), set()
 for l in fint.split("\n"):
-    m = re.match(r"^\s*(\d+(?:\.\d+)?)\s+(.+?)\s*(?:\. ){3,}", l)
+    m = re.match(r"^\s*(\d+(?:\.\d+)?)\.?\s+(.+?)\s*\.{4,}", l)
     if m:
         toc.add((m.group(1), re.sub(r"\W", "", m.group(2))))
     m = re.match(r"^(\d+(?:\.\d+)?)\.?\s+([A-ZÁÉÍÓÚ][^.]*?)\s*$", l)
@@ -138,20 +181,14 @@ def pags(p):
     s = subprocess.run(["pdfinfo", str(p)], capture_output=True, text=True).stdout
     return int(re.search(r"Pages:\s+(\d+)", s).group(1))
 
+if pags(V / "final-relatorio.pdf") != 34:
+    falha("Final deveria ter 34 paginas")
 if pags(RAIZ / "aq_software_2026_2.pdf") != 23:
     falha("E2 deveria ter 23 paginas")
 e1pdf = Path("/home/paulorh/projetos/Projeto_AQ_S/projeto/Arquitetura_software_entrega_1.pdf (1)_organized.pdf")
 if e1pdf.exists() and pags(e1pdf) != 12:
     falha("E1 deveria ter 12 paginas")
 
-# estrutura da final = Entrega 2 (so entram satisfied by, multiplicidades, o pacote de comportamento e as alocacoes)
-def estrutura(k):
-    t = modelo.limpo(modelo.VERSOES[k].read_text(encoding="utf-8").replace("\r", ""))
-    j = t.index("package EstacionamentoComportamento") if "EstacionamentoComportamento" in t else t.index("Requirement SistemaGestao")
-    sem_mult = lambda l: re.sub(r"\s+", " ", re.sub(r"\[\s*-?\d+\s*,\s*-?\d+\s*\]", "", l)).strip()
-    return [sem_mult(l) for l in t[:j].split("\n") if l.strip() and not l.strip().startswith("satisfied by")]
-if estrutura("e2") != estrutura("fin"):
-    falha("estrutura (ate o pacote de comportamento) difere entre Entrega 2 e Final")
 if not (M["e1"]["comps"] and "BarcodeTotem" in modelo.limpo((V / "intermediaria.sysadl").read_text(encoding="utf-8"))):
     falha("intermediaria deveria ter BarcodeTotem")
 

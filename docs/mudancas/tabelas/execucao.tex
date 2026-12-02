@@ -1,0 +1,23 @@
+% GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a mao.
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.17\textwidth}|>{\raggedright\arraybackslash}p{0.35\textwidth}|>{\raggedright\arraybackslash}p{0.35\textwidth}|}
+\caption{Alterações feitas a partir da execução (seção 9.2 do relatório final) e o que o modelo mostra}\label{tab:execucao}\\
+\hline
+\cabtab \cab{Alteração} & \cab{Entrega 2} & \cab{Versão final} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Alteração} & \cab{Entrega 2} & \cab{Versão final} \\ \hline
+\endhead
+\hline
+\endfoot
+Ciclo Entrada $\leftrightarrow$ Vagas & Estrutura com ciclo: \idb{vagasParaEntrada} e \idb{entradaParaVagas} ligavam os dois módulos nos dois sentidos; \idb{GerenciadorVagasCP} tinha as portas \idb{entradaContabilizada} e \idb{saidaContabilizada} e \idb{ControleVagas} as contagens do dia. & Removidos \idb{entradaParaVagas}, \idb{saidaParaVagas}, as portas proxy \idb{entradasVagas} e \idb{saidasVagas} e as portas de contagem; \idf{GerenciadorVagasCP} só tem \idf{deteccaoVaga} e \idf{ocupacao}. \\ \hline
+Administração com dois controladores & \idb{ControladorAdministracaoCP} tinha ocupação e estatísticas; as entradas e saídas iam para o módulo de vagas. & \idf{MonitorOperacaoCP} (atividade \idf{MonitorOperacaoAC}, 3 ações) conta entradas e saídas; \idf{ControladorAdministracaoCP} (atividade \idf{AdministracaoAC}, 1 ação) só valida a configuração; o sistema liga \idf{entradaParaAdm} e \idf{saidaParaAdm} à administração. \\ \hline
+Identificação única no totem & \idb{LeitorQRCodeCP} com \idb{QRCodeIPT}, \idb{QRCodeOPT} e \idb{QRCodeCN}; o controlador tinha \idb{qrTotem} e \idb{placaTotem}. O requisito \rqb{1.3.2} era satisfeito por \idb{LeitorQRCodeCP}. & Removidos o leitor, as portas e o conector de QR Code; \idf{InterfaceTotemCP} envia \idf{identificacaoSessao} (\idf{ConsultaSessao}) a \idf{ControladorPagamentoCP} por \idf{identificacaoParaControle}; \rqf{1.3.2} é satisfeito por \idf{InterfaceTotemCP}. \\ \hline
+Pré-condições verificadas nos executáveis & Sem visão de execução. & As 5 ações com pré-condição têm executável com \texttt{return ;} no início: \idf{CalcularTarifaEX}, \idf{RegistrarEntradaEX}, \idf{RegistrarPagamentoEX}, \idf{RegistrarSaidaEX}, \idf{ValidarConfiguracaoEX}. \\ \hline
+Ocupação sem acumular & Sem visão comportamental (a ocupação vinha de contagens de entradas e saídas). & \idf{AtualizarOcupacaoAN} tem um só parâmetro, o estado dos sensores, e \idf{VagasAC} não tem \textit{datastore}; os contadores do dia guardam \idf{ultimaEntrada} e \idf{ultimaSaida} em \idf{fluxoAtual}. \\ \hline
+Horários e tempo de permanência & \idb{SessaoEstacionamento} sem tempo de permanência; \idb{RegistroPagamento} sem tolerância. & \idf{SessaoEstacionamento} ganhou \idf{tempoPermanencia} e \idf{RegistroPagamento} ganhou \idf{tolerancia}; \idf{CalcularTarifaEX} usa o tempo da sessão. \\ \hline
+Executáveis compatíveis com a ferramenta & Sem visão de execução. & Nenhum dos 15 executáveis usa \texttt{new}; os valores são declarados com \texttt{let}. \\ \hline
+Emergência simplificada & Sem visão comportamental. & Nenhuma das 15 ações trata só de emergência; a regra está em \idf{VerificarLiberacaoSaidaEQ} (parâmetro \idf{emergencia}), que satisfaz \rqf{1.2.6}. \\ \hline
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

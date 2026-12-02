@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Gera as tabelas do documento de mudancas a partir dos tres modelos SysADL.
+"""Gera as tabelas do documento de mudancas a partir dos tres modelos SysADL
+(Entrega 1, Entrega 2 e versao final = EstacionamentoSystemRevisado.sysadl).
 
 Uso: python3 gerar-tabelas.py   (ou `make tabelas`)
 Escreve tabelas/*.tex. Nao editar esses arquivos a mao.
 Identificadores saem etiquetados por versao (\\ida = Entrega 1, \\idb = Entrega 2,
 \\idf = Final); verificar.py confere cada um contra o modelo da versao.
 """
+import json
 import re
 import subprocess
 from collections import Counter
@@ -22,6 +24,9 @@ CAB = "% GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a m
 TAG = {"e1": "a", "e2": "b", "fin": "f", "f": "f"}
 
 E1, E2, F = (modelo.carregar(k) for k in ("e1", "e2", "fin"))
+V = AQUI / "versoes"
+FINAL_TXT = (V / "final-relatorio.txt").read_text(encoding="utf-8")
+CENARIOS = json.loads((V / "final-scenarios.json").read_text(encoding="utf-8"))["models"]["EstacionamentoSystemRevisado.sysadl"]["scenarios"]
 
 
 # ------------------------------------------------------------------ helpers
@@ -50,11 +55,6 @@ def tabela(arq, caption, label, larguras, cols, linhas):
             o.append(" & ".join(l) + r" \\ \hline")
     o += [r"\end{longtable}", r"\end{tabelaabnt}", FONTE, ""]
     (SAIDA / arq).write_text("\n".join(o), encoding="utf-8")
-
-
-def estr(M):
-    """Componentes sem as multiplicidades (a versao final so acrescenta multiplicidades)."""
-    return {n: {**c, "pmult": {}, "inst": [(a, b, "", d) for a, b, _, d in c["inst"]]} for n, c in M["comps"].items()}
 
 
 def ordem(num):
@@ -87,14 +87,6 @@ def n_dup_bind(c):
 def paginas(pdf):
     s = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True).stdout
     return re.search(r"Pages:\s+(\d+)", s).group(1)
-
-
-def commit(trecho):
-    """Hash curto do commit cujo assunto contem `trecho` (os hashes mudam se o historico for reescrito)."""
-    h = subprocess.run(["git", "log", "-1", "--format=%h", "--grep", trecho], cwd=RAIZ,
-                       capture_output=True, text=True, check=True).stdout.strip()
-    assert h, trecho
-    return h
 
 
 def base(p):
@@ -133,11 +125,17 @@ def resumo():
         return "%d atividades, %d ações, %d restrições" % (
             len(M["atividades"]), len(M["acoes"]), len(M["restricoes"]))
 
+    def exe(M):
+        return str(len(M["executaveis"])) if M["executaveis"] else "---"
+
+    def ds(M):
+        return str(sum(len(v) for v in M["datastores"].values())) if M["atividades"] else "---"
+
     linhas = [
         ["Data e referência",
          "16/09/2026 (data dos arquivos)",
          "Relatório ``Outubro - 2026''; commit \\texttt{2f6e032} (07/10/2026)",
-         "Relatório ``Dezembro - 2026''; árvore de trabalho após o commit \\texttt{%s} (30/11/2026)" % commit("layout legivel")],
+         "Relatório ``Dezembro - 2026''; modelo \\texttt{Estacionamento\\-System\\-Revisado\\-.sysadl}"],
         ["Pacotes", *(str(len(M["pacotes"])) for M in (E1, E2, F))],
         ["Componentes (\\textit{component def})", f(E1), f(E2), f(F)],
         ["Definições de porta", pc(E1), pc(E2), pc(F)],
@@ -146,8 +144,11 @@ def resumo():
         ["Datatypes e enumerações", *("%d e %d" % (len(M["datatypes"]), len(M["enums"])) for M in (E1, E2, F))],
         ["Requisitos", rqs(E1), rqs(E2), rqs(F)],
         ["Visão comportamental", comp(E1), comp(E2), comp(F)],
+        ["\\textit{Datastores}", ds(E1), ds(E2), ds(F)],
+        ["Visão de execução (executáveis)", exe(E1), exe(E2), exe(F)],
         ["Alocações (atividade para componente)", *(str(len(M["alocacoes"])) for M in (E1, E2, F))],
-        ["Páginas do relatório", "12", "23", paginas(RAIZ / "relatorio" / "main.pdf")],
+        ["Alocações (executável para ação)", *(str(len(M["alocExec"])) if M["alocExec"] else "---" for M in (E1, E2, F))],
+        ["Páginas do relatório", "12", "23", paginas(V / "final-relatorio.pdf")],
         ["Nota", "Não consta nas fontes", "9,0", "Ainda não avaliada"],
         ["Feedback do professor",
          "Requisitos bons; IBD com decisões fracas, sem módulos/hierarquia; relatório bom; forte referência ao Midway",
@@ -220,9 +221,8 @@ def componentes():
         linhas.append([i("e2", n), tipo_comp(E2, n), orig, obs])
     assert cobertos == set(E1["comps"]), set(E1["comps"]) - cobertos
     assert set(ORIGEM) == set(E2["comps"])
-    assert estr(E2) == estr(F)
-    tabela("componentes.tex", "Componentes: Entrega 2 e origem provável na Entrega 1", "tab:componentes",
-           [0.23, 0.12, 0.26, 0.25], ["Componente (Entrega 2 = Final)", "Tipo", "Origem na Entrega 1", "Observação"], linhas)
+    tabela("componentes.tex", "Componentes da Entrega 2 e origem provável na Entrega 1", "tab:componentes",
+           [0.23, 0.12, 0.26, 0.25], ["Componente (Entrega 2)", "Tipo", "Origem na Entrega 1", "Observação"], linhas)
 
 
 def portas_conectores():
@@ -253,8 +253,7 @@ def portas_conectores():
         ["Adicionados", il("e2", sorted(c2 - c1)), "%d" % len(c2 - c1)],
         ["Mantidos", il("e2", sorted(c1 & c2)), "%d" % len(c1 & c2)],
     ]
-    assert E2["portas"] == F["portas"] and E2["conectores"] == F["conectores"]
-    tabela("portas-conectores.tex", "Portas e conectores: Entrega 1 para Entrega 2 (Final idêntica à Entrega 2)",
+    tabela("portas-conectores.tex", "Portas e conectores: Entrega 1 para Entrega 2",
            "tab:portas", [0.14, 0.63, 0.10], ["Situação", "Elementos", "Qtd."], linhas)
 
 
@@ -285,8 +284,7 @@ def tipos():
         linhas.append([i("e2", n), "adicionada", il("e2", e2[n])])
     for n in sorted(set(e1) & set(e2)):
         linhas.append([i("e2", n), "mantida" if e1[n] == e2[n] else "alterada", il("e2", e2[n])])
-    assert E2["datatypes"] == F["datatypes"] and E2["enums"] == F["enums"]
-    tabela("tipos.tex", "Datatypes e enumerações: Entrega 1 para Entrega 2 (Final idêntica à Entrega 2)",
+    tabela("tipos.tex", "Datatypes e enumerações: Entrega 1 para Entrega 2",
            "tab:tipos", [0.30, 0.13, 0.44], ["Tipo", "Situação", "Atributos / literais"], linhas)
 
 
@@ -341,33 +339,124 @@ def ibd():
             linhas.append([i(v, n), "E1" if v == "e1" else "E2", str(len(c["inst"])), str(len(c["conn"])),
                            str(len(c["deleg"])), str(len(c["portas"])),
                            "%d / %d" % (n_dup_nomes(c), n_dup_bind(c))])
-    assert estr(E2) == estr(F)
-    tabela("ibd.tex", "Hierarquia dos componentes compostos (Final idêntica à Entrega 2, a menos das multiplicidades). Repetidos: nomes de porta repetidos entre instâncias / pares de \\textit{bindings} repetidos", "tab:ibd",
+    tabela("ibd.tex", "Hierarquia dos componentes compostos na Entrega 1 e na Entrega 2. Repetidos: nomes de porta repetidos entre instâncias / pares de \\textit{bindings} repetidos", "tab:ibd",
            [0.17, 0.08, 0.13, 0.14, 0.14, 0.08, 0.12],
            ["Composto", "Versão", "Instâncias", "Conectores", "Delegações", "Portas", "Repetidos"], linhas)
 
 
 # ------------------------------------------------------ 3. E2 -> Final
-def multiplicidades():
-    """Instancias e portas cuja multiplicidade difere da Entrega 2 (so a versao final as declara)."""
-    def mu(s):
-        return re.sub(r"\s+", "", s).strip("[]").replace(",", "..").replace("-1", "*") if s else "---"
+def mu(m):
+    return re.sub(r"\s+", "", m).strip("[]").replace(",", "..").replace("-1", "*") if m else "---"
 
+
+def celula(rem, add):
+    """Celula com o que saiu ($-$) e o que entrou (+)."""
+    p = []
+    if rem:
+        p.append("$-$ " + ", ".join(rem))
+    if add:
+        p.append("+ " + ", ".join(add))
+    return r"\newline ".join(p) if p else "---"
+
+
+def estrutura():
+    """Diferencas estruturais Entrega 2 -> Final (so o que o modelo declara)."""
+    def par(titulo, a, b):
+        rem, add = sorted(set(a) - set(b)), sorted(set(b) - set(a))
+        return [titulo, il("e2", rem), il("fin", add), "%d / %d" % (len(rem), len(add))]
+
+    linhas = ["Definições",
+              par("Pacotes", E2["pacotes"], F["pacotes"]),
+              par("Componentes (\\textit{component def})", E2["comps"], F["comps"]),
+              par("Definições de porta", E2["portas"], F["portas"]),
+              par("Definições de conector", E2["conectores"], F["conectores"]),
+              par("Datatypes", E2["datatypes"], F["datatypes"]),
+              par("Enumerações", E2["enums"], F["enums"]),
+              "Datatypes alterados (atributos)"]
+    nalt = 0
+    for n in F["datatypes"]:
+        if n in E2["datatypes"] and E2["datatypes"][n] != F["datatypes"][n]:
+            a, b = E2["datatypes"][n], F["datatypes"][n]
+            rem, add = [x for x in a if x not in b], [x for x in b if x not in a]
+            linhas.append([i("fin", n), il("e2", rem), il("fin", add), "%d / %d" % (len(rem), len(add))])
+            nalt += 1
+    assert E2["enums"] == F["enums"]
+    linhas.append("Requisitos")
+    rf = {r["id"]: r for r in F["reqs"]}
+    r2 = {r["id"]: r for r in E2["reqs"]}
+    assert set(r2) <= set(rf)
+    novos = [rf[k] for k in sorted(set(rf) - set(r2), key=ordem)]
+    assert not (set(r2) - set(rf))
+    linhas.append(["Requisitos novos", "---", ", ".join(rq("fin", r["id"]) + " " + i("fin", r["nome"]) for r in novos),
+                   "0 / %d" % len(novos)])
+    tabela("estrutura.tex", "Diferenças estruturais da Entrega 2 para a versão final (extraídas dos modelos)", "tab:estrutura",
+           [0.25, 0.25, 0.30, 0.10], ["Elemento", "Removidos (Entrega 2)", "Adicionados (Final)", "$-$ / +"], linhas)
+    return nalt, len(novos)
+
+
+def alterados():
+    """Componentes que existem nas duas versoes e mudaram (portas, instancias, conectores, delegacoes)."""
+    def pares(v, xs):
+        return [i(v, n) + ": " + i(v, t) for n, t in sorted(xs)]
+
+    linhas = []
+    cont = Counter()
+    for n, b in F["comps"].items():
+        if n not in E2["comps"]:
+            continue
+        a = E2["comps"][n]
+        pa, pb = set(a["portas"]), set(b["portas"])
+        ia = {x[0]: (x[1], tuple(sorted(x[3]))) for x in a["inst"]}
+        ib = {x[0]: (x[1], tuple(sorted(x[3]))) for x in b["inst"]}
+        rem_i = sorted(k for k in ia if k not in ib)
+        add_i = sorted(k for k in ib if k not in ia)
+        mud_i = sorted(k for k in ia if k in ib and ia[k] != ib[k])
+        ca, cb = {x[0] for x in a["conn"]}, {x[0] for x in b["conn"]}
+        da, db = set(a["deleg"]), set(b["deleg"])
+        if pa == pb and not (rem_i or add_i or mud_i) and ca == cb and da == db:
+            continue
+        cont["comps"] += 1
+        cont["port_add"] += len(pb - pa)
+        cont["port_rem"] += len(pa - pb)
+        cont["conn_add"] += len(cb - ca)
+        cont["conn_rem"] += len(ca - cb)
+        cont["deleg_add"] += len(db - da)
+        cont["deleg_rem"] += len(da - db)
+        cont["inst_add"] += len(add_i)
+        cont["inst_rem"] += len(rem_i)
+        dl = lambda v, xs: [i(v, x) + r" \seta{} " + i(v, y) for x, y in sorted(xs)]
+        inst_rem = [i("e2", k) + ": " + i("e2", ia[k][0]) for k in rem_i]
+        inst_add = [i("fin", k) + ": " + i("fin", ib[k][0]) for k in add_i]
+        inst_add += [i("fin", k) + " (portas usadas)" for k in mud_i]
+        linhas.append([i("fin", n),
+                       celula(pares("e2", pa - pb), pares("fin", pb - pa)),
+                       celula(inst_rem, inst_add),
+                       celula([i("e2", x) for x in sorted(ca - cb)], [i("fin", x) for x in sorted(cb - ca)]),
+                       celula(dl("e2", da - db), dl("fin", db - da))])
+    tabela("alterados.tex", "Componentes alterados da Entrega 2 para a versão final (portas, instâncias, conectores e delegações)",
+           "tab:alterados", [0.15, 0.20, 0.22, 0.16, 0.18],
+           ["Componente", "Portas", "Instâncias", "Conectores", "Delegações"], linhas)
+    return cont
+
+
+def multiplicidades():
+    """Instancias e portas cuja multiplicidade difere da Entrega 2."""
     linhas = ["Instâncias"]
     ni = npt = 0
     for n, c in F["comps"].items():
-        antes = {x[0]: x[2] for x in E2["comps"][n]["inst"]}
+        antes = {x[0]: x[2] for x in E2["comps"].get(n, {"inst": []})["inst"]}
         for nome, tipo, m, _ in c["inst"]:
-            if m and m != antes[nome]:
-                linhas.append([i("f", n + "." + nome), mu(antes[nome]), mu(m)])
+            if m and m != antes.get(nome, ""):
+                linhas.append([i("fin", n + "." + nome), mu(antes.get(nome, "")), mu(m)])
                 ni += 1
     linhas.append("Portas")
     for n, c in F["comps"].items():
         for p, m in c["pmult"].items():
-            assert p not in E2["comps"][n]["pmult"]
-            linhas.append([i("f", n + "." + p), mu(""), mu(m)])
+            assert p not in E2["comps"].get(n, {"pmult": {}})["pmult"]
+            novo = p not in {x for x, _ in E2["comps"].get(n, {"portas": []})["portas"]}
+            linhas.append([i("fin", n + "." + p), "(porta nova)" if novo else mu(""), mu(m)])
             npt += 1
-    tabela("multiplicidades.tex", "Multiplicidades acrescentadas na versão final", "tab:mult",
+    tabela("multiplicidades.tex", "Multiplicidades da versão final em relação à Entrega 2", "tab:mult",
            [0.52, 0.18, 0.18], ["Elemento", "Entrega 2", "Final"], linhas)
     return ni, npt
 
@@ -381,11 +470,22 @@ def comportamento():
     linhas = []
     for a, ctrl in F["alocacoes"]:
         acoes = [t for _, t in F["atividades"][a]]
-        linhas.append([i("f", a), i("f", ctrl), i("f", mod[ctrl]), il("f", acoes, ", ")])
-    assert sum(len(v) for v in F["atividades"].values()) == len(F["acoes"]) == 13
-    assert len(F["restricoes"]) == 16 and len(F["alocacoes"]) == len(F["atividades"]) == 5
-    tabela("atividades.tex", "Atividades, alocação e ações (versão final)", "tab:atividades",
-           [0.17, 0.20, 0.19, 0.30], ["Atividade", "Alocada a", "Módulo", "Ações"], linhas)
+        ds = [n for n, _ in F["datastores"][a]]
+        linhas.append([i("fin", a), i("fin", ctrl), i("fin", mod[ctrl]), il("fin", acoes, ", "), il("fin", ds, ", ")])
+    assert sum(len(v) for v in F["atividades"].values()) == len(F["acoes"]) == 15
+    assert len(F["restricoes"]) == 19 and len(F["alocacoes"]) == len(F["atividades"]) == 6
+    tabela("atividades.tex", "Atividades, alocação, ações e \\textit{datastores} (versão final)", "tab:atividades",
+           [0.17, 0.20, 0.19, 0.24, 0.13], ["Atividade", "Alocada a", "Módulo", "Ações", "\\textit{Datastore}"], linhas)
+
+    # pre-condicao verificada no corpo do executavel = "return ;" sem valor
+    aloc = {an: ex for ex, an in F["alocExec"]}
+    assert len(aloc) == len(F["alocExec"]) == len(F["executaveis"]) == len(F["acoes"])
+    assert set(aloc) == set(F["acoes"]) and set(aloc.values()) == set(F["executaveis"])
+    ret_vazio = {ex for ex, d in F["executaveis"].items() if re.search(r"return\s*;", d["corpo"])}
+    com_pre = {aloc[an] for an, d in F["acoes"].items() if d["pre"]}
+    assert ret_vazio == com_pre, (ret_vazio, com_pre)
+    for an, ex in aloc.items():       # mesmos parametros da acao (nomes de tipo; sem conferir nomes de pino)
+        assert an.replace("AN", "") == ex.replace("EX", ""), (an, ex)
 
     linhas = []
     usadas = set()
@@ -398,65 +498,191 @@ def comportamento():
             if d["pre"]:
                 assert d["pre"] in F["restricoes"]
                 usadas.add(d["pre"])
-                pre = i("f", d["pre"])
-            linhas.append([i("f", t), i("f", a), i("f", d["post"]), pre or "---"])
+                pre = i("fin", d["pre"])
+            ex = aloc[t]
+            linhas.append([i("fin", t), i("fin", a), i("fin", d["post"]), pre or "---",
+                           i("fin", ex) + (" (verifica a pré-condição)" if d["pre"] else "")])
     assert usadas == set(F["restricoes"]), set(F["restricoes"]) - usadas
-    tabela("acoes.tex", "Ações, pós-condições e pré-condições (versão final)", "tab:acoes",
-           [0.26, 0.16, 0.27, 0.16], ["Ação", "Atividade", "Pós-condição", "Pré-condição"], linhas)
+    tabela("acoes.tex", "Ações, restrições e executáveis (versão final)", "tab:acoes",
+           [0.20, 0.13, 0.22, 0.18, 0.19], ["Ação", "Atividade", "Pós-condição", "Pré-condição", "Executável"], linhas)
+    return len(com_pre), len({d["pre"] for d in F["acoes"].values() if d["pre"]})
+
+
+def cenarios():
+    assert len(CENARIOS) == 6
+    linhas = []
+    for k, sc in enumerate(CENARIOS, 1):
+        assert sc["name"].startswith("C%d " % k)
+        inp = {ch.split(".", 1)[1]: v for ch, v in sc["inputs"].items()}
+        exp = {ch.split(".")[-1]: v for ch, v in sc["expected"].items()}
+        ent, sai = exp["cmdCancelaEntrada"], exp["cmdCancelaSaida"]
+        m = re.search(r"(?m)^C%d\s.*?(Abrir|Fechar) / (Abrir|Fechar)\s+Aprovado" % k, FINAL_TXT)
+        assert m and (m.group(1), m.group(2)) == (ent, sai), (k, m and m.groups(), ent, sai)
+        vaga = inp["vagas.sensorVaga.statusVaga"]["status"]
+        emer = inp["administracao.painelOperador.comandoEmergenciaOp"]
+        ident = inp["pagamento.interfaceTotem.identificacaoSessao"]
+        por = "qrCode" if ident["qrCode"]["codigo"] else "placa"
+        saida = inp["bancoDados.sessaoSaidaDB.sessaoEnv"]
+        pago = inp["pagamento.interfaceTotem.confirmacaoPagamento"]["valor"]
+        sit = "%s no sensor de vaga; emergência %s; totem identifica por %s e recebe R\\$ %d; sessão na saída: %s" % (
+            i("fin", vaga), i("fin", emer), i("fin", por), pago,
+            i("fin", saida["statusPagamento"]) if saida["encontrada"] else "não encontrada")
+        for x in (vaga, emer, saida["statusPagamento"], ent, sai):
+            assert x in F["tokens"], x
+        linhas.append([sc["name"],
+                       sit, "%s / %s" % (i("fin", ent), i("fin", sai)), "Aprovado"])
+    tabela("cenarios.tex", "Cenários de \\texttt{execution/scenarios.json} e resultado informado no relatório final (seção 9.1)",
+           "tab:cenarios", [0.20, 0.42, 0.14, 0.11], ["Cenário", "Entradas que o definem", "Esperado (entrada / saída)", "Resultado"], linhas)
+    return len(linhas)
+
+
+def execucao():
+    """Alteracoes da secao 9.2 do relatorio final, com o que o modelo permite conferir."""
+    c2, cf = E2["comps"], F["comps"]
+    sis2 = {x[0] for x in c2["SistemaEstacionamentoCP"]["conn"]}
+    # (1) ciclo: na Entrega 2 a entrada recebia a ocupacao e a ocupacao recebia a entrada
+    assert {"vagasParaEntrada", "entradaParaVagas"} <= sis2
+    ciclo = ["entradasVagas", "saidasVagas", "entradaParaVagas", "saidaParaVagas", "entradaContabilizada", "saidaContabilizada"]
+    assert all(t in E2["tokens"] and t not in F["tokens"] for t in ciclo)
+    assert F["datatypes"]["ControleVagas"] == ["vagasOcupadas", "vagasLivres", "lotado"]
+    assert [n for n, _ in cf["GerenciadorVagasCP"]["portas"]] == ["deteccaoVaga", "ocupacao"] or \
+        sorted(n for n, _ in cf["GerenciadorVagasCP"]["portas"]) == ["deteccaoVaga", "ocupacao"]
+    # (2) administracao em dois controladores
+    assert [x[1] for x in cf["ModuloAdministracaoCP"]["inst"]].count("MonitorOperacaoCP") == 1
+    assert {"entradaParaAdm", "saidaParaAdm"} <= {x[0] for x in cf["SistemaEstacionamentoCP"]["conn"]}
+    assert len(F["atividades"]["AdministracaoAC"]) == 1 and len(F["atividades"]["MonitorOperacaoAC"]) == 3
+    # (3) identificacao unica no totem
+    for t in ("LeitorQRCodeCP", "QRCodeIPT", "QRCodeOPT", "QRCodeCN", "qrTotem", "placaTotem", "placaDigitada"):
+        assert t in E2["tokens"] and t not in F["tokens"], t
+    assert dict(cf["InterfaceTotemCP"]["portas"])["identificacaoSessao"] == "ConsultaSessaoOPT"
+    assert dict(cf["ControladorPagamentoCP"]["portas"])["identificacaoTotem"] == "ConsultaSessaoIPT"
+    r2 = {r["id"]: r for r in E2["reqs"]}
+    rf = {r["id"]: r for r in F["reqs"]}
+    assert r2["1.3.2"]["sat"] == ["EstacionamentoComponents.LeitorQRCodeCP"]
+    assert rf["1.3.2"]["sat"][0] == "EstacionamentoComponents.InterfaceTotemCP"
+    # (4) pre-condicoes nos executaveis (conferidas em comportamento())
+    aloc = {an: ex for ex, an in F["alocExec"]}
+    pre_ex = sorted(aloc[an] for an, d in F["acoes"].items() if d["pre"])
+    assert len(pre_ex) == 5
+    # (5) ocupacao sem acumular; contadores com a ultima placa
+    assert [t for _, t in F["atividades"]["VagasAC"]] == ["AtualizarOcupacaoAN"] and not F["datastores"]["VagasAC"]
+    assert len(F["executaveis"]["AtualizarOcupacaoEX"]["params"]) == 1
+    assert F["datatypes"]["FluxoVeiculos"] == ["entradasDia", "saidasDia", "ultimaEntrada", "ultimaSaida"]
+    assert F["datastores"]["MonitorOperacaoAC"] == [("fluxoAtual", "FluxoVeiculos")]
+    # (6) tempo de permanencia e tolerancia
+    assert "tempoPermanencia" not in E2["datatypes"]["SessaoEstacionamento"] and "tempoPermanencia" in F["datatypes"]["SessaoEstacionamento"]
+    assert "tolerancia" in F["datatypes"]["RegistroPagamento"] and "tolerancia" not in E2["datatypes"]["RegistroPagamento"]
+    assert "sessao->tempoPermanencia" in F["executaveis"]["CalcularTarifaEX"]["corpo"]
+    assert "limiteSaida" in F["datatypes"]["SessaoEstacionamento"] and "horarioEntrada" not in F["executaveis"]["CalcularTarifaEX"]["corpo"]
+    # (7) executaveis sem "new"
+    assert not any(re.search(r"\bnew\b", d["corpo"]) for d in F["executaveis"].values())
+    assert sum(1 for d in F["executaveis"].values() if re.search(r"\blet\s+\w+\s*:", d["corpo"])) >= 10
+    # (8) emergencia simplificada
+    assert not any("Emergencia" in n for n in F["acoes"])
+    assert "emergencia" in F["executaveis"]["VerificarLiberacaoSaidaEX"]["corpo"]
+    assert rf["1.2.6"]["sat"][1] == "EstacionamentoComportamento.VerificarLiberacaoSaidaEQ"
+
+    linhas = [
+        ["Ciclo Entrada $\\leftrightarrow$ Vagas",
+         "Estrutura com ciclo: %s e %s ligavam os dois módulos nos dois sentidos; %s tinha as portas %s e %s e %s as contagens do dia."
+         % (i("e2", "vagasParaEntrada"), i("e2", "entradaParaVagas"), i("e2", "GerenciadorVagasCP"), i("e2", "entradaContabilizada"),
+            i("e2", "saidaContabilizada"), i("e2", "ControleVagas")),
+         "Removidos %s, %s, as portas proxy %s e %s e as portas de contagem; %s só tem %s e %s."
+         % (i("e2", "entradaParaVagas"), i("e2", "saidaParaVagas"), i("e2", "entradasVagas"), i("e2", "saidasVagas"),
+            i("fin", "GerenciadorVagasCP"), i("fin", "deteccaoVaga"), i("fin", "ocupacao"))],
+        ["Administração com dois controladores",
+         "%s tinha ocupação e estatísticas; as entradas e saídas iam para o módulo de vagas." % i("e2", "ControladorAdministracaoCP"),
+         "%s (atividade %s, 3 ações) conta entradas e saídas; %s (atividade %s, 1 ação) só valida a configuração; o sistema liga %s e %s à administração."
+         % (i("fin", "MonitorOperacaoCP"), i("fin", "MonitorOperacaoAC"), i("fin", "ControladorAdministracaoCP"),
+            i("fin", "AdministracaoAC"), i("fin", "entradaParaAdm"), i("fin", "saidaParaAdm"))],
+        ["Identificação única no totem",
+         "%s com %s, %s e %s; o controlador tinha %s e %s. O requisito %s era satisfeito por %s."
+         % (i("e2", "LeitorQRCodeCP"), i("e2", "QRCodeIPT"), i("e2", "QRCodeOPT"), i("e2", "QRCodeCN"),
+            i("e2", "qrTotem"), i("e2", "placaTotem"), rq("e2", "1.3.2"), i("e2", "LeitorQRCodeCP")),
+         "Removidos o leitor, as portas e o conector de QR Code; %s envia %s (%s) a %s por %s; %s é satisfeito por %s."
+         % (i("fin", "InterfaceTotemCP"), i("fin", "identificacaoSessao"), i("fin", "ConsultaSessao"), i("fin", "ControladorPagamentoCP"),
+            i("fin", "identificacaoParaControle"), rq("fin", "1.3.2"), i("fin", "InterfaceTotemCP"))],
+        ["Pré-condições verificadas nos executáveis",
+         "Sem visão de execução.",
+         "As 5 ações com pré-condição têm executável com \\texttt{return ;} no início: %s." % il("fin", pre_ex)],
+        ["Ocupação sem acumular",
+         "Sem visão comportamental (a ocupação vinha de contagens de entradas e saídas).",
+         "%s tem um só parâmetro, o estado dos sensores, e %s não tem \\textit{datastore}; os contadores do dia guardam %s e %s em %s."
+         % (i("fin", "AtualizarOcupacaoAN"), i("fin", "VagasAC"), i("fin", "ultimaEntrada"), i("fin", "ultimaSaida"), i("fin", "fluxoAtual"))],
+        ["Horários e tempo de permanência",
+         "%s sem tempo de permanência; %s sem tolerância." % (i("e2", "SessaoEstacionamento"), i("e2", "RegistroPagamento")),
+         "%s ganhou %s e %s ganhou %s; %s usa o tempo da sessão."
+         % (i("fin", "SessaoEstacionamento"), i("fin", "tempoPermanencia"), i("fin", "RegistroPagamento"), i("fin", "tolerancia"),
+            i("fin", "CalcularTarifaEX"))],
+        ["Executáveis compatíveis com a ferramenta",
+         "Sem visão de execução.",
+         "Nenhum dos 15 executáveis usa \\texttt{new}; os valores são declarados com \\texttt{let}."],
+        ["Emergência simplificada",
+         "Sem visão comportamental.",
+         "Nenhuma das 15 ações trata só de emergência; a regra está em %s (parâmetro %s), que satisfaz %s."
+         % (i("fin", "VerificarLiberacaoSaidaEQ"), i("fin", "emergencia"), rq("fin", "1.2.6"))],
+    ]
+    tabela("execucao.tex", "Alterações feitas a partir da execução (seção 9.2 do relatório final) e o que o modelo mostra",
+           "tab:execucao", [0.17, 0.35, 0.35], ["Alteração", "Entrega 2", "Versão final"], linhas)
+    return len(linhas)
 
 
 def rastreabilidade():
     r2 = {r["id"]: r for r in E2["reqs"]}
     rf = {r["id"]: r for r in F["reqs"]}
-    assert set(r2) <= set(rf)
     linhas = []
-    novos = 0
+    novos = mudados = 0
     for num in sorted(rf, key=ordem):
         b = rf[num]
         a = r2.get(num)
+        dep = lambda v, r: il(v, [curto(x) for x in r["sat"]])
         if a is None:
             novos += 1
-            linhas.append([rq("f", num) + " " + i("f", b["nome"]), "(requisito novo)", il("f", [curto(x) for x in b["sat"]])])
+            linhas.append([rq("fin", num) + " " + i("fin", b["nome"]), "(requisito novo)", dep("fin", b)])
             continue
         assert a["nome"] == b["nome"]
         if a["sat"] != b["sat"]:
-            ant = il("e2", [curto(x) for x in a["sat"]]) if a["sat"] else "---"
-            linhas.append([rq("f", num) + " " + i("f", b["nome"]), ant, il("f", [curto(x) for x in b["sat"]])])
-    assert len(linhas) == 7 and novos == 2, (len(linhas), novos)
-    comp = sum(1 for r in F["reqs"] if r["sat"])
+            mudados += 1
+            linhas.append([rq("fin", num) + " " + i("fin", b["nome"]), dep("e2", a) if a["sat"] else "---", dep("fin", b)])
+    sem = [r["id"] for r in F["reqs"] if not r["sat"]]
+    assert sem == ["2.0"]
+    assert all(r2[k]["der"] == rf[k]["der"] for k in r2)          # derive nao mudou
+    assert r2["1.5"]["sat"] == ["EstacionamentoComponents.ControladorAdministracaoCP"]
+    assert rf["1.5"]["sat"][0] == "EstacionamentoComponents.MonitorOperacaoCP"
+    assert [k for k in r2 if not r2[k]["sat"]] == ["1.2", "2.0", "2.1", "2.2", "2.3", "2.4"]
+    inalt = len(F["reqs"]) - mudados - novos
     tabela("rastreabilidade.tex", "Requisitos cujo \\textit{satisfied by} mudou ou que são novos na versão final",
-           "tab:rastr", [0.34, 0.21, 0.32], ["Requisito", "Entrega 2", "Final"], linhas)
-    return comp, len(F["reqs"]), [r["id"] for r in F["reqs"] if not r["sat"]]
+           "tab:rastr", [0.30, 0.30, 0.34], ["Requisito", "Entrega 2", "Final"], linhas)
+    return sum(1 for r in F["reqs"] if r["sat"]), len(F["reqs"]), sem, novos, mudados, inalt
 
 
-def diagramas():
-    out = subprocess.run(["git", "diff", "--name-status", "2f6e032", "--", "diagramas"],
-                         cwd=RAIZ, capture_output=True, text=True, check=True).stdout
-    grupos = [("Diagramas de atividade (AD)", "diagramas/AD "), ("Diagramas paramétricos (PD)", "diagramas/PD "),
-              ("BDD de comportamento", "diagramas/BDD Comportamento"),
-              ("BDDs estruturais", "diagramas/Block Definition"), ("IBDs", "diagramas/Internal Block"),
-              ("Diagrama de pacotes", "diagramas/Package"), ("Diagrama de requisitos", "diagramas/Requirements"),
-              ("Cópia duplicada do diagrama de requisitos (requesitos/, removida)", "diagramas/requesitos/")]
-    linhas = []
-    tot = Counter()
-    for nome, pre in grupos:
-        st = Counter(l.split("\t")[0] for l in out.splitlines() if l.split("\t")[1].startswith(pre))
-        linhas.append([nome, str(st["A"]), str(st["M"])])
-        tot.update(st)
-    assert sum(tot.values()) == len(out.splitlines())
-    linhas.append([r"\cab{Total}", str(tot["A"]), str(tot["M"])])
-    tabela("diagramas.tex", "Arquivos SVG em \\texttt{diagramas/} desde a Entrega 2 (\\texttt{git diff} contra \\texttt{2f6e032})",
-           "tab:diagramas", [0.50, 0.14, 0.16], ["Grupo", "Novos", "Alterados"], linhas)
-    return tot
-
-
-def relatorio():
-    rel = RAIZ / "relatorio"
-    tabs = sorted((rel / "secoes").glob("tab-*.tex"))
-    nsec = len(list((rel / "secoes").glob("[0-9][0-9]-*.tex")))
-    figs = len(list((rel / "figuras").glob("*.pdf")))
-    land = sum(p.read_text(encoding="utf-8").count(r"\begin{landscape}") for p in (rel / "secoes").glob("*.tex"))
-    return len(tabs), nsec, figs, land
+def aq():
+    rf = {r["id"]: r for r in F["reqs"]}
+    t6 = rf["2.6"]["texto"]
+    assert all(x in t6 for x in ("6 cancelas de entrada", "6 cancelas de saída", "4 totens", "100 vagas"))
+    m = {}
+    for n, c in F["comps"].items():
+        for nome, tipo, mm, _ in c["inst"]:
+            if mm:
+                m[n + "." + nome] = mu(mm)
+        for p, mm in c["pmult"].items():
+            m[n + "." + p] = mu(mm)
+    assert m["SistemaEstacionamentoCP.entrada"] == "1..6" and m["SistemaEstacionamentoCP.saida"] == "1..6"
+    assert m["SistemaEstacionamentoCP.pagamento"] == "1..4" and m["ModuloVagasCP.sensorVaga"] == "1..100"
+    assert m["ModuloVagasCP.painelVagas"] == "1..6"
+    sat = lambda num: il("fin", [curto(x) for x in rf[num]["sat"]])
+    linhas = [
+        [rq("fin", "2.6") + " " + i("fin", "EscalabilidadeNFR"),
+         "6 cancelas de entrada, 6 de saída, 4 totens e 100 vagas monitoradas, por cardinalidade (%d multiplicidades; Tabela \\ref{tab:mult}): %s, %s, %s, %s e %s."
+         % (len(m), i("fin", "entrada") + " [1..6]", i("fin", "saida") + " [1..6]", i("fin", "pagamento") + " [1..4]",
+            i("fin", "sensorVaga") + " [1..100]", i("fin", "painelVagas") + " [1..6]"), sat("2.6")],
+        [rq("fin", "2.7") + " " + i("fin", "ToleranciaFalhasNFR"),
+         "Emergência: o operador abre as cancelas de saída (parâmetro %s de %s); falha na leitura do QR Code: a sessão é identificada pela placa (%s)."
+         % (i("fin", "emergencia"), i("fin", "VerificarLiberacaoSaidaEQ"), i("fin", "IdentificarSessaoEQ")), sat("2.7")],
+    ]
+    tabela("aq.tex", "Atributos de qualidade novos na versão final", "tab:aq", [0.22, 0.46, 0.24],
+           ["Requisito", "Como o modelo trata", "\\textit{Satisfied by}"], linhas)
+    return len(m)
 
 
 # ----------------------------------------------------------- checklist
@@ -558,7 +784,7 @@ def checklist():
          "Entrega 1: 0 requisitos com \\textit{satisfied by}; Entrega 2: %d de %d. Faltavam %s, %s e %s a %s (resolvido na versão final)."
          % (sat2, len(E2["reqs"]), rq("e2", "1.2"), rq("e2", "2.0"), rq("e2", "2.1"), rq("e2", "2.4"))],
         ["Preencher tabela de alocação", ND,
-         "O item é ambíguo. Se for a alocação atividade-componente: a Entrega 2 não tem \\textit{allocations} e a versão final tem 5. Se for a tabela requisito $\\times$ componente: existe na Entrega 2 (Tabela 1 do relatório), incompleta."],
+         "O item é ambíguo. Se for a alocação atividade-componente: a Entrega 2 não tem \\textit{allocations} e a versão final tem %d (mais %d de executável para ação). Se for a tabela requisito $\\times$ componente: existe na Entrega 2 (Tabela 1 do relatório), incompleta." % (len(F["alocacoes"]), len(F["alocExec"]))],
         ["Numeração: falta %s" % rq("e2", "1.3.4"), OK, "%s é o requisito %s." % (i("e2", "VisualizarPrecificacaoFR"), rq("e2", "1.3.4"))],
         ["Revisar direção do \\textit{derive} (%s e %s)" % (i("e2", "ExibirVagasFR"), i("e2", "AtualizarVagasFR")), ND,
          "O \\textit{derive} é igual na Entrega 1 e na Entrega 2; não há como saber se foi revisado e mantido."],
@@ -572,15 +798,15 @@ def checklist():
         ["Definir como o mensalista é identificado na saída", ND,
          "Mensalista não aparece nos modelos; a saída identifica a sessão pela placa (%s)." % rq("e2", "1.2.3")],
         ["Trocar QR Code por código de barras", NAO,
-         "Marcado como feito, mas as três versões usam %s, %s e %s. A troca só existe na versão intermediária (não entregue)."
+         "Marcado como feito, mas as três versões usam QR Code (datatype %s e ticket com QR Code); na Entrega 2 havia ainda %s e %s, que a versão final removeu (seção \\ref{sec:exec}), mantendo o QR Code lido na tela do totem. A troca por código de barras só existe na versão intermediária (não entregue)."
          % (i("e2", "QRCode"), i("e2", "QRCodeIPT"), i("e2", "LeitorQRCodeCP"))],
         ["Novos dispositivos \\texttt{BotaoTicketCP}, \\texttt{LeitorCartaoCP}, \\texttt{LeitorCodigoBarrasCP}, \\texttt{InterfoneCP}", NAO,
-         "Nenhum existe na Entrega 2 nem na versão final, coerente com a manutenção do QR Code."],
+         "Nenhum existe na Entrega 2 nem na versão final (conferido nos dois modelos), coerente com a manutenção do QR Code."],
         r"Seção 4: relatório",
         ["Citar o Midway como estudo de caso e tabela Midway $\\times$ decisão $\\times$ justificativa", NAO,
          "``Midway'' não aparece nos três relatórios nem nos modelos."],
         ["Seção de decisões arquiteturais (contexto, decisão, alternativa)", NAO,
-         "Entrega 2: o sumário listava a seção 8, ausente no corpo. Resolvido na versão final (seção 9)."],
+         "Entrega 2: o sumário listava a seção 8, ausente no corpo. Resolvido na versão final (seção 10 do relatório final)."],
         ["Matriz de rastreabilidade requisito $\\times$ componente", OK,
          "Tabela 1 do relatório da Entrega 2 (incompleta: ver seção \\ref{sec:rastr})."],
         ["Um IBD por subsistema e visão geral", OK, "Seção 5 do relatório da Entrega 2: IBD do sistema e cinco IBDs de módulo."],
@@ -602,35 +828,39 @@ def main():
     tipos()
     r = requisitos()
     ibd()
+    n_dt, n_rnovos = estrutura()
+    alt = alterados()
     mult_i, mult_p = multiplicidades()
-    comportamento()
-    comp, tot, sem = rastreabilidade()
-    assert sem == ["2.0"]
-    dg = diagramas()
-    nt, ns, nf, land = relatorio()
+    n_pre_ex, n_pre = comportamento()
+    n_cen = cenarios()
+    n_exec = execucao()
+    comp, tot, sem, novos, mudados, inalt = rastreabilidade()
+    n_mult = aq()
     cont, d1, b1 = checklist()
     fatos = {
         "req_e1": r[0], "req_e2": r[1], "req_mantidos": r[2], "sat_e2": r[3],
-        "sat_f": comp, "req_f": tot, "mult_inst": mult_i, "mult_portas": mult_p, "sem_sat_f": ",".join(sem),
-        "svg_novos": dg["A"], "svg_alt": dg["M"],
-        "tabs_modelo": nt, "secoes": ns, "figuras": nf, "paisagem": land,
+        "sat_f": comp, "req_f": tot, "req_novos_f": novos, "sat_mudou": mudados, "sat_igual": inalt,
+        "mult_inst": mult_i, "mult_portas": mult_p, "mult_total": n_mult, "sem_sat_f": ",".join(sem),
         "chk_ok": cont["Atendido"], "chk_parte": cont["Atendido em parte"], "chk_outra": cont["Atendido de outra forma"],
         "chk_nao": cont["Não atendido"], "chk_nd": cont["Não determinável"],
-        "dup_nomes_e1": d1, "dup_bind_e1": b1,
-        "hashlayout": commit("layout legivel"),
-        "hashcomport": commit("visao comportamental"),
-        "paginasfinal": paginas(RAIZ / "relatorio" / "main.pdf"),
-        "chk_total": sum(cont.values()),
-        "decisoes": len(re.findall(r"(?m)^\d+ & ", (RAIZ / "relatorio" / "secoes" / "09-decisoes.tex").read_text(encoding="utf-8"))),
-        "relnaocommit": int(bool(subprocess.run(
-            ["git", "status", "--porcelain", "relatorio/main.tex", "relatorio/main.pdf"],
-            cwd=RAIZ, capture_output=True, text=True, check=True).stdout.strip())),
-        "rascunhousado": int(any("\\rascunho{" in p.read_text(encoding="utf-8")
-                                for p in (RAIZ / "relatorio" / "secoes").glob("*.tex"))),
+        "dup_nomes_e1": d1, "dup_bind_e1": b1, "chk_total": sum(cont.values()),
+        "f_ativ": len(F["atividades"]), "f_acoes": len(F["acoes"]), "f_restr": len(F["restricoes"]),
+        "f_aloc": len(F["alocacoes"]), "f_exec": len(F["executaveis"]), "f_alocexec": len(F["alocExec"]),
+        "f_ds": sum(len(v) for v in F["datastores"].values()), "f_pre": n_pre, "f_pre_ex": n_pre_ex,
+        "f_comps": len(F["comps"]), "f_bound": sum(1 for c in F["comps"].values() if c["boundary"]),
+        "f_conn": sum(len(c["conn"]) for c in F["comps"].values()), "f_deleg": sum(len(c["deleg"]) for c in F["comps"].values()),
+        "f_inst": sum(len(c["inst"]) for c in F["comps"].values()),
+        "f_portas": len(F["portas"]), "f_conectores": len(F["conectores"]), "f_dt": len(F["datatypes"]),
+        "e2_comps": len(E2["comps"]), "e2_portas": len(E2["portas"]), "e2_conectores": len(E2["conectores"]),
+        "e2_dt": len(E2["datatypes"]),
+        "e2_deleg": sum(len(c["deleg"]) for c in E2["comps"].values()),
+        "e2_conn": sum(len(c["conn"]) for c in E2["comps"].values()),
+        "e2_inst": sum(len(c["inst"]) for c in E2["comps"].values()),
+        "vagas_proxy_e2": len(E2["comps"]["ModuloVagasCP"]["portas"]), "vagas_proxy_f": len(F["comps"]["ModuloVagasCP"]["portas"]),
+        "adm_proxy_e2": len(E2["comps"]["ModuloAdministracaoCP"]["portas"]), "adm_proxy_f": len(F["comps"]["ModuloAdministracaoCP"]["portas"]),
+        "dt_alt": n_dt, "alt_comps": alt["comps"], "n_cen": n_cen, "n_exec_alt": n_exec,
+        "paginasfinal": paginas(V / "final-relatorio.pdf"),
     }
-    ativo = [l for l in (RAIZ / "relatorio" / "main.tex").read_text(encoding="utf-8").splitlines()
-             if l.startswith(r"\newcommand{\rascunho}")]
-    fatos["rascunhoativo"] = int(bool(ativo) and "[RASCUNHO" in ativo[0])
     (SAIDA / "fatos.tex").write_text(CAB + "\n".join(
         r"\expandafter\def\csname fato@%s\endcsname{%s}" % (k, v) for k, v in fatos.items()) + "\n", encoding="utf-8")
     print("tabelas geradas em", SAIDA)

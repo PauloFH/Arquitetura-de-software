@@ -62,7 +62,7 @@
 \newcommand{\sepergun}[1]{\textbf{Se perguntarem.} #1\par}
 
 
-\title{\textbf{Roteiro da apresentação}\\[2pt]\large Modelo SysADL do Sistema de Controle de Estacionamento}
+\title{\textbf{Roteiro da apresentação}\\[2pt]\large Modelo SysADL do Sistema de Controle de Estacionamento --- versão final}
 \author{Paulo Roberto Fernandes Holanda \and Luis Eduardo Fernandes Cândido}
 \date{}
 
@@ -73,19 +73,19 @@
 %=====================================================================
 \section{Visão geral}
 
-\textbf{Objetivo.} Em 10 a 15 minutos, mostrar que o modelo é coerente de ponta a ponta: dos requisitos à estrutura, da estrutura ao comportamento, e do comportamento às decisões de projeto. Mostrar também que o feedback das entregas anteriores foi tratado.
+\textbf{Objetivo.} Em cerca de 13 minutos, mostrar que o modelo da entrega final é coerente de ponta a ponta: dos requisitos à estrutura, da estrutura ao comportamento, do comportamento à execução no SysADL Studio, e da execução às decisões de projeto. Mostrar também que o feedback da Entrega 2 (nota 9,0) foi tratado.
 
 \begin{tcolorbox}[colback=cinza,colframe=black!40,boxrule=0.4pt,arc=2pt]
-\textbf{Mensagem central.} Um ticket que vira a sessão do veículo, cinco módulos com fronteiras claras e uma regra de tolerância formalizada em restrições, de modo que a saída só abre com pagamento dentro do prazo.
+\textbf{Mensagem central.} Um ticket que vira a sessão do veículo, cinco módulos com fronteiras claras, uma regra de tolerância formalizada em restrições e um modelo que foi \emph{executado}: seis cenários, seis aprovados, e a execução ainda corrigiu a arquitetura.
 \end{tcolorbox}
 
-\textbf{Números do modelo (conferidos no \id{EstacionamentoSystem.sysadl}).} 6 pacotes; 5 módulos mais o sistema raiz; 31 requisitos (23 funcionais e 8 não funcionais, contando os nós 1.0 e 2.0); 5 controladores e 10 componentes boundary (9 dispositivos e o banco caixa-preta); 5 atividades, 13 ações e 16 restrições; 1 porta composta (\id{ConsultaSessaoO2I}/\id{ConsultaSessaoI2O}) e 1 conector composto (\id{ConsultaSessaoCN}).
+\textbf{Números do modelo (conferidos por script no \texttt{EstacionamentoSystemRevisado.sysadl}).} 6 pacotes; 5 módulos mais o sistema raiz; 31 requisitos (23 funcionais e 8 não funcionais, contando os nós 1.0 e 2.0); 6 controladores e 9 componentes boundary (8 dispositivos e o banco caixa-preta); 6 atividades, 15 ações, 19 restrições (15 pós-condições e 4 pré-condições) e 15 executáveis; 1 porta composta (\id{ConsultaSessaoO2I}/\id{ConsultaSessaoI2O}) e 1 conector composto (\id{ConsultaSessaoCN}). Escala: 6 cancelas de entrada, 6 de saída, 4 totens, 100 vagas e 6 painéis de vagas. Execução: 6 cenários, 6 aprovados.
 
 \subsection*{Divisão de falas}
-Proposta: \textbf{Paulo} abre e fala dos slides 1 a 7 (contexto e visão estrutural). \textbf{Luis} assume nos slides 8 a 14 (visão comportamental e decisões) e conduz as perguntas sobre comportamento. Para trocar, basta mover a linha de corte: a coluna \emph{Quem} da tabela e o selo de cada slide indicam quem fala. Sugestão de troca fácil: o slide 7 pode passar para o Luis, e o slide 13 para o Paulo.
+Proposta: \textbf{Paulo} abre e fala dos slides 1 a 7 (contexto e visão estrutural). \textbf{Luis} assume nos slides 8 a 15 (visão comportamental, execução no Studio e decisões) e conduz as perguntas sobre comportamento e execução. Para trocar, basta mover a linha de corte: a coluna \emph{Quem} da tabela e o selo de cada slide indicam quem fala. Sugestão de troca fácil: o slide 7 pode passar para o Luis.
 
 \subsection*{Tempo por slide}
-Total de fala: \textbf{12 min 30 s}. Sobram cerca de 2 min 30 s de margem para respirar, para atrasos de clique e para a troca de falantes, sem passar de 15 min. As perguntas ficam fora dessa conta.
+Total de fala: \textbf{13 min 15 s}. Sobra cerca de 45 s de margem para respirar, para atrasos de clique e para a troca de falantes, sem passar de 14 min. As perguntas ficam fora dessa conta.
 
 \begin{center}
 \footnotesize\renewcommand{\arraystretch}{1.0}
@@ -93,195 +93,216 @@ Total de fala: \textbf{12 min 30 s}. Sobram cerca de 2 min 30 s de margem para r
 \toprule
 \textbf{Slide} & \textbf{Assunto} & \textbf{Quem} & \textbf{Tempo} & \textbf{Acumulado}\\
 \midrule
-1 & Capa & Paulo & 0:30 & 0:30\\
-2 & O sistema & Paulo & 0:45 & 1:15\\
-3 & Requisitos e rastreabilidade & Paulo & 1:00 & 2:15\\
-4 & Evolução (Entrega 1, Entrega 2, Final) & Paulo & 0:45 & 3:00\\
-5 & Pacotes & Paulo & 0:45 & 3:45\\
-6 & Hierarquia estrutural & Paulo & 1:00 & 4:45\\
-7 & IBD do sistema e porta composta & Paulo & 1:00 & 5:45\\
+1 & Capa & Paulo & 0:35 & 0:35\\
+2 & O sistema & Paulo & 0:50 & 1:25\\
+3 & Requisitos e rastreabilidade & Paulo & 0:45 & 2:10\\
+4 & Evolução (Entrega 1, Entrega 2, Final) & Paulo & 0:45 & 2:55\\
+5 & Pacotes & Paulo & 0:35 & 3:30\\
+6 & Hierarquia estrutural & Paulo & 1:00 & 4:30\\
+7 & IBD do sistema e porta composta & Paulo & 1:05 & 5:35\\
 \midrule
-8 & Visão comportamental: abordagem e alocação & Luis & 0:45 & 6:30\\
-9 & Atividade de Entrada & Luis & 1:15 & 7:45\\
-10 & Pagamento e tarifa & Luis & 1:15 & 9:00\\
-11 & Saída e emergência & Luis & 1:15 & 10:15\\
-12 & Tolerância & Luis & 1:00 & 11:15\\
-13 & Decisões de projeto & Luis & 0:45 & 12:00\\
-14 & O que mudou com o feedback e perguntas & Luis & 0:30 & 12:30\\
+8 & Visão comportamental: abordagem e alocação & Luis & 0:55 & 6:30\\
+9 & Atividade de Entrada & Luis & 1:00 & 7:30\\
+10 & Pagamento e tarifa & Luis & 1:00 & 8:30\\
+11 & Saída e emergência & Luis & 1:00 & 9:30\\
+12 & Tolerância & Luis & 1:00 & 10:30\\
+13 & Execução e validação no SysADL Studio & Luis & 1:30 & 12:00\\
+14 & Decisões de projeto & Luis & 0:50 & 12:50\\
+15 & O que mudou com o feedback e perguntas & Luis & 0:25 & 13:15\\
 \midrule
- & \textbf{Total} & Paulo 5:45 \,/\, Luis 6:45 & \textbf{12:30} & \\
+ & \textbf{Total} & Paulo 5:35 \,/\, Luis 7:40 & \textbf{13:15} & \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection*{Como usar as falas}
-As falas são para ler uma vez e adaptar, não para decorar. Cada uma tem 60 a 150 palavras, no ritmo de cerca de 125 palavras por minuto. \clique[n] marca o ponto em que se avança o passo $n$ do deck (a quantidade e o conteúdo de cada passo foram conferidos no \texttt{deck.js} e no \texttt{index.html} reais). \textbf{Atenção:} ``clique'' aqui quer dizer avançar com a tecla (seta para a direita, Espaço, PageDown ou o passador de slides). Clicar com o mouse num diagrama \emph{amplia} o diagrama, não avança. Abaixo de cada fala, a linha ``Cliques no deck'' diz o que aparece em cada passo. Se o tempo apertar, corte primeiro o slide 5 (pacotes) e o trecho de requisitos derivados do slide 3.
+As falas são para ler uma vez e adaptar, não para decorar. Cada uma tem de 65 a 180 palavras, no ritmo de cerca de 125 palavras por minuto. \clique[n] marca o ponto em que se avança o passo $n$ do deck. Os passos de cada slide foram conferidos no \texttt{index.html} do deck (\texttt{data-steps} e \texttt{data-step} de cada slide); abaixo de cada fala, a linha ``Cliques no deck'' diz o que aparece em cada passo. \textbf{Atenção:} ``clique'' aqui quer dizer avançar com a tecla (seta para a direita, Espaço, PageDown ou o passador de slides). Clicar com o mouse num diagrama \emph{amplia} o diagrama, não avança. Se o tempo apertar, corte primeiro o slide 5 (pacotes) e o trecho de derivações do slide 3, e resuma as correções do slide 13 a três exemplos.
 
 %=====================================================================
 \section{Roteiro slide a slide}
 
-\slide{1}{Capa}{Paulo}{0:30}{0:30}
+\slide{1}{Capa}{Paulo}{0:35}{0:35}
 \obj{Abrir, dizer o que vem e combinar a divisão entre os dois.}
 \begin{fala}
-Olá, professor. Eu sou o Paulo e este é o Luis. Vamos apresentar a arquitetura do Sistema de Controle de Estacionamento, modelada em SysADL. Em cerca de doze minutos, a gente mostra a estrutura em módulos, o comportamento de entrada, pagamento e saída, e como o modelo trata a tolerância de pagamento. Eu fico com o contexto e a parte estrutural. O Luis assume na visão comportamental e nas decisões de projeto.
+Olá, professor. Eu sou o Paulo e este é o Luis. Vamos apresentar a versão final da arquitetura do Sistema de Controle de Estacionamento de um shopping, modelada em SysADL. Em cerca de treze minutos, mostramos a estrutura em módulos, o comportamento e a execução do modelo no SysADL Studio, com seis cenários de teste. Eu fico com a parte estrutural. O Luis assume no comportamento, na execução e nas decisões.
 \end{fala}
 \passos{nenhum. A capa anima sozinha.}
-\sepergun{Nada previsto. Se o professor pedir ordem diferente, siga a dele e retome o roteiro depois (use \texttt{\#N} na URL para pular).}
+\sepergun{Nada a esperar. Se o professor pedir ordem diferente, siga a dele e retome o roteiro depois (use \texttt{\#N} na URL para pular).}
 
-\slide{2}{O sistema}{Paulo}{0:45}{1:15}
-\obj{Dar o contexto mínimo e plantar a ideia do ticket como sessão do veículo.}
+\slide{2}{O sistema}{Paulo}{0:50}{1:25}
+\obj{Dar o contexto mínimo, a escala do shopping e plantar a ideia do ticket como sessão do veículo.}
 \begin{fala}
-O sistema controla o estacionamento do começo ao fim: entrada automática, pagamento no totem, saída revalidada, vagas em tempo real e administração com emergência. A ideia central é o ticket: ele é a sessão do veículo. \clique[1] Na entrada, o ticket cria a sessão. \clique[2] No pagamento, o totem consulta a sessão, por QR Code ou placa, com cartão ou Pix. \clique[3] Na saída, a sessão é revalidada: a câmera lê a placa e a cancela só abre se o pagamento estiver dentro da tolerância. Organizamos tudo em cinco módulos: Entrada, Saída, Pagamento, Vagas e Administração.
+O sistema controla o estacionamento de um shopping de grande porte, do começo ao fim, com 6 cancelas de entrada, 6 de saída, 4 totens e 100 vagas monitoradas. A ideia central é o ticket: ele é a sessão do veículo. \clique[1] Na entrada, o ticket cria a sessão. \clique[2] No pagamento, o totem consulta a sessão pelo QR Code ou pela placa digitada, com cartão ou Pix na própria tela. \clique[3] Na saída, a sessão é revalidada: a câmera lê a placa e a cancela só abre se o pagamento estiver dentro da tolerância. São cinco módulos: Entrada, Saída, Pagamento, Vagas e Administração.
 \end{fala}
-\passos{3. A lista da esquerda (cinco funções) entra sozinha. 1 Entrada cria a sessão; 2 Pagamento consulta a sessão; 3 Saída revalida a sessão.}
-\sepergun{Cartão e Pix são recebidos na própria tela do totem (\id{InterfaceTotemCP}), que tem leitor integrado e só manda a confirmação ao controlador; por isso não há gateway de pagamento no modelo. O operador aciona a emergência pelo \id{PainelOperadorCP}.}
+\passos{3. Os quatro números da esquerda (cancelas, totens, vagas) e a frase central entram sozinhos. 1 Entrada cria a sessão; 2 Pagamento consulta a sessão (QR Code ou placa); 3 Saída revalida a sessão.}
+\sepergun{Cartão e Pix são recebidos na própria tela do totem (\id{InterfaceTotemCP}), que tem leitor de QR Code e de cartão integrados e só manda a identificação e a confirmação ao controlador; por isso não há gateway de pagamento no modelo (fica fora do escopo). O operador aciona a emergência pelo \id{PainelOperadorCP}.}
 
-\slide{3}{Requisitos e rastreabilidade}{Paulo}{1:00}{2:15}
-\obj{Mostrar que os requisitos são completos e rastreados até o componente responsável.}
+\slide{3}{Requisitos e rastreabilidade}{Paulo}{0:45}{2:10}
+\obj{Mostrar que os requisitos são completos e rastreados até o componente e, agora, até a restrição responsável.}
 \begin{fala}
-O modelo tem 31 requisitos: 23 funcionais, de 1.0 a 1.6, e 8 não funcionais, de 2.0 a 2.7, que tratam de disponibilidade, desempenho, segurança, usabilidade, modularidade, escalabilidade e tolerância a falhas. \clique[1] Trinta têm satisfied by, apontando para o componente responsável, inclusive os não funcionais. Só o 2.0 fica de fora, porque apenas agrupa os não funcionais. \clique[2] Há duas derivações: exibir vagas deriva de atualizar vagas, e cobrar excedente deriva de liberar saída. \clique[3] E o requisito de segurança, 2.3, também chega a uma restrição da visão comportamental, a que revalida o pagamento na saída. O diagrama completo pode ser ampliado, se o professor pedir.
+O modelo tem 31 requisitos: 23 funcionais, de 1.0 a 1.6, e 8 não funcionais, de 2.0 a 2.7, como disponibilidade, segurança, escalabilidade e tolerância a falhas. \clique[1] Trinta têm satisfied by, apontando para o componente responsável. Só o 2.0 fica de fora, porque apenas agrupa. \clique[2] Novidade: dezenove requisitos também chegam a uma restrição da visão comportamental, a que formaliza a regra. \clique[3] Há duas derivações: exibir vagas deriva de atualizar vagas, e cobrar excedente deriva de liberar saída. \clique[4] A segurança, 2.3, e a tolerância a falhas, 2.7, chegam à restrição que revalida o pagamento na saída; a escalabilidade, 2.6, chega às cardinalidades.
 \end{fala}
-\passos{3. O primeiro bloco (31 requisitos, 23 FR e 8 NFR) entra sozinho, ao lado do diagrama de requisitos. 1 trinta com \emph{satisfied by}; 2 as duas derivações; 3 o 2.3 chega a \id{VerificarLiberacaoSaidaEQ}.}
-\sepergun{O 2.3 é satisfeito por \id{ControladorSaidaCP} e por \id{VerificarLiberacaoSaidaEQ}. As derivações são \id{ExibirVagasFR} de \id{AtualizarVagasFR} e \id{CobrarExcedenteToleranciaFR} de \id{LiberarSaidaFR}. Os 23 FR e 8 NFR contam também os nós 1.0 e 2.0, que só agrupam. Os requisitos 2.6 (escalabilidade) e 2.7 (tolerância a falhas) respondem à pergunta 15.}
+\passos{4. O primeiro bloco (31 requisitos, 23 FR e 8 NFR) entra sozinho, ao lado do diagrama. 1 trinta com \emph{satisfied by} (todos, exceto o 2.0); 2 dezenove chegam a uma restrição (\texttt{EQ}); 3 as duas derivações; 4 o 2.3 e o 2.7 chegam a \id{VerificarLiberacaoSaidaEQ} e o 2.6, às cardinalidades.}
+\sepergun{O 2.3 é satisfeito por \id{ControladorSaidaCP} e \id{VerificarLiberacaoSaidaEQ}; o 2.7, por \id{ControladorSaidaCP}, \id{VerificarLiberacaoSaidaEQ} e \id{IdentificarSessaoEQ}. As derivações são \id{ExibirVagasFR} de \id{AtualizarVagasFR} e \id{CobrarExcedenteToleranciaFR} de \id{LiberarSaidaFR}. Os 23 FR e 8 NFR contam os nós 1.0 e 2.0, que só agrupam. Numeração dos NFR no modelo: 2.1 disponibilidade, 2.2 desempenho, 2.3 segurança, 2.4 usabilidade, 2.5 modularidade, 2.6 escalabilidade, 2.7 tolerância a falhas. O 2.6 (escalabilidade) é satisfeito por \id{SistemaEstacionamentoCP} e \id{ModuloVagasCP}, e aparece nas cardinalidades. Os requisitos 2.6 e 2.7 respondem à pergunta 7.}
 
-\slide{4}{Evolução: Entrega 1, Entrega 2, Final}{Paulo}{0:45}{3:00}
+\slide{4}{Evolução: Entrega 1, Entrega 2, Final}{Paulo}{0:45}{2:55}
 \obj{Contar a trajetória e preparar o último slide, que fecha o ciclo do feedback.}
 \begin{fala}
-O trabalho tem três momentos. \clique[1] Na Entrega 1, o IBD era plano, sem módulos. O feedback foi: requisitos bons, mas decisões fracas no IBD, sem módulos nem hierarquia. \clique[2] Na Entrega 2, entraram os módulos compostos, as portas e conectores compostos e o banco como caixa-preta. A nota foi 9,0, com elogios à modelagem em camadas, ao uso de portas compostas e à clareza do relatório. Ficaram ajustes pontuais: legibilidade dos diagramas e alinhamento de rastreabilidade e nomes. \clique[3] A entrega final traz a visão comportamental, os atributos de qualidade (escalabilidade e tolerância a falhas), a rastreabilidade completa, mais legibilidade e o relatório em LaTeX. No último slide mostramos o que mudou.
+O trabalho tem três momentos. \clique[1] Na Entrega 1, o IBD era plano: o feedback apontou decisões fracas, sem módulos nem hierarquia. \clique[2] Na Entrega 2, entraram os módulos compostos, as portas e conectores compostos e o banco como caixa-preta. A nota foi 9,0, com elogios à modelagem em camadas e à clareza do relatório, e dois ajustes: legibilidade dos diagramas e alinhamento de rastreabilidade e nomes. \clique[3] A entrega final acrescenta a visão comportamental, a execução, a validação no SysADL Studio e os atributos de qualidade, escalabilidade e tolerância a falhas.
 \end{fala}
-\passos{3, em linha do tempo. 1 Entrega 1 (IBD plano, sem módulos); 2 Entrega 2, nota 9,0 (módulos compostos; portas e conectores compostos; banco como caixa-preta); 3 Entrega final (visão comportamental; atributos de qualidade; rastreabilidade completa; legibilidade; relatório em LaTeX).}
-\sepergun{Feedback da Entrega 2 (nota 9,0): relatório claro e didático, boa modelagem em camadas, portas e conectores compostos bem explicados, discussão objetiva de tolerância e decisões; ajustes de legibilidade e de rastreabilidade e nomes. Não invente comentário que não esteja nisso.}
+\passos{3, em linha do tempo. 1 Entrega 1 (IBD plano, sem módulos); 2 Entrega 2, nota 9,0 (módulos compostos; portas e conectores compostos; banco como caixa-preta); 3 Entrega final (visão comportamental; visão de execução, com executáveis; validação no SysADL Studio Web; atributos de qualidade).}
+\sepergun{Feedback da Entrega 2 (nota 9,0): relatório claro e didático, boa modelagem em camadas, portas e conectores compostos bem explicados; ajustes de legibilidade dos diagramas e de rastreabilidade e nomes. Não invente comentário além disso. O texto do relatório (seção 10) descreve a crítica da primeira versão: IBD com decisões fracas, sem módulos e hierarquias definidos.}
 
-\slide{5}{Pacotes}{Paulo}{0:45}{3:45}
+\slide{5}{Pacotes}{Paulo}{0:35}{3:30}
 \obj{Mostrar a organização do modelo em camadas e as dependências.}
 \begin{fala}
-O modelo está em seis pacotes. O SysADL.types guarda tipos, dimensões, enumerações e datatypes. Portas e conectores têm pacote próprio, como recomenda o manual do SysADL Studio: EstacionamentoPorts e EstacionamentoConnectors. Os componentes foram divididos em dois pacotes. O EstacionamentoComponents tem os dispositivos, o banco e os controladores. O EstacionamentoModulos tem os cinco módulos e o sistema raiz, e importa todos os anteriores. Por fim, a visão comportamental fica no pacote EstacionamentoComportamento, que depende só dos tipos.
+O modelo está em seis pacotes. O SysADL.types guarda tipos, dimensões, enumerações e datatypes. Portas e conectores têm pacote próprio, como recomenda o manual do SysADL Studio. Os componentes ficam em dois: o EstacionamentoComponents tem dispositivos, banco e controladores, e o EstacionamentoModulos tem os cinco módulos e o sistema raiz, e importa todos os anteriores. Por fim, o EstacionamentoComportamento reúne atividades, ações, restrições e, agora, os executáveis. Ele depende só dos tipos.
 \end{fala}
 \passos{nenhum. Os seis pacotes entram sozinhos ao lado do diagrama.}
-\sepergun{As setas do diagrama são importações. \id{EstacionamentoComponents} importa tipos e portas; \id{EstacionamentoConnectors} importa tipos e portas; só \id{EstacionamentoModulos} importa todos.}
+\sepergun{As setas do diagrama são importações. \id{EstacionamentoPorts} importa tipos; \id{EstacionamentoConnectors} e \id{EstacionamentoComponents} importam tipos e portas; só \id{EstacionamentoModulos} importa todos; \id{EstacionamentoComportamento} importa só os tipos.}
 
-\slide{6}{Hierarquia estrutural (BDD)}{Paulo}{1:00}{4:45}
-\obj{Mostrar a hierarquia de dois níveis e a separação entre decidir e atuar.}
+\slide{6}{Hierarquia estrutural (módulos e componentes)}{Paulo}{1:00}{4:30}
+\obj{Mostrar a hierarquia de dois níveis, as cardinalidades e a separação entre decidir e atuar.}
 \begin{fala}
-Esta é a hierarquia estrutural, em dois níveis. No nível zero, o sistema raiz, \id{SistemaEstacionamentoCP}, não tem portas e contém os cinco módulos e o banco de dados. No nível um, cada módulo reúne seus dispositivos e o seu controlador. \clique[1] Aqui estão os componentes simples. Os dispositivos são componentes de fronteira, os boundary: câmera, cancela, sensores, impressora, leitor de QR Code, tela do totem e painéis. Eles só captam ou atuam. As decisões ficam nos controladores, um por módulo, e o banco é caixa-preta. No total, cinco módulos, cinco controladores e dez componentes boundary, contando os nove dispositivos e o banco. Câmera, cancela e sensor de passagem são reutilizados na entrada e na saída.
+Esta é a hierarquia estrutural, em dois níveis. No nível zero, o sistema raiz, \id{SistemaEstacionamentoCP}, não tem portas e contém os cinco módulos e o banco. O número entre colchetes é a cardinalidade: seis módulos de entrada, seis de saída e quatro de pagamento, um por cancela ou totem. Vagas tem cem sensores e seis painéis. \clique[1] No nível um, estão os componentes simples. Os dispositivos são boundary: só captam ou atuam. As decisões ficam nos seis controladores, e o banco é caixa-preta. A administração tem dois controladores: um valida a configuração e outro monitora a operação. São nove componentes boundary, oito dispositivos mais o banco. Câmera, cancela e sensor de passagem servem à entrada e à saída.
 \end{fala}
-\passos{1. Começa no BDD de módulos (cinco módulos compõem o sistema raiz); o clique troca para o BDD de componentes simples. As três regras (boundary só atuam; um controlador por módulo; banco caixa-preta) e a linha de contagem (5 módulos, 5 controladores, 10 boundary) ficam visíveis o tempo todo.}
-\sepergun{Esta é a resposta direta à crítica da Entrega 1 (IBD sem módulos nem hierarquia). Os módulos são \id{ModuloEntradaCP}, \id{ModuloSaidaCP}, \id{ModuloPagamentoCP}, \id{ModuloVagasCP} e \id{ModuloAdministracaoCP}. O sensor de vaga tem multiplicidade [1..500], até um por vaga física; as demais multiplicidades estão na pergunta 15. O banco (\id{BancoDadosCP}) fica fora dos módulos, no nível zero.}
+\passos{1. Começa no BDD de módulos (cinco módulos compõem o sistema raiz); o clique troca para a grade dos componentes simples. As três regras (boundary só captam ou atuam; controladores decidem; banco caixa-preta) e a linha de contagem com as cardinalidades ficam visíveis o tempo todo.}
+\sepergun{Esta é a resposta direta à crítica da Entrega 1 (IBD sem módulos nem hierarquia). Cada módulo de entrada ou de saída encapsula uma cancela completa (câmera, sensor, cancela e controlador; na entrada, também a impressora), por isso escalar é aumentar a cardinalidade do módulo. Cardinalidades: \id{ModuloEntradaCP} [1,6], \id{ModuloSaidaCP} [1,6], \id{ModuloPagamentoCP} [1,4], \id{SensorVagaCP} [1,100], \id{PainelVagasCP} [1,6]. Portas do banco com multiplicidade: \id{novaSessaoDB} [1,6], \id{sessaoSaidaDB} [1,6], \id{saidaDB} [1,6], \id{sessaoTotemDB} [1,4], \id{pagamentoDB} [1,4]. O banco (\id{BancoDadosCP}) fica fora dos módulos, no nível zero.}
 
-\slide{7}{IBD do sistema e porta composta}{Paulo}{1:00}{5:45}
+\slide{7}{IBD do sistema e porta composta}{Paulo}{1:05}{5:35}
 \obj{Mostrar o encapsulamento por portas proxy e o uso da porta composta na consulta ao banco.}
 \begin{fala}
-No IBD do sistema só aparecem os cinco módulos e o banco. O interior de cada módulo fica oculto: eles só se falam pelas portas. \clique[1] Cada porta de módulo é um proxy, e a delegação liga a porta do componente interno a ela. \clique[2] Agora o destaque: a consulta ao banco. É uma pergunta com resposta, então usamos a porta composta. O lado de quem pergunta, \id{ConsultaSessaoO2I}, envia a consulta e recebe a sessão. O lado do banco, \id{ConsultaSessaoI2O}, recebe e devolve. As quatro pontas marcadas são as de Saída e Pagamento. \clique[3] Como duas portas compostas só se ligam por conector composto, criamos o \id{ConsultaSessaoCN}: pergunta e resposta em um único par. Agora o Luis continua com o comportamento.
+No IBD do sistema só aparecem os cinco módulos e o banco. O interior de cada módulo fica oculto: eles só se falam pelas portas. \clique[1] Cada porta de módulo é um proxy, e a delegação liga a porta do componente interno a ela. Os conectores valem para todas as instâncias. \clique[2] Agora o destaque: a consulta ao banco. É uma pergunta com resposta, então usamos a porta composta. O lado de quem pergunta, \id{ConsultaSessaoO2I}, envia a consulta e recebe a sessão. O lado do banco, \id{ConsultaSessaoI2O}, recebe e devolve. As quatro pontas são as de Saída, Pagamento e as duas do banco. \clique[3] Como duas portas compostas só se ligam por conector composto, criamos o \id{ConsultaSessaoCN}: pergunta e resposta em um único par. Agora o Luis continua com o comportamento.
 \end{fala}
-\passos{3. A frase do nível 0 entra sozinha. 1 texto ``proxy e delegação'' (sem destaque no diagrama); 2 quatro círculos nas pontas da porta composta (as portas de consulta de Saída e Pagamento e as duas do banco); 3 duas linhas ligando os pares, o conector \id{ConsultaSessaoCN}.}
-\sepergun{São 12 conexões no nível zero: 6 entre módulos, 4 gravações no banco e 2 consultas. A ida é \id{ConsultaSessaoReqCN} e a volta é \id{SessaoEstacionamentoCN}. As consultas são \id{sessaoSaidaBD} e \id{sessaoTotemBD}.}
+\passos{3. A frase do nível 0 entra sozinha. 1 destaque nas portas proxy dos módulos (``proxy e delegação''); 2 círculos nas pontas da porta composta (consultas de Saída e Pagamento e as duas do banco), com \id{ConsultaSessaoO2I} e \id{ConsultaSessaoI2O}; 3 a linha do conector \id{ConsultaSessaoCN}, pergunta e resposta em um único par.}
+\sepergun{São 12 conexões no nível zero: 6 entre módulos, 4 gravações no banco e 2 consultas. A ida é \id{ConsultaSessaoReqCN} e a volta é \id{SessaoEstacionamentoCN}, dentro do \id{ConsultaSessaoCN}. As consultas são \id{sessaoSaidaBD} e \id{sessaoTotemBD}. O \id{ConsultaSessaoReqCN} também é usado sozinho dentro do totem, da tela ao controlador.}
 
-\slide{8}{Comportamental: abordagem e alocação}{Luis}{0:45}{6:30}
-\obj{Explicar a regra do modelo (atividade, ação, restrição) e a alocação aos controladores.}
+\slide{8}{Visão comportamental: abordagem e alocação}{Luis}{0:55}{6:30}
+\obj{Explicar a regra do modelo (atividade, ação, restrição) e a alocação aos seis controladores.}
 \begin{fala}
-Obrigado, Paulo. Agora a visão comportamental. A regra é simples: cada controlador recebe uma atividade, e os pinos da atividade são as portas do controlador. Dentro dela, ações ligadas por fluxos, e cada ação tem restrições, com equações que formalizam a regra de negócio: pós-condição, que a saída precisa satisfazer, ou pré-condição, que precisa valer antes. \clique[1] Esta é a alocação: cada atividade vai para o seu controlador, dentro do seu módulo. No total são cinco atividades, treze ações e dezesseis restrições. Dispositivos e banco não têm atividade: só captam, atuam ou armazenam.
+Obrigado, Paulo. Agora a visão comportamental. A regra é simples: cada controlador que decide recebe uma atividade, com os mesmos nomes de porta. Dentro dela, ações ligadas por fluxos, e cada ação é regida por uma restrição, uma equação que formaliza a regra de negócio: pós-condição, que a saída precisa satisfazer, ou pré-condição, que precisa valer antes. \clique[1] Esta é a alocação: seis atividades, uma por controlador, com quinze ações e dezenove restrições, quinze pós e quatro pré. Dispositivos, módulos e banco não têm atividade: os dispositivos só captam ou atuam, o banco é caixa-preta e o módulo se comporta pelos componentes internos. Cada ação tem ainda um executável, que veremos na execução.
 \end{fala}
-\passos{1. As quatro frases da esquerda entram sozinhas, e o título ``Alocação''. O clique faz aparecer as cinco linhas da tabela (atividade, controlador, módulo). A linha ``5 atividades, 13 ações, 16 restrições'' fica visível.}
-\sepergun{Vagas e Administração (\id{VagasAC}, \id{AdministracaoAC}) estão no relatório, mas não entram nesta apresentação. A \id{VagasAC} tem o \emph{datastore} \id{ocupacaoAtual} (ver pergunta 9).}
+\passos{1. As quatro frases da esquerda entram sozinhas, e o título ``Alocação''. O clique faz aparecer as seis linhas da tabela de alocação (atividade, controlador, módulo). A linha ``6 atividades, 15 ações, 19 restrições, 15 executáveis'' fica visível.}
+\sepergun{As seis: \id{EntradaAC} em \id{ControladorEntradaCP}; \id{PagamentoAC} em \id{ControladorPagamentoCP}; \id{SaidaAC} em \id{ControladorSaidaCP}; \id{VagasAC} em \id{GerenciadorVagasCP}; \id{AdministracaoAC} em \id{ControladorAdministracaoCP}; \id{MonitorOperacaoAC} em \id{MonitorOperacaoCP}. Vagas, Administração e Monitor estão no relatório, mas não entram em detalhe nesta apresentação. As 4 pré-condições são \id{CancelaAbertaEQ} (usada na entrada e na saída), \id{SessaoEncontradaEQ}, \id{PagamentoSuficienteEQ} e \id{ConfiguracaoValidaEQ}.}
 
-\slide{9}{Atividade de Entrada}{Luis}{1:15}{7:45}
+\slide{9}{Atividade de Entrada}{Luis}{1:00}{7:30}
 \obj{Percorrer o fluxo da entrada e mostrar onde duas regras viram equação: um veículo por vez e bloqueio por lotação.}
 \begin{fala}
-Começando pela entrada. \clique[1] O número 1 marca o que chega: a placa, a detecção de passagem e a ocupação das vagas. \clique[2] No 2, a ação \id{VerificarLiberacaoEntradaAN} decide se a cancela abre. A restrição está na tela: abre se há veículo presente e não está lotado; senão, fecha. É aqui que um veículo por vez e o bloqueio por lotação viram equação. \clique[3] No 3, o comando segue por fluxo para \id{RegistrarEntradaAN}, que registra placa e horário. Ela tem uma pré-condição: só registra com a cancela aberta. \clique[4] No 4, a entrada registrada alimenta \id{GerarTicketAN}, que gera o ticket com QR Code. \clique[5] E no 5 saem o comando da cancela, a entrada registrada e o ticket.
+Começando pela entrada. \clique[1] O número 1 marca o que chega: a placa, a detecção de passagem e a ocupação das vagas, que agora vem só dos sensores. \clique[2] No 2, \id{VerificarLiberacaoEntradaAN} decide se a cancela abre. A restrição: abre se há veículo presente e não está lotado; senão, fecha. Aqui um veículo por vez e o bloqueio por lotação viram equação. \clique[3] No 3, o comando segue por fluxo para \id{RegistrarEntradaAN}, que registra a placa e a cancela usada, com a pré-condição de a cancela estar aberta. \clique[4] No 4, a entrada registrada alimenta \id{GerarTicketAN}, que gera o ticket com a placa e o horário. \clique[5] E no 5 saem o comando da cancela, a entrada registrada e o ticket.
 \end{fala}
-\passos{5 destaques numerados no diagrama \id{EntradaAC}. 1 pinos de entrada (placa, passagem, vagas); 2 \id{VerificarLiberacaoEntradaAN} e aparece o quadro da equação \id{VerificarLiberacaoEntradaEQ}; 3 \id{RegistrarEntradaAN}; 4 \id{GerarTicketAN}; 5 pinos de saída (comando, entrada, ticket).}
-\sepergun{A pré-condição \id{CancelaAbertaEQ} (não aparece na tela) é compartilhada com a saída (\id{RegistrarSaidaAN}). A unicidade do QR Code está no requisito 2.3; a equação \id{GerarTicketEQ} copia placa e horário e não formaliza unicidade.}
+\passos{5 destaques numerados no diagrama \id{EntradaAC}. 1 pinos de entrada (placa, passagem, vagas); 2 \id{VerificarLiberacaoEntradaAN} e o quadro da equação \id{VerificarLiberacaoEntradaEQ}; 3 \id{RegistrarEntradaAN} (e o datastore do id da cancela); 4 \id{GerarTicketAN}; 5 pinos de saída (comando, entrada, ticket).}
+\sepergun{A pré-condição \id{CancelaAbertaEQ} é compartilhada com a saída (\id{RegistrarSaidaAN}). O id da cancela (uma das 6) fica no datastore \id{idCancelaEntrada}, configurado na instalação. A unicidade do QR Code está no requisito 2.3; a equação \id{GerarTicketEQ} copia placa e horário e não formaliza unicidade. O id e o QR Code do ticket são carimbados pela plataforma, não pelo executável.}
 
-\slide{10}{Pagamento e tarifa}{Luis}{1:15}{9:00}
-\obj{Mostrar o fluxo do pagamento e, ao final, a equação da tarifa, que dá o excedente quando a tolerância expira.}
+\slide{10}{Pagamento: identificação única e tarifa}{Luis}{1:00}{8:30}
+\obj{Mostrar o fluxo do pagamento (identificação única por QR Code ou placa) e, ao final, a equação da tarifa, que dá o excedente quando a tolerância expira.}
 \begin{fala}
-No pagamento, a atividade \id{PagamentoAC} tem quatro ações. \clique[1] No 1, o totem entrega o QR Code ou a placa, e \id{MontarConsultaSessaoAN} monta a consulta ao banco. \clique[2] No 2, a sessão volta e \id{CalcularTarifaAN} calcula a tarifa. A pré-condição exige que a sessão tenha sido encontrada. \clique[3] No 3, \id{RegistrarPagamentoAN} grava o limite de saída, que é o horário do pagamento mais a tolerância, com status pago dentro da tolerância. \clique[4] No 4, esse registro alimenta \id{EmitirComprovanteAN}, que emite o comprovante. \clique[5] Voltando à tarifa, este é o diagrama paramétrico: o valor devido é o tempo de permanência vezes a tarifa por hora, menos o que já foi pago. Por isso, com a tolerância expirada, cobra só o excedente.
+A \id{PagamentoAC} tem quatro ações. \clique[1] No 1, o totem entrega ao controlador uma única identificação, o QR Code lido ou a placa digitada, e \id{IdentificarSessaoAN} monta a consulta. \clique[2] No 2, a sessão volta e \id{CalcularTarifaAN} calcula a tarifa, com a pré-condição de a sessão existir. \clique[3] No 3, o usuário paga com cartão ou Pix na tela e \id{RegistrarPagamentoAN} registra o pagamento, desde que seja do mesmo ticket e cubra o valor devido. \clique[4] No 4, esse registro alimenta \id{EmitirComprovanteAN}, que emite o comprovante. \clique[5] Voltando à tarifa: o valor devido é o tempo de permanência vezes a tarifa por hora, menos o que já foi pago. Por isso, com a tolerância expirada, cobra só o excedente. No cenário C4: quatro horas a cinco reais, menos quinze já pagos, dá cinco reais.
 \end{fala}
-\passos{5. Quatro destaques numerados no diagrama \id{PagamentoAC}: 1 \id{MontarConsultaSessaoAN}; 2 \id{CalcularTarifaAN}; 3 \id{RegistrarPagamentoAN}; 4 \id{EmitirComprovanteAN}. O 5 troca o diagrama pelo paramétrico \id{CalcularTarifaAN}, com ``Cobra só o excedente'' e a equação \id{CalcularTarifaEQ}.}
-\sepergun{Equação: \id{CalcularTarifaEQ} dá \id{valorDevido} igual a \id{tempoPermanencia} vezes \id{tarifaPorHora} menos \id{valorPago}. A pré-condição é \id{SessaoEncontradaEQ}. O fluxo interno da atividade é de \id{RegistrarPagamentoAN} para \id{EmitirComprovanteAN}.}
+\passos{5. Quatro destaques numerados no diagrama \id{PagamentoAC}: 1 \id{IdentificarSessaoAN} (identificação única: QR Code ou placa); 2 \id{CalcularTarifaAN}; 3 \id{RegistrarPagamentoAN}; 4 \id{EmitirComprovanteAN}. O 5 troca o diagrama por ``Cobra só o excedente'' e a equação \id{CalcularTarifaEQ}, com o exemplo do C4: 4 h $\times$ R\$ 5,00 $-$ R\$ 15,00 já pagos = R\$ 5,00.}
+\sepergun{Equação: \id{CalcularTarifaEQ} dá \id{valorDevido} igual a \id{tempoPermanencia} vezes \id{tarifaPorHora} menos \id{valorPago}. Pré-condições: \id{SessaoEncontradaEQ} (tarifa) e \id{PagamentoSuficienteEQ} (mesmo ticket e valor maior ou igual ao devido). Os fluxos internos são de \id{CalcularTarifaAN} para \id{RegistrarPagamentoAN} e de \id{RegistrarPagamentoAN} para \id{EmitirComprovanteAN}. O \id{tempoPermanencia} vem do banco, na sessão.}
 
-\slide{11}{Saída e emergência}{Luis}{1:15}{10:15}
+\slide{11}{Saída e emergência}{Luis}{1:00}{9:30}
 \obj{Mostrar a revalidação na saída e a emergência como regra que ignora o pagamento.}
 \begin{fala}
-A saída é a atividade mais importante para a segurança. \clique[1] A câmera lê a placa; na saída, a identificação é automática. \clique[2] \id{ConsultarSessaoPorPlacaAN} monta a consulta, e o banco devolve a sessão. \clique[3] Com a sessão, \id{VerificarLiberacaoSaidaAN} decide a cancela: abre com veículo presente, sessão encontrada e pagamento dentro da tolerância. \clique[4] E há a emergência: o operador aciona no painel e a cancela abre sem pagamento. \clique[5] O comando de abrir segue para \id{RegistrarSaidaAN}, que só registra com a cancela aberta e grava a saída no banco e no módulo de vagas. \clique[6] Por fim, o diagrama paramétrico da liberação, com a regra formal: abre com emergência ativa, ou com presença, sessão encontrada e pagamento dentro da tolerância.
+A saída é a atividade mais importante para a segurança. \clique[1] A câmera lê a placa: na saída, a identificação é automática. \clique[2] \id{ConsultarSessaoPorPlacaAN} monta a consulta, e o banco devolve a sessão. \clique[3] Com a sessão, \id{VerificarLiberacaoSaidaAN} decide a cancela: abre com veículo presente, sessão encontrada e status pago dentro da tolerância. \clique[4] E há a emergência: o operador aciona no painel, o comando entra direto nessa ação e a cancela abre sem pagamento, mesmo sem sessão. \clique[5] O comando segue para \id{RegistrarSaidaAN}, que só registra com a cancela aberta e grava a saída no banco e na administração. \clique[6] Por fim, o paramétrico, com a regra formal: emergência ativa, ou presença, sessão encontrada e pagamento dentro da tolerância.
 \end{fala}
-\passos{6. Cinco destaques numerados no diagrama \id{SaidaAC}: 1 pino da placa; 2 \id{ConsultarSessaoPorPlacaAN} (consulta); 3 \id{VerificarLiberacaoSaidaAN}; 4 pino da emergência (abre sem pagamento); 5 \id{RegistrarSaidaAN}. O 6 troca pelo paramétrico \id{VerificarLiberacaoSaidaAN}, com a equação \id{VerificarLiberacaoSaidaEQ}.}
-\sepergun{A equação é \id{VerificarLiberacaoSaidaEQ} e é ela que o requisito 2.3 aponta. A emergência entra por \id{emergenciaParaSaida}, de Administração para Saída, e é lida por \id{VerificarLiberacaoSaidaAN} e por \id{RegistrarSaidaAN}.}
+\passos{6. Cinco destaques numerados no diagrama \id{SaidaAC}: 1 pino da placa; 2 \id{ConsultarSessaoPorPlacaAN}; 3 \id{VerificarLiberacaoSaidaAN}; 4 pino da emergência (abre sem pagamento); 5 \id{RegistrarSaidaAN}. O 6 troca pela equação \id{VerificarLiberacaoSaidaEQ} e a regra: abre com emergência, ou com presença, sessão encontrada e pagamento dentro da tolerância.}
+\sepergun{A equação é \id{VerificarLiberacaoSaidaEQ}, que os requisitos 1.2.4, 1.2.6, 2.3 e 2.7 apontam. A emergência entra por \id{emergenciaParaSaida}, de Administração para Saída, e é lida só por \id{VerificarLiberacaoSaidaAN}. O \id{RegistrarSaidaEQ} registra placa, cancela e, se a sessão foi encontrada, o ticket; em emergência pode não haver sessão (cenário C5: a saída abre e é registrada sem ticket). O id da cancela fica no datastore \id{idCancelaSaida}.}
 
-\slide{12}{Tolerância}{Luis}{1:00}{11:15}
-\obj{Mostrar como a regra do prazo é formalizada sem relógio no controlador de saída.}
+\slide{12}{Tolerância}{Luis}{1:00}{10:30}
+\obj{Mostrar como a regra do prazo é formalizada sem relógio no controlador de saída: o banco avalia o status e devolve o tempo de permanência.}
 \begin{fala}
-A tolerância evita que alguém pague uma vez e fique estacionado para sempre. A linha do tempo tem dois marcos: o pagamento e o \id{limiteSaida}. Antes de pagar, o status é \id{NaoPago} e a saída fica bloqueada. \clique[1] Ao pagar, \id{RegistrarPagamentoEQ} grava o \id{limiteSaida}, igual ao horário do pagamento mais a tolerância, e o status vira pago dentro da tolerância: saída liberada. \clique[2] Passado o \id{limiteSaida}, o status é tolerância expirada: a saída fica bloqueada e o totem cobra só o excedente. \clique[3] Um detalhe de projeto: o \id{ControladorSaidaCP} não tem porta de relógio. O status vem do banco, e a regra de horário fica no \id{RegistrarSaidaEQ}: o horário da saída precisa ser menor ou igual ao \id{limiteSaida}, salvo emergência.
+A tolerância evita que alguém pague uma vez e fique estacionado para sempre. Antes de pagar, o status é \id{NaoPago} e a saída fica bloqueada. \clique[1] Ao pagar, o \id{RegistrarPagamentoEQ} leva a tolerância configurada, e o banco grava o \id{limiteSaida}: o horário do pagamento mais a tolerância. O status é pago dentro da tolerância: saída liberada. \clique[2] Passado o limite, o banco devolve pago com tolerância expirada: a saída fica bloqueada e o totem cobra só o excedente. \clique[3] Um detalhe de projeto: não há relógio na execução. O banco devolve o \id{tempoPermanencia} e o status já avaliado, e a \id{CalcularTarifaEQ} só usa esse tempo. A saída exige \id{PagoDentroTolerancia}.
 \end{fala}
-\passos{3, com um marcador que anda na linha do tempo. Entra sozinho: marcador em \id{NaoPago}, ``saída bloqueada''. 1 marcador em \id{PagoDentroTolerancia} e equação \id{RegistrarPagamentoEQ} (\id{limiteSaida}); 2 marcador em \id{PagoToleranciaExpirada}, ``cobra só o excedente''; 3 o marcador fica e aparece \id{RegistrarSaidaEQ}.}
-\sepergun{O banco, caixa-preta, atualiza o \id{statusPagamento} a partir do \id{limiteSaida}. A alternativa, uma porta de relógio no controlador, mudaria a visão estrutural (decisão 8).}
+\passos{3, com um marcador que anda na linha do tempo (pagamento e \id{limiteSaida}). Entra sozinho: marcador em \id{NaoPago}, ``saída bloqueada''. 1 marcador em \id{PagoDentroTolerancia}, ``saída liberada'', e a equação \id{RegistrarPagamentoEQ} (``o banco grava o \id{limiteSaida}''); 2 marcador em \id{PagoToleranciaExpirada}, ``bloqueada; cobra só o excedente''; 3 a equação \id{CalcularTarifaEQ} e ``sem relógio na execução: o banco devolve o \id{tempoPermanencia} e o status''.}
+\sepergun{O banco, caixa-preta, grava o \id{limiteSaida} e devolve o \id{statusPagamento} avaliado no momento da consulta, junto com o \id{tempoPermanencia}. No modelo, o \id{RegistrarSaidaEQ} não compara horário: registra placa, cancela e ticket. O \id{RegistrarPagamentoEQ} fixa o status \id{PagoDentroTolerancia} e a tolerância configurada no registro; o relatório (seção 8) descreve o resto como comportamento do banco. A execução no Studio mostrou que contas com data e horário falham por falta de relógio (slide 13), e por isso o banco devolve o tempo de permanência.}
 
-\slide{13}{Decisões de projeto}{Luis}{0:45}{12:00}
-\obj{Mostrar que cada escolha tem uma alternativa considerada, sem ler a tabela inteira.}
+\slide{13}{Execução e validação no SysADL Studio Web}{Luis}{1:30}{12:00}
+\obj{Mostrar que o modelo foi executado, que os seis cenários passam e que a execução corrigiu a arquitetura (relatório, seções 9.1 e 9.2).}
 \begin{fala}
-O relatório tem uma tabela com onze decisões, cada uma com a alternativa considerada. Aqui estão cinco. \clique[1] O ticket é a sessão do veículo, em vez de registros independentes por etapa. \clique[2] Um controlador por módulo decide, e os dispositivos só captam ou atuam. \clique[3] O banco é caixa-preta, modelado só pela interface. \clique[4] A consulta usa porta e conector compostos, em vez de duas portas simples. \clique[5] E o limite de saída é gravado no pagamento, em vez de recalculado na saída. As outras seis, como a atividade por controlador, a hierarquia com proxies e a multiplicidade nas instâncias, estão na tabela do relatório.
+Agora a parte nova: executamos o modelo no SysADL Studio Web. A ferramenta transforma o modelo em JavaScript. Uma atividade só executa com todas as portas de entrada preenchidas, e uma ação, com todos os pinos. Definimos os valores das portas dos dispositivos, salvamos cenários com a saída esperada, que são os comandos das cancelas, e validamos todos de uma vez. \clique[1] C1, jornada completa: três horas, QR Code pago, saída dentro da tolerância. \clique[2] C2, estacionamento lotado: a entrada fecha. \clique[3] C3, pagamento pela placa digitada. \clique[4] C4, tolerância expirada: a saída é bloqueada e cobra só o excedente. \clique[5] C5, emergência sem sessão: a saída abre. \clique[6] C6, saída sem pagamento: bloqueada. Seis aprovados, zero reprovados. \clique[7] E a execução revelou o que a leitura não mostrava. Entrada e vagas dependiam uma da outra em ciclo, e nenhuma executava; a ocupação passou a vir só dos sensores. A administração ganhou dois controladores, e o totem, uma identificação única. O Studio só verifica as pós-condições, então os executáveis verificam as pré. A ocupação não acumula, e o banco devolve o tempo de permanência.
 \end{fala}
-\passos{5, um cartão por clique (contexto e decisão): 1 ticket é a sessão; 2 um controlador por módulo; 3 \id{BancoDadosCP} caixa-preta; 4 porta e conector compostos; 5 \id{limiteSaida} gravado no pagamento. O deck não mostra as alternativas: elas estão na fala e na tabela do relatório.}
-\sepergun{As seis decisões que não estão no deck: módulos compostos com proxy e delegações, em dois níveis, a alternativa sendo o IBD plano (decisão 3); uma atividade por controlador, a alternativa sendo uma atividade por fluxo de ponta a ponta (7); status vindo do banco, a alternativa sendo uma porta de relógio no controlador (8); rastrear também os requisitos não funcionais (9); multiplicidade nas instâncias, a alternativa sendo um único módulo de cada tipo (10); e o \emph{datastore} de ocupação, a alternativa sendo o banco calcular a ocupação (11). Todas estão na seção 9 do relatório.}
+\passos{7. A tabela de cenários e a figura da validação no Studio ficam à direita. 1 a 6: uma linha de cenário por clique (C1 a C6, com o esperado entrada / saída e ``Aprovado''); no 6 aparece o total ``6 aprovados, 0 reprovados''. O 7 troca a tabela pelas seis correções: ciclo Entrada e Vagas; administração em 2 controladores; identificação única no totem; pré-condições nos executáveis; ocupação sem acumular; horários (o banco devolve \id{tempoPermanencia} e grava o \id{limiteSaida}).}
+\sepergun{As oito alterações da seção 9.2 (o deck mostra as seis primeiras): (1) ciclo Entrada e Vagas desfeito; (2) administração com \id{ControladorAdministracaoCP} e \id{MonitorOperacaoCP}; (3) identificação única no totem e fim do \texttt{LeitorQRCodeCP}; (4) pré-condições verificadas no início dos executáveis; (5) ocupação calculada do estado de todos os sensores e contadores do dia com a última placa contada; (6) banco devolve o \id{tempoPermanencia} e grava o \id{limiteSaida}; (7) executáveis compatíveis com a ferramenta, com \texttt{let x : Tipo} no lugar de \texttt{new Tipo}; (8) emergência simplificada, só em \id{VerificarLiberacaoSaidaEQ}. O build final: 24 componentes, 27 conectores, 15 delegações e 6 componentes com atividade. Entradas comuns: placa ABC1D23, capacidade 100, tarifa de R\$ 5,00 por hora e tolerância 15. Cada cenário usa uma instância de cada módulo. No C1 executam as 6 atividades e as 15 ações sem erros nem avisos.}
 
-\slide{14}{O que mudou com o feedback e perguntas}{Luis}{0:30}{12:30}
+\slide{14}{Decisões de projeto}{Luis}{0:50}{12:50}
+\obj{Mostrar as decisões da seção 10 do relatório, cada uma com o problema que a motivou.}
+\begin{fala}
+As decisões de projeto estão na seção dez do relatório, cada uma com o problema que a motivou. \clique[1] O IBD da primeira versão não definia módulos nem hierarquia: ficou em dois níveis, com portas proxy e delegações. \clique[2] Câmeras, sensores, cancelas e telas não devem decidir: são boundary e só captam ou executam. \clique[3] Um gerenciador central tomava todas as decisões: agora há controladores por módulo. \clique[4] A saída dependia do totem: o ticket vira a sessão na entrada, e a saída identifica o veículo pela câmera. \clique[5] E a escala de shopping, sem mudar a arquitetura: cardinalidade nos módulos e nas portas.
+\end{fala}
+\passos{5, um cartão por clique (contexto e decisão): 1 dois níveis, com módulos e banco na raiz e IBD por módulo; 2 dispositivos boundary; 3 controladores por módulo; 4 ticket como sessão e saída independente do totem; 5 escala de shopping por cardinalidade (entrada [1,6], saída [1,6], pagamento [1,4], \id{sensorVaga} [1,100]).}
+\sepergun{Decisões da seção 10 do relatório: hierarquia em dois níveis (manual, seção 3.4); dispositivos não tomam decisões; controladores por módulo, no lugar do antigo \texttt{GerenciadorEstacionamentoCP}, que centralizava tudo; ticket coerente e saída independente do totem. Na etapa final, o relatório lista três frentes: escala de shopping, visão comportamental e de execução, e correções pela simulação. Outras escolhas, tratadas nos outros slides: uma atividade por controlador, banco caixa-preta, porta e conector compostos. O relatório não lista alternativas formais para elas; não invente.}
+
+\slide{15}{O que mudou com o feedback e perguntas}{Luis}{0:25}{13:10}
 \obj{Fechar o ciclo do feedback e abrir para perguntas.}
 \begin{fala}
-Fechando: o que mudou com o feedback. \clique[1] Legibilidade: um IBD por módulo e diagramas largos em página própria, em paisagem. \clique[2] Rastreabilidade e nomes: todo requisito com satisfied by, exceto o 2.0, e conectores com nomes únicos. \clique[3] Visão comportamental: atividade por controlador, restrições pré e pós, alocação. \clique[4] Atributos de qualidade: escalabilidade, pelas multiplicidades, e tolerância a falhas, pela emergência e pela placa. Obrigado; ficamos à disposição.
+Fechando: o que mudou com o feedback. \clique[1] Legibilidade: um IBD por módulo e BDDs separados por pacote. \clique[2] Rastreabilidade e nomes: satisfied by em todos os requisitos, exceto o 2.0, e agora também às restrições; nomes únicos nos conectores. \clique[3] Visão comportamental e de execução, validadas em seis cenários aprovados. \clique[4] Atributos de qualidade: escalabilidade pelas cardinalidades e tolerância a falhas pela emergência e pela placa. Obrigado; ficamos à disposição.
 \end{fala}
-\passos{4. ``Perguntas?'' entra sozinho. 1 legibilidade (um IBD por módulo; diagramas largos em página própria); 2 rastreabilidade e nomes (\emph{satisfied by} em todos; nomes únicos nos conectores); 3 visão comportamental (atividade por controlador, restrições pré e pós, alocação); 4 atributos de qualidade (escalabilidade por multiplicidade; tolerância a falhas por emergência e placa).}
-\sepergun{Veja a seção 3 deste roteiro; para escalabilidade e tolerância a falhas, a pergunta 15. Quem tem a resposta mais próxima do assunto responde: estrutura, Paulo; comportamento e tolerância, Luis. Deixe o slide 14 na tela durante as perguntas.}
+\passos{4. ``Perguntas?'' entra sozinho. 1 legibilidade; 2 rastreabilidade e nomes; 3 visão comportamental e de execução; 4 atributos de qualidade.}
+\sepergun{Veja a seção 3 deste roteiro (\emph{Perguntas prováveis}); para escalabilidade e tolerância a falhas, a pergunta 7. Quem tem a resposta mais próxima do assunto responde: estrutura, Paulo; comportamento, execução e tolerância, Luis. Deixe o slide 15 na tela durante as perguntas.}
 
 %=====================================================================
 \section{Perguntas prováveis}
 
-As respostas são curtas e seguem o modelo. Onde a resposta é uma decisão de escopo e não um fato do modelo, está marcado.
+As respostas são curtas e seguem o modelo e o relatório final. Onde a resposta é uma decisão de escopo ou uma sugestão, e não um fato do modelo, está marcado.
 
 \begin{enumerate}[label=\textbf{\arabic*.},itemsep=5pt]
 \item \textbf{Por que uma atividade por controlador?}\\
-Porque a alocação fica direta: a atividade tem os mesmos pinos das portas do controlador e é alocada a ele. Uma atividade de ponta a ponta passaria por vários módulos e não seria alocável a um único componente (decisão 7).
+Porque a alocação fica direta: os parâmetros da atividade têm os mesmos nomes das portas do controlador, e a atividade é alocada a ele. Segundo o manual do SysADL Studio (seção 3.5), componentes boundary e compostos não têm atividade: o comportamento dos primeiros é desconhecido e o dos segundos é dado pelos componentes internos. Por isso são seis atividades, uma por controlador.
 
-\item \textbf{Por que o banco é caixa-preta?}\\
-A persistência não interessa à arquitetura. O manual do SysADL define o componente boundary como aquele cujo interior não importa. O \id{BancoDadosCP} mostra só o que vai e o que volta, sem tabelas nem SQL. Isso também atende a modularidade (2.5): dá para trocar o banco sem alterar os módulos.
+\item \textbf{Como a execução no SysADL Studio Web funciona?}\\
+A ferramenta transforma o arquivo \texttt{.sysadl} em JavaScript. Definimos os valores das portas de entrada, que são as portas de saída dos componentes boundary, salvamos como cenários com as saídas esperadas e validamos todos de uma vez. A regra de execução: uma atividade só executa quando todas as suas portas de entrada já receberam algum valor, e uma ação só executa quando todos os seus pinos têm dado. Resultado: 6 aprovados, 0 reprovados.
 
-\item \textbf{Por que porta composta?}\\
-A consulta ao banco é uma pergunta com resposta. A porta composta junta os dois sentidos em um único par, \id{ConsultaSessaoO2I} e \id{ConsultaSessaoI2O}, ligado pelo conector composto \id{ConsultaSessaoCN}. A alternativa seriam duas portas simples independentes, sem o vínculo entre pergunta e resposta (decisão 5).
+\item \textbf{O que a execução revelou e o que mudou?}\\
+Foram oito alterações (seção 9.2). As principais: o ciclo Entrada e Vagas (a entrada precisava da ocupação e as vagas precisavam das entradas, e nenhuma atividade executava; a ocupação passou a depender só dos sensores); a administração em dois controladores (\id{ControladorAdministracaoCP} e \id{MonitorOperacaoCP}), para a configuração chegar aos totens sem esperar o fluxo de veículos; a identificação única no totem, com o \texttt{LeitorQRCodeCP} removido e o leitor integrado à tela; as pré-condições que o Studio ignora, agora verificadas nos executáveis; a ocupação sem acumular; e o \id{tempoPermanencia} vindo do banco.
 
-\item \textbf{Como a tolerância é verificada sem porta de relógio?}\\
-O \id{ControladorSaidaCP} não tem relógio. O \id{statusPagamento} vem do banco, que o atualiza a partir do \id{limiteSaida}. A regra de horário fica no \id{RegistrarSaidaEQ}, que exige \id{horario} menor ou igual a \id{limiteSaida}, salvo emergência. Adicionar o relógio mudaria a visão estrutural (decisão 8).
+\item \textbf{Por que as pré-condições foram para os executáveis?}\\
+No cenário de estacionamento lotado, a cancela fechava, mas o ticket era gerado mesmo assim: o SysADL Studio ignora as pré-condições e verifica apenas as pós-condições. Os executáveis de registro de entrada e de saída, cálculo de tarifa, registro de pagamento e validação de configuração passaram a verificar a pré-condição no início e a não produzir saída quando ela não vale. A restrição continua no modelo; o executável a aplica.
 
-\item \textbf{Como trataram a crítica de legibilidade dos diagramas?}\\
-Um IBD por módulo, em vez de um diagrama único, e os diagramas largos (requisitos e atividades de pagamento e saída) em página própria, em paisagem, no relatório. No deck, cada diagrama denso ocupa o slide, com destaques numerados passo a passo e a opção de ampliar.
-
-\item \textbf{Como trataram rastreabilidade e nomes?}\\
-Os requisitos 1.2 e 2.1 a 2.4 agora têm \emph{satisfied by}, e os requisitos novos 2.6 e 2.7 também. O 2.3 aponta para o \id{ControladorSaidaCP} e também para a restrição \id{VerificarLiberacaoSaidaEQ}. A tabela de rastreabilidade é gerada do próprio modelo. Nos nomes, cada conector usa nomes próprios de participantes (por exemplo \id{placaO} e \id{placaI}), sem repetição no modelo.
+\item \textbf{Qual a diferença entre restrição e executável?}\\
+A restrição (sufixo EQ) é uma equação: diz \emph{o que} a saída da ação deve satisfazer (pós-condição) ou o que deve valer antes (pré-condição). O executável (sufixo EX) é o corpo em ALF, com os mesmos parâmetros da ação, que diz \emph{como} calcular a saída; é ele que o Studio roda. São 19 restrições (15 pós e 4 pré), 15 ações e 15 executáveis, estes alocados às ações na seção \texttt{allocations}.
 
 \item \textbf{Qual a diferença entre pré e pós-condição no modelo?}\\
-A pós-condição é o que a saída da ação deve satisfazer: por exemplo, \id{CalcularTarifaEQ} define o valor devido. A pré-condição é o que deve valer antes de a ação executar: \id{CancelaAbertaEQ} (só registra entrada ou saída com a cancela aberta), \id{SessaoEncontradaEQ} (só calcula a tarifa com sessão encontrada) e \id{ConfiguracaoValidaEQ}.
+A pós-condição é o que a saída da ação deve satisfazer: por exemplo, \id{CalcularTarifaEQ} define o valor devido. A pré-condição é o que deve valer antes de a ação executar: \id{CancelaAbertaEQ} (só registra entrada ou saída com a cancela aberta), \id{SessaoEncontradaEQ} (só calcula a tarifa com sessão encontrada), \id{PagamentoSuficienteEQ} (só registra o pagamento do mesmo ticket e com valor suficiente) e \id{ConfiguracaoValidaEQ} (capacidade positiva e tarifa não negativa).
 
-\item \textbf{Por que não modelaram executáveis?}\\
-\emph{Decisão de escopo.} O foco da entrega é a arquitetura: estrutura, comportamento e regras. As equações já fixam o que cada ação deve produzir, e não precisam do algoritmo para isso. Um executável definiria como cada ação calcula o resultado, o que serve para simular e fica como próximo passo.
+\item \textbf{Como escalabilidade e tolerância a falhas aparecem na arquitetura?}\\
+\emph{Escalabilidade (2.6).} Pelas cardinalidades: [1,6] módulos de entrada, [1,6] de saída, [1,4] de pagamento (totens), [1,100] sensores de vaga e [1,6] painéis. As portas do banco e da administração têm multiplicidade correspondente. Cada módulo encapsula uma cancela ou totem completo, então escalar é aumentar a cardinalidade, sem mudar a arquitetura. \emph{Tolerância a falhas (2.7).} Se a liberação automática da saída falhar, o operador abre as cancelas pela emergência (\id{VerificarLiberacaoSaidaEQ}); se a leitura do QR Code falhar no totem, a sessão é identificada pela placa (\id{IdentificarSessaoEQ}). \emph{Limite.} A simulação usa uma instância de cada módulo; as cardinalidades ficam na arquitetura e não foram simuladas.
 
-\item \textbf{Quais são as limitações conhecidas?}\\
-(a) A \id{AtualizarOcupacaoEQ} não formaliza a contagem em si: exige vagas livres não negativas, lotado igual a vagas livres zero e a conservação da capacidade em relação à ocupação anterior, que vem do \emph{datastore} \id{ocupacaoAtual}; mas não diz quais vagas mudaram de estado. (b) As equações não passam por checagem de tipo no SysADL. (c) A tolerância depende de o banco, caixa-preta, atualizar o status. (d) O QR Code único é requisito (2.3), mas a equação \id{GerarTicketEQ} não formaliza unicidade. (e) Escalabilidade e tolerância a falhas são declaradas (multiplicidades, emergência, placa), sem balanceamento entre réplicas nem redundância do banco (pergunta 15).
+\item \textbf{Por que o banco é caixa-preta?}\\
+A persistência não interessa à arquitetura. O manual do SysADL define o componente boundary como aquele cujo interior não importa. O \id{BancoDadosCP} mostra só o que vai e o que volta, sem tabelas nem SQL, e fica fora do escopo interno. Isso também atende a modularidade (2.5): dá para trocar o banco sem alterar os módulos.
 
-\item \textbf{O que fariam a seguir?}\\
-\emph{Sugestões.} Formalizar a contagem de vagas em \id{AtualizarOcupacaoEQ}, que hoje só conserva a capacidade; definir executáveis para simular as regras; e reavaliar a porta de relógio no controlador de saída, a alternativa da decisão 8.
+\item \textbf{Por que porta composta?}\\
+A consulta ao banco é uma pergunta com resposta. A porta composta junta os dois sentidos em um único par, \id{ConsultaSessaoO2I} (quem pergunta) e \id{ConsultaSessaoI2O} (o banco), ligado pelo conector composto \id{ConsultaSessaoCN}. A alternativa seriam duas portas simples independentes, sem o vínculo entre pergunta e resposta.
+
+\item \textbf{Como a tolerância de pagamento funciona?}\\
+O controlador de pagamento envia ao banco o valor pago e a tolerância configurada; o banco grava o \id{limiteSaida} (horário do pagamento mais tolerância) e, na consulta, devolve o status já avaliado: \id{NaoPago} (bloqueia), \id{PagoDentroTolerancia} (libera) ou \id{PagoToleranciaExpirada} (bloqueia e o totem cobra só o excedente). O controlador de saída não tem relógio: \id{VerificarLiberacaoSaidaEQ} só exige \id{PagoDentroTolerancia}.
 
 \item \textbf{O que acontece se o usuário pagou e a tolerância expirou?}\\
-A saída fica bloqueada (\id{PagoToleranciaExpirada}) e o totem cobra só o excedente: \id{CalcularTarifaEQ} desconta o \id{valorPago} da tarifa. É o requisito 1.3.7, derivado de \id{LiberarSaidaFR}.
+A saída fica bloqueada (\id{PagoToleranciaExpirada}) e o totem cobra só o excedente: \id{CalcularTarifaEQ} desconta o \id{valorPago} da tarifa. É o requisito 1.3.7, derivado de \id{LiberarSaidaFR}. No cenário C4: 4 horas a R\$ 5,00, R\$ 15,00 já pagos, excedente de R\$ 5,00.
 
 \item \textbf{E se a sessão não for encontrada?}\\
-No pagamento, \id{SessaoEncontradaEQ} é pré-condição de \id{CalcularTarifaAN}. Na saída, \id{VerificarLiberacaoSaidaEQ} exige \id{encontrada} verdadeiro para abrir a cancela, salvo emergência.
-
-\item \textbf{Por que cartão e Pix não têm um gateway no modelo?}\\
-A tela do totem (\id{InterfaceTotemCP}) tem o leitor integrado e manda ao controlador só a confirmação do pagamento. Não havia o que modelar em um gateway separado.
+No pagamento, \id{SessaoEncontradaEQ} é pré-condição de \id{CalcularTarifaAN}. Na saída, \id{VerificarLiberacaoSaidaEQ} exige \id{encontrada} verdadeiro para abrir a cancela, salvo emergência (cenário C5: a saída abre e é registrada sem ticket).
 
 \item \textbf{Como a emergência funciona?}\\
-O operador aciona pelo painel; o comando passa do módulo de Administração ao de Saída (\id{emergenciaParaSaida}). Na \id{SaidaAC}, a emergência é um pino lido por \id{VerificarLiberacaoSaidaAN} e \id{RegistrarSaidaAN}: com ela ativa, a cancela abre independentemente do pagamento.
+O operador aciona pelo painel; o comando passa do módulo de Administração ao de Saída (\id{emergenciaParaSaida}). Na \id{SaidaAC}, a emergência é um pino lido por \id{VerificarLiberacaoSaidaAN}: com ela ativa, a cancela abre independentemente do pagamento, mesmo sem sessão encontrada. Uma ação separada de emergência foi removida, porque produzia um segundo comando para a mesma cancela.
 
-\item \textbf{Como a arquitetura atende escalabilidade e tolerância a falhas?}\\
-\emph{Escalabilidade (2.6).} As instâncias têm multiplicidade: [1..4] entradas, [1..4] saídas, [1..6] totens de pagamento e [1..500] sensores de vaga. As portas do banco e do gerenciador de vagas também têm multiplicidade. Os controladores só se comunicam por portas, então as réplicas não compartilham estado além do banco. \emph{Tolerância a falhas (2.7).} Se a liberação automática da saída falhar, o operador abre a cancela pela emergência (\id{VerificarLiberacaoSaidaEQ}). Se a leitura do QR Code falhar no totem, a sessão é identificada pela placa (\id{MontarConsultaSessaoEQ}). O pagamento também é revalidado na saída. \emph{Limites.} O modelo não especifica balanceamento de carga entre as réplicas, redundância do banco (caixa-preta) nem porta de relógio. O \emph{datastore} \id{ocupacaoAtual} guarda o estado da ocupação e não é uma tática de tolerância a falhas. A tabela de atributos de qualidade está na seção 8 do relatório.
+\item \textbf{Como trataram a crítica de legibilidade e a de rastreabilidade e nomes (feedback da nota 9,0)?}\\
+\emph{Legibilidade:} um IBD por módulo, em vez de um diagrama único, e o BDD de componentes dividido em dois diagramas (hierarquia e componentes simples). \emph{Rastreabilidade:} 30 dos 31 requisitos têm \emph{satisfied by} (só o 2.0, que agrupa, não tem) e 19 apontam também para a restrição da visão comportamental; a tabela de rastreabilidade do relatório (Tabela 1) liga requisito, componente e restrição. \emph{Nomes:} cada conector usa nomes próprios de participantes (por exemplo \id{placaO} e \id{placaI}), sem repetição no modelo.
+
+\item \textbf{Por que a administração tem dois controladores?}\\
+Com a contagem de entradas e saídas na administração, a configuração só chegaria aos totens depois que algum veículo entrasse e saísse, porque a atividade só executa com todas as portas de entrada preenchidas. Dividimos em \id{ControladorAdministracaoCP} (valida a configuração) e \id{MonitorOperacaoCP} (conta entradas e saídas e gera as estatísticas).
+
+\item \textbf{Como a ocupação é calculada, e por que não acumula?}\\
+A \id{AtualizarOcupacaoEQ} exige ocupadas mais livres igual ao número de sensores, livres não negativas e lotado quando livres é zero. A ação recalcula a partir do estado de todos os sensores (a porta \id{deteccaoVaga} é [1,100]), e não de um contador; assim, repetir uma leitura não altera a ocupação. No monitor, cada contador do dia guarda a última placa contada.
+
+\item \textbf{Por que cartão e Pix não têm um gateway no modelo?}\\
+A tela do totem (\id{InterfaceTotemCP}) tem o leitor integrado e manda ao controlador só a confirmação do pagamento. Um gateway de pagamento separado ficou fora do escopo, junto com o aplicativo móvel e o funcionamento interno do banco (seção 11 do relatório).
+
+\item \textbf{Quais são as limitações conhecidas?}\\
+Do relatório: (a) ficam fora do escopo o aplicativo móvel, um gateway de pagamento separado e o funcionamento interno do banco; (b) a simulação usa uma instância de cada módulo, então as cardinalidades não são exercitadas na execução; (c) o Studio não executa pré-condições, que ficam repetidas nos executáveis; (d) horários, id e QR Code do ticket são carimbados pela plataforma e não calculados pelos executáveis, e a tolerância e o tempo de permanência dependem do banco, caixa-preta; (e) os cenários conferem como saída esperada só os comandos das cancelas, não a tarifa nem as estatísticas.
+
+\item \textbf{O que fariam a seguir?}\\
+\emph{Sugestões nossas, não estão no relatório.} Ampliar os cenários para conferir também a tarifa, o comprovante e as estatísticas; simular mais de uma instância de cancela e de totem para exercitar as cardinalidades; e modelar a avaliação da tolerância além da caixa-preta do banco, se o escopo permitir.
 \end{enumerate}
 
 %=====================================================================
@@ -290,21 +311,22 @@ O operador aciona pelo painel; o comando passa do módulo de Administração ao 
 
 \subsection*{Antes}
 \begin{itemize}
-\item[$\square$] Ensaio cronometrado completo, com os dois, usando as falas deste roteiro. Meta: 12 a 13 minutos.
+\item[$\square$] Ensaio cronometrado completo, com os dois, usando as falas deste roteiro. Meta: cerca de 13 minutos (máximo 14).
 \item[$\square$] Combinar quem controla o slide (sugestão: quem está falando, ou o Luis o tempo todo) e como sinalizar o avanço. Avançar é por teclado ou passador, não por clique do mouse.
 \item[$\square$] Testar no PC da sala: abrir \texttt{apresentacao/index.html} no navegador e apertar \textbf{F} para tela cheia.
-\item[$\square$] Conferir os cliques de cada slide contra os marcadores \clique\ e a linha ``Cliques no deck'' deste roteiro (passos: slide 2:3, 3:3, 4:3, 6:1, 7:3, 8:1, 9:5, 10:5, 11:6, 12:3, 13:5, 14:4; slides 1 e 5 sem cliques).
-\item[$\square$] Saber os atalhos do deck (tecla \textbf{?} mostra a lista): \textbf{clique num diagrama} amplia (roda do mouse = zoom, arrastar = mover, duplo clique = ajustar, \textbf{Esc} fecha); \texttt{\#N} na URL pula para o slide N (por exemplo \texttt{\#9}), e \texttt{\#9/3} vai ao slide 9 no destaque 3; setas para a esquerda ou Backspace voltam; Home e End vão ao primeiro e ao último slide.
-\item[$\square$] Ter o PDF do relatório (\texttt{relatorio/main.pdf}) aberto em outra janela, como reserva se o deck falhar.
+\item[$\square$] Ter o PDF reserva (\texttt{apresentacao/apresentacao.pdf}) aberto em outra janela, para o caso de o deck falhar. O relatório (\texttt{entrega-final/relatorio\_final.pdf}) também fica à mão.
+\item[$\square$] Conferir os cliques de cada slide contra os marcadores \clique\ e a linha ``Cliques no deck'' deste roteiro (passos: slide 2:3, 3:4, 4:3, 6:1, 7:3, 8:1, 9:5, 10:5, 11:6, 12:3, 13:7, 14:5, 15:4; slides 1 e 5 sem cliques).
+\item[$\square$] Saber os atalhos do deck (tecla \textbf{?} mostra a lista): \textbf{clique num diagrama} amplia (roda do mouse = zoom, arrastar = mover, duplo clique = ajustar, \textbf{Esc} fecha); \texttt{\#N} na URL pula para o slide N; setas para a esquerda ou Backspace voltam; Home e End vão ao primeiro e ao último slide.
+\item[$\square$] \textbf{Se o professor pedir a demonstração da execução} (slide 13), seguir o LEIAME da entrega final: abrir \texttt{sysadl.imd.ufrn.br/sysadlstudio-web} no Chrome ou no Edge (o Firefox e o Safari não têm a File System Access API); em ``Import a folder'', escolher uma \textbf{cópia} da pasta da entrega (o Studio grava \texttt{project.json}, diagramas e cenários na própria pasta, então a entrega original não pode ser a importada); aba \textbf{Run}, ``Open the execution view'', \textbf{Build}, ``Validate all scenarios''. Resultado esperado: \textbf{6 aprovados, 0 reprovados}. Fazer esse teste uma vez antes, com a cópia, e deixar a aba aberta.
 \item[$\square$] Levar este roteiro impresso e a pasta da apresentação em um pen drive.
 \end{itemize}
 
 \subsection*{Na hora}
 \begin{itemize}
-\item[$\square$] Relógio visível. Marcos: slide 7 em 5:45 (troca de falante), slide 11 em 10:15, fim em 12:30.
-\item[$\square$] Se atrasar, cortar o slide 5 (pacotes) e as derivações do slide 3.
+\item[$\square$] Relógio visível. Marcos: slide 7 em 5:35 (troca de falante), slide 11 em 9:30, slide 13 em 12:00, fim em 13:15.
+\item[$\square$] Se atrasar, cortar o slide 5 (pacotes), as derivações do slide 3 e resumir as correções do slide 13 a três exemplos.
 \item[$\square$] Falar para o professor, não para a tela; olhar a tela só para o destaque.
-\item[$\square$] No fim, abrir para perguntas no slide 14 e deixar o slide à vista.
+\item[$\square$] No fim, abrir para perguntas no slide 15 e deixar o slide à vista.
 \end{itemize}
 
 \end{document}

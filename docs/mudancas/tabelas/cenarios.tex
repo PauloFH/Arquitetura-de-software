@@ -1,0 +1,21 @@
+% GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a mao.
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.2\textwidth}|>{\raggedright\arraybackslash}p{0.42\textwidth}|>{\raggedright\arraybackslash}p{0.14\textwidth}|>{\raggedright\arraybackslash}p{0.11\textwidth}|}
+\caption{Cenários de \texttt{execution/scenarios.json} e resultado informado no relatório final (seção 9.1)}\label{tab:cenarios}\\
+\hline
+\cabtab \cab{Cenário} & \cab{Entradas que o definem} & \cab{Esperado (entrada / saída)} & \cab{Resultado} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Cenário} & \cab{Entradas que o definem} & \cab{Esperado (entrada / saída)} & \cab{Resultado} \\ \hline
+\endhead
+\hline
+\endfoot
+C1 Jornada completa QR pago & \idf{Ausente} no sensor de vaga; emergência \idf{Desativar}; totem identifica por \idf{qrCode} e recebe R\$ 15; sessão na saída: \idf{PagoDentroTolerancia} & \idf{Abrir} / \idf{Abrir} & Aprovado \\ \hline
+C2 Estacionamento lotado bloqueia entrada & \idf{Presenca} no sensor de vaga; emergência \idf{Desativar}; totem identifica por \idf{qrCode} e recebe R\$ 15; sessão na saída: \idf{PagoDentroTolerancia} & \idf{Fechar} / \idf{Abrir} & Aprovado \\ \hline
+C3 Pagamento pela placa no totem & \idf{Ausente} no sensor de vaga; emergência \idf{Desativar}; totem identifica por \idf{placa} e recebe R\$ 15; sessão na saída: \idf{PagoDentroTolerancia} & \idf{Abrir} / \idf{Abrir} & Aprovado \\ \hline
+C4 Tolerancia expirada bloqueia saida e cobra excedente & \idf{Ausente} no sensor de vaga; emergência \idf{Desativar}; totem identifica por \idf{placa} e recebe R\$ 5; sessão na saída: \idf{PagoToleranciaExpirada} & \idf{Abrir} / \idf{Fechar} & Aprovado \\ \hline
+C5 Emergencia libera saida sem pagamento & \idf{Ausente} no sensor de vaga; emergência \idf{Ativar}; totem identifica por \idf{placa} e recebe R\$ 5; sessão na saída: não encontrada & \idf{Abrir} / \idf{Abrir} & Aprovado \\ \hline
+C6 Saida sem pagamento bloqueada & \idf{Ausente} no sensor de vaga; emergência \idf{Desativar}; totem identifica por \idf{placa} e recebe R\$ 5; sessão na saída: \idf{NaoPago} & \idf{Abrir} / \idf{Fechar} & Aprovado \\ \hline
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

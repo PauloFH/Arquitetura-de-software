@@ -12,6 +12,18 @@
   const M = window.MODELO || { contagens: {}, equacoes: {} };
   $$('[data-n]').forEach(e => { e.textContent = M.contagens[e.dataset.n] ?? '?'; });
 
+  // tabela de alocacao (slide 8) e comandos esperados dos cenarios (slide 13): vem do modelo e de scenarios.json
+  (M.alocacoes || []).forEach(a => {
+    const tr = document.createElement('tr');
+    tr.dataset.step = 1;
+    tr.innerHTML = `<td><code>${a.atividade}</code></td><td>&rarr;</td><td><code>${a.controlador}</code></td><td>em</td><td><code>${a.modulo}</code></td>`;
+    $('#aloc').append(tr);
+  });
+  $$('[data-cen]').forEach(tr => {
+    const c = (M.cenarios || []).find(x => x.id === tr.dataset.cen);
+    $('.esp', tr).textContent = c ? `${c.entrada} / ${c.saida}` : '?';
+  });
+
   // quebra a equacao so em operadores logicos/aritmeticos; o texto e o do modelo
   function formatEq(eq, ops) {
     const parts = eq.split(new RegExp('( ' + ops.map(o => o.replace(/[|?*+]/g, '\\$&')).join(' | ') + ' )'));
@@ -76,6 +88,7 @@
       e.classList.toggle('cur', e.dataset.step !== undefined && +e.dataset.step === st);
       if (e._on === want) return;
       e._on = want;
+      e.style.pointerEvents = want ? '' : 'none'; // camadas escondidas nao capturam clique (zoom)
       const grow = e.dataset.grow === 'x';
       if (instant || RM) { e.style.opacity = want ? 1 : 0; if (grow) e.style.transform = `scaleX(${want ? 1 : 0})`; return; }
       if (want) appearing.push(e);

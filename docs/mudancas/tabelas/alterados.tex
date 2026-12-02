@@ -1,0 +1,23 @@
+% GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a mao.
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.15\textwidth}|>{\raggedright\arraybackslash}p{0.2\textwidth}|>{\raggedright\arraybackslash}p{0.22\textwidth}|>{\raggedright\arraybackslash}p{0.16\textwidth}|>{\raggedright\arraybackslash}p{0.18\textwidth}|}
+\caption{Componentes alterados da Entrega 2 para a versão final (portas, instâncias, conectores e delegações)}\label{tab:alterados}\\
+\hline
+\cabtab \cab{Componente} & \cab{Portas} & \cab{Instâncias} & \cab{Conectores} & \cab{Delegações} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Componente} & \cab{Portas} & \cab{Instâncias} & \cab{Conectores} & \cab{Delegações} \\ \hline
+\endhead
+\hline
+\endfoot
+\idf{InterfaceTotemCP} & $-$ \idb{placaDigitada}: \idb{PlacaOPT}\newline + \idf{identificacaoSessao}: \idf{ConsultaSessaoOPT} & --- & --- & --- \\ \hline
+\idf{ControladorPagamentoCP} & $-$ \idb{placaTotem}: \idb{PlacaIPT}, \idb{qrTotem}: \idb{QRCodeIPT}\newline + \idf{identificacaoTotem}: \idf{ConsultaSessaoIPT} & --- & --- & --- \\ \hline
+\idf{GerenciadorVagasCP} & $-$ \idb{entradaContabilizada}: \idb{InformacoesEntradaIPT}, \idb{saidaContabilizada}: \idb{InformacoesSaidaIPT} & --- & --- & --- \\ \hline
+\idf{ControladorAdministracaoCP} & $-$ \idb{estatisticasGeradas}: \idb{EstatisticasOperacionaisOPT}, \idb{ocupacaoMonitorada}: \idb{ControleVagasIPT} & --- & --- & --- \\ \hline
+\idf{ModuloPagamentoCP} & --- & $-$ \idb{leitorQRTotem}: \idb{LeitorQRCodeCP}\newline + \idf{controladorPagamento} (portas usadas), \idf{interfaceTotem} (portas usadas) & $-$ \idb{placaParaControlePagamento}, \idb{qrParaControlePagamento}\newline + \idf{identificacaoParaControle} & --- \\ \hline
+\idf{ModuloVagasCP} & $-$ \idb{entradasVagas}: \idb{InformacoesEntradaIPT}, \idb{saidasVagas}: \idb{InformacoesSaidaIPT} & + \idf{gerenciadorVagas} (portas usadas) & --- & $-$ \idb{entradaContabilizada} \seta{} \idb{entradasVagas}, \idb{saidaContabilizada} \seta{} \idb{saidasVagas} \\ \hline
+\idf{ModuloAdministracaoCP} & + \idf{entradasAdm}: \idf{InformacoesEntradaIPT}, \idf{saidasAdm}: \idf{InformacoesSaidaIPT} & + \idf{monitorOperacao}: \idf{MonitorOperacaoCP}, \idf{controladorAdministracao} (portas usadas) & --- & + \idf{entradaMonitorada} \seta{} \idf{entradasAdm}, \idf{saidaMonitorada} \seta{} \idf{saidasAdm} \\ \hline
+\idf{SistemaEstacionamentoCP} & --- & + \idf{administracao} (portas usadas), \idf{vagas} (portas usadas) & $-$ \idb{entradaParaVagas}, \idb{saidaParaVagas}\newline + \idf{entradaParaAdm}, \idf{saidaParaAdm} & --- \\ \hline
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

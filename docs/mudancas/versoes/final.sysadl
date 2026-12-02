@@ -1,0 +1,1713 @@
+Model SysADLModel ;
+
+// =====================================================================
+//  SISTEMA DE GESTAO E CONTROLE DE ESTACIONAMENTO - versao FINAL (revisada)
+//  Cenario: estacionamento de shopping de grande porte
+//
+//  Pacotes:
+//    SysADL.types                -> tipos de dados
+//    EstacionamentoPorts         -> portas simples e a porta composta de consulta
+//    EstacionamentoConnectors    -> conectores simples e o conector composto
+//    EstacionamentoComponents    -> componentes simples (dispositivos,
+//                                   controladores e banco de dados)
+//    EstacionamentoModulos       -> modulos compostos + sistema raiz
+//    EstacionamentoComportamento -> atividades, acoes, restricoes e executaveis
+//
+//  Hierarquia (com cardinalidades do shopping):
+//    SistemaEstacionamentoCP (raiz, sem portas)
+//      |- entrada       : ModuloEntradaCP       [1,6]  (6 cancelas de entrada)
+//      |- saida         : ModuloSaidaCP         [1,6]  (6 cancelas de saida)
+//      |- pagamento     : ModuloPagamentoCP     [1,4]  (4 totens)
+//      |- vagas         : ModuloVagasCP                (100 sensores de vaga)
+//      |- administracao : ModuloAdministracaoCP
+//      |- bancoDados    : BancoDadosCP (caixa-preta)
+//
+//  Regra geral: cada modulo tem dispositivos (boundary) que so captam
+//  ou atuam, e controladores que tomam as decisoes do modulo.
+//  Como cada modulo de entrada/saida encapsula uma cancela COMPLETA
+//  (camera + sensor + cancela + controlador), escalar o shopping e so
+//  aumentar a cardinalidade do modulo e das portas que recebem dele.
+//
+//  MUDANCAS EM RELACAO A VERSAO ANTERIOR (EstacionamentoSystem.sysadl):
+//   [E1] Escala de shopping: entrada [1,6], saida [1,6], pagamento [1,4],
+//        sensorVaga [1,100], painelVagas [1,6] (um painel por entrada) e
+//        multiplicidade das portas do banco e da administracao ajustada.
+//   [E2] InformacoesEntrada/InformacoesSaida ganharam cancelaId, para saber
+//        por qual das 6 cancelas o veiculo passou (o controlador guarda o
+//        proprio id num datastore, como o SavedConfiguredRoomId do hotel).
+//   [S1] Ciclo Entrada <-> Vagas removido (encontrado na execucao no
+//        SysADL Studio): a entrada precisava da ocupacao e a ocupacao
+//        precisava das entradas, e nenhuma das duas atividades executava.
+//        Agora a ocupacao vem so dos sensores de vaga (medida fisica) e a
+//        contagem de entradas/saidas do dia foi para a administracao.
+//   [S2] Administracao com dois controladores: ControladorAdministracaoCP
+//        (configuracao) e MonitorOperacaoCP (estatisticas). Assim a
+//        configuracao chega ao totem sem esperar o fluxo de veiculos.
+//   [S3] Totem: o QR Code e lido pelo leitor integrado a tela; a tela envia
+//        ao controlador uma unica identificacao (QR Code OU placa), senao
+//        o controlador ficaria esperando os dois dados.
+//   [C1] GerenciadorVagas conta as vagas ocupadas a partir do estado dos
+//        100 sensores (sem acumular), entao repetir um evento nao duplica.
+//   [C2] Pagamento: RegistrarPagamentoAN recebe a tarifa calculada e tem
+//        pre-condicao de valor suficiente; o comprovante recebe a sessao.
+//   [C3] Tarifa usa o tempo de permanencia devolvido pelo banco na sessao;
+//        o registro de pagamento leva a tolerancia (o banco grava
+//        limiteSaida = horario do pagamento + tolerancia).
+//   [C4] Parametros de acao/restricao que repetiam nomes de instancias
+//        (entrada, saida, pagamento, vagas) foram renomeados (GoodHabits 2).
+//   [C5] Visao de execucao: um executable (EX) por acao, alocado a acao.
+// =====================================================================
+
+
+package SysADL.types {
+
+    // Tipos primitivos
+// sysadl-studio:structural:SysADL_types:valuetype:Int
+value type Int {}
+// sysadl-studio:structural:SysADL_types:valuetype:Boolean
+value type Boolean {}
+// sysadl-studio:structural:SysADL_types:valuetype:String
+value type String {}
+// sysadl-studio:structural:SysADL_types:valuetype:Void
+value type Void {}
+// sysadl-studio:structural:SysADL_types:valuetype:Real
+value type Real {}
+
+    // Dimensoes e unidades
+// sysadl-studio:structural:SysADL_types:dimension:Data
+dimension Data {}
+// sysadl-studio:structural:SysADL_types:unit:DataUnit
+unit DataUnit { dimension = Data }
+// sysadl-studio:structural:SysADL_types:valuetype:DataType
+value type DataType { dimension = Data }
+
+// sysadl-studio:structural:SysADL_types:dimension:Horario
+dimension Horario {}
+// sysadl-studio:structural:SysADL_types:unit:HorarioStandardTime
+unit HorarioStandardTime {}
+// sysadl-studio:structural:SysADL_types:valuetype:HorarioStandardTimeType
+value type HorarioStandardTimeType { unit = HorarioStandardTime dimension = Horario }
+
+// sysadl-studio:structural:SysADL_types:dimension:Tempo
+dimension Tempo {}
+// sysadl-studio:structural:SysADL_types:unit:TempoStandard
+unit TempoStandard {}
+// sysadl-studio:structural:SysADL_types:valuetype:Duration
+value type Duration { unit = TempoStandard dimension = Tempo }
+
+// sysadl-studio:structural:SysADL_types:dimension:Moeda
+dimension Moeda {}
+// sysadl-studio:structural:SysADL_types:unit:MoedaBRL
+unit MoedaBRL {}
+// sysadl-studio:structural:SysADL_types:valuetype:Money
+value type Money { unit = MoedaBRL dimension = Moeda }
+
+    // Enumeracoes
+// sysadl-studio:structural:SysADL_types:enum:ComandoCancela
+enum ComandoCancela { Abrir, Fechar }
+
+// sysadl-studio:structural:SysADL_types:enum:ComandoEmergencia
+enum ComandoEmergencia { Ativar, Desativar }
+
+// sysadl-studio:structural:SysADL_types:enum:DeteccaoVeiculo
+enum DeteccaoVeiculo { Presenca, Ausente }
+
+// sysadl-studio:structural:SysADL_types:enum:StatusPagamento
+enum StatusPagamento { NaoPago, PagoDentroTolerancia, PagoToleranciaExpirada }
+
+// sysadl-studio:structural:SysADL_types:enum:TipoOperacao
+enum TipoOperacao { Publico, Privado }
+
+    // Tipos basicos
+// sysadl-studio:structural:SysADL_types:datatype:Placa
+datatype Placa {
+    attributes: valor : String;
+}
+
+// sysadl-studio:structural:SysADL_types:datatype:QRCode
+datatype QRCode {
+    attributes: codigo : String;
+}
+
+// sysadl-studio:structural:SysADL_types:datatype:DataHorario
+datatype DataHorario {
+    attributes: data : DataType; hora : HorarioStandardTimeType;
+}
+
+    // Entrada e saida
+    // [E2] cancelaId identifica qual das cancelas de entrada registrou o veiculo
+// sysadl-studio:structural:SysADL_types:datatype:InformacoesEntrada
+datatype InformacoesEntrada {
+    attributes: placa : Placa; horario : DataHorario; cancelaId : String;
+}
+
+    // Ticket = sessao do veiculo, criada na entrada
+// sysadl-studio:structural:SysADL_types:datatype:Ticket
+datatype Ticket {
+    attributes: id : String; qrCode : QRCode; placa : Placa; horarioEntrada : DataHorario;
+}
+
+    // [E2] cancelaId identifica qual das cancelas de saida liberou o veiculo
+// sysadl-studio:structural:SysADL_types:datatype:InformacoesSaida
+datatype InformacoesSaida {
+    attributes: ticketId : String; placa : Placa; horario : DataHorario; cancelaId : String;
+}
+
+    // Vagas e monitoramento
+// sysadl-studio:structural:SysADL_types:datatype:Vaga
+datatype Vaga {
+    attributes: id : String; status : DeteccaoVeiculo;
+}
+
+    // [S1] So a ocupacao fisica, medida pelos sensores de vaga
+// sysadl-studio:structural:SysADL_types:datatype:ControleVagas
+datatype ControleVagas {
+    attributes: vagasOcupadas : Int; vagasLivres : Int; lotado : Boolean;
+}
+
+    // [S1] Fluxo de veiculos do dia (contado pela administracao);
+    // ultimaEntrada/ultimaSaida guardam a ultima placa contada, para o
+    // mesmo evento nao ser contado duas vezes
+// sysadl-studio:structural:SysADL_types:datatype:FluxoVeiculos
+datatype FluxoVeiculos {
+    attributes: entradasDia : Int; saidasDia : Int; ultimaEntrada : String; ultimaSaida : String;
+}
+
+// sysadl-studio:structural:SysADL_types:datatype:EstatisticasOperacionais
+datatype EstatisticasOperacionais {
+    attributes: taxaOcupacao : Real; vagasLivres : Int; entradasDia : Int; saidasDia : Int;
+}
+
+    // Configuracao
+// sysadl-studio:structural:SysADL_types:datatype:ConfiguracaoEstacionamento
+datatype ConfiguracaoEstacionamento {
+    attributes: capacidade : Int; tipoOperacao : TipoOperacao; tarifaPorHora : Money; toleranciaPagamento : Duration;
+}
+
+    // Consulta de sessao ao banco (por QR Code ou por placa)
+// sysadl-studio:structural:SysADL_types:datatype:ConsultaSessao
+datatype ConsultaSessao {
+    attributes: qrCode : QRCode; placa : Placa;
+}
+
+    // [C3] O banco devolve a sessao ja com o tempo de permanencia ate a
+    // consulta e o status do pagamento avaliado naquele momento
+// sysadl-studio:structural:SysADL_types:datatype:SessaoEstacionamento
+datatype SessaoEstacionamento {
+    attributes: encontrada : Boolean; ticket : Ticket; statusPagamento : StatusPagamento; valorPago : Money; limiteSaida : DataHorario; tempoPermanencia : Duration;
+}
+
+    // Pagamento
+// sysadl-studio:structural:SysADL_types:datatype:CalculoTarifa
+datatype CalculoTarifa {
+    attributes: ticketId : String; tempoPermanencia : Duration; valorDevido : Money;
+}
+
+// sysadl-studio:structural:SysADL_types:datatype:EfetuarPagamento
+datatype EfetuarPagamento {
+    attributes: ticketId : String; valor : Money;
+}
+
+    // [C3] tolerancia: o banco grava limiteSaida = horarioPagamento + tolerancia
+// sysadl-studio:structural:SysADL_types:datatype:RegistroPagamento
+datatype RegistroPagamento {
+    attributes: ticketId : String; valorPago : Money; horarioPagamento : DataHorario; limiteSaida : DataHorario; tolerancia : Duration; status : StatusPagamento;
+}
+
+// sysadl-studio:structural:SysADL_types:datatype:Comprovante
+datatype Comprovante {
+    attributes: ticketId : String; placa : Placa; horarioEntrada : DataHorario; horarioPagamento : DataHorario; valorPago : Money; limiteSaida : DataHorario;
+}
+}
+
+
+package EstacionamentoPorts {
+    import SysADL.types ;
+
+    // =================== PORTAS SIMPLES (IPT = entrada, OPT = saida) ===================
+
+// sysadl-studio:structural:EstacionamentoPorts:port:PlacaIPT
+port def PlacaIPT {
+    flow in Placa
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:PlacaOPT
+port def PlacaOPT {
+    flow out Placa
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:DeteccaoVeiculoIPT
+port def DeteccaoVeiculoIPT {
+    flow in DeteccaoVeiculo
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:DeteccaoVeiculoOPT
+port def DeteccaoVeiculoOPT {
+    flow out DeteccaoVeiculo
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:VagaIPT
+port def VagaIPT {
+    flow in Vaga
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:VagaOPT
+port def VagaOPT {
+    flow out Vaga
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:ComandoCancelaIPT
+port def ComandoCancelaIPT {
+    flow in ComandoCancela
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:ComandoCancelaOPT
+port def ComandoCancelaOPT {
+    flow out ComandoCancela
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:ComandoEmergenciaIPT
+port def ComandoEmergenciaIPT {
+    flow in ComandoEmergencia
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:ComandoEmergenciaOPT
+port def ComandoEmergenciaOPT {
+    flow out ComandoEmergencia
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:InformacoesEntradaIPT
+port def InformacoesEntradaIPT {
+    flow in InformacoesEntrada
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:InformacoesEntradaOPT
+port def InformacoesEntradaOPT {
+    flow out InformacoesEntrada
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:InformacoesSaidaIPT
+port def InformacoesSaidaIPT {
+    flow in InformacoesSaida
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:InformacoesSaidaOPT
+port def InformacoesSaidaOPT {
+    flow out InformacoesSaida
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:TicketIPT
+port def TicketIPT {
+    flow in Ticket
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:TicketOPT
+port def TicketOPT {
+    flow out Ticket
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:ControleVagasIPT
+port def ControleVagasIPT {
+    flow in ControleVagas
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:ControleVagasOPT
+port def ControleVagasOPT {
+    flow out ControleVagas
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:EstatisticasOperacionaisIPT
+port def EstatisticasOperacionaisIPT {
+    flow in EstatisticasOperacionais
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:EstatisticasOperacionaisOPT
+port def EstatisticasOperacionaisOPT {
+    flow out EstatisticasOperacionais
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:ConfiguracaoEstacionamentoIPT
+port def ConfiguracaoEstacionamentoIPT {
+    flow in ConfiguracaoEstacionamento
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:ConfiguracaoEstacionamentoOPT
+port def ConfiguracaoEstacionamentoOPT {
+    flow out ConfiguracaoEstacionamento
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:ConsultaSessaoIPT
+port def ConsultaSessaoIPT {
+    flow in ConsultaSessao
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:ConsultaSessaoOPT
+port def ConsultaSessaoOPT {
+    flow out ConsultaSessao
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:SessaoEstacionamentoIPT
+port def SessaoEstacionamentoIPT {
+    flow in SessaoEstacionamento
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:SessaoEstacionamentoOPT
+port def SessaoEstacionamentoOPT {
+    flow out SessaoEstacionamento
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:CalculoTarifaIPT
+port def CalculoTarifaIPT {
+    flow in CalculoTarifa
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:CalculoTarifaOPT
+port def CalculoTarifaOPT {
+    flow out CalculoTarifa
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:EfetuarPagamentoIPT
+port def EfetuarPagamentoIPT {
+    flow in EfetuarPagamento
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:EfetuarPagamentoOPT
+port def EfetuarPagamentoOPT {
+    flow out EfetuarPagamento
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:RegistroPagamentoIPT
+port def RegistroPagamentoIPT {
+    flow in RegistroPagamento
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:RegistroPagamentoOPT
+port def RegistroPagamentoOPT {
+    flow out RegistroPagamento
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:ComprovanteIPT
+port def ComprovanteIPT {
+    flow in Comprovante
+}
+// sysadl-studio:structural:EstacionamentoPorts:port:ComprovanteOPT
+port def ComprovanteOPT {
+    flow out Comprovante
+}
+
+    // =================== PORTA COMPOSTA (consulta ao banco) ===================
+    // O2I = lado de quem pergunta (envia a consulta, recebe a sessao)
+    // I2O = lado do banco (recebe a consulta, devolve a sessao)
+
+// sysadl-studio:structural:EstacionamentoPorts:port:ConsultaSessaoO2I
+port def ConsultaSessaoO2I {
+    ports: consultaSessaoEnv : ConsultaSessaoOPT; sessaoRec : SessaoEstacionamentoIPT;
+}
+
+// sysadl-studio:structural:EstacionamentoPorts:port:ConsultaSessaoI2O
+port def ConsultaSessaoI2O {
+    ports: consultaSessaoRec : ConsultaSessaoIPT; sessaoEnv : SessaoEstacionamentoOPT;
+}
+}
+
+
+package EstacionamentoConnectors {
+    import SysADL.types ;
+    import EstacionamentoPorts ;
+
+    // =================== CONECTORES SIMPLES ===================
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:PlacaCN
+connector def PlacaCN {
+    participants:
+        ~placaO : PlacaOPT;
+        ~placaI : PlacaIPT;
+    flows:
+        Placa from placaO to placaI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:DeteccaoVeiculoCN
+connector def DeteccaoVeiculoCN {
+    participants:
+        ~deteccaoO : DeteccaoVeiculoOPT;
+        ~deteccaoI : DeteccaoVeiculoIPT;
+    flows:
+        DeteccaoVeiculo from deteccaoO to deteccaoI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:VagaCN
+connector def VagaCN {
+    participants:
+        ~vagaO : VagaOPT;
+        ~vagaI : VagaIPT;
+    flows:
+        Vaga from vagaO to vagaI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:ComandoCancelaCN
+connector def ComandoCancelaCN {
+    participants:
+        ~comandoCancelaO : ComandoCancelaOPT;
+        ~comandoCancelaI : ComandoCancelaIPT;
+    flows:
+        ComandoCancela from comandoCancelaO to comandoCancelaI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:ComandoEmergenciaCN
+connector def ComandoEmergenciaCN {
+    participants:
+        ~emergenciaO : ComandoEmergenciaOPT;
+        ~emergenciaI : ComandoEmergenciaIPT;
+    flows:
+        ComandoEmergencia from emergenciaO to emergenciaI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:InformacoesEntradaCN
+connector def InformacoesEntradaCN {
+    participants:
+        ~infoEntradaO : InformacoesEntradaOPT;
+        ~infoEntradaI : InformacoesEntradaIPT;
+    flows:
+        InformacoesEntrada from infoEntradaO to infoEntradaI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:InformacoesSaidaCN
+connector def InformacoesSaidaCN {
+    participants:
+        ~infoSaidaO : InformacoesSaidaOPT;
+        ~infoSaidaI : InformacoesSaidaIPT;
+    flows:
+        InformacoesSaida from infoSaidaO to infoSaidaI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:TicketCN
+connector def TicketCN {
+    participants:
+        ~ticketO : TicketOPT;
+        ~ticketI : TicketIPT;
+    flows:
+        Ticket from ticketO to ticketI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:ControleVagasCN
+connector def ControleVagasCN {
+    participants:
+        ~controleVagasO : ControleVagasOPT;
+        ~controleVagasI : ControleVagasIPT;
+    flows:
+        ControleVagas from controleVagasO to controleVagasI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:EstatisticasOperacionaisCN
+connector def EstatisticasOperacionaisCN {
+    participants:
+        ~estatisticasO : EstatisticasOperacionaisOPT;
+        ~estatisticasI : EstatisticasOperacionaisIPT;
+    flows:
+        EstatisticasOperacionais from estatisticasO to estatisticasI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:ConfiguracaoEstacionamentoCN
+connector def ConfiguracaoEstacionamentoCN {
+    participants:
+        ~configuracaoO : ConfiguracaoEstacionamentoOPT;
+        ~configuracaoI : ConfiguracaoEstacionamentoIPT;
+    flows:
+        ConfiguracaoEstacionamento from configuracaoO to configuracaoI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:ConsultaSessaoReqCN
+connector def ConsultaSessaoReqCN {
+    participants:
+        ~consultaO : ConsultaSessaoOPT;
+        ~consultaI : ConsultaSessaoIPT;
+    flows:
+        ConsultaSessao from consultaO to consultaI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:SessaoEstacionamentoCN
+connector def SessaoEstacionamentoCN {
+    participants:
+        ~sessaoO : SessaoEstacionamentoOPT;
+        ~sessaoI : SessaoEstacionamentoIPT;
+    flows:
+        SessaoEstacionamento from sessaoO to sessaoI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:CalculoTarifaCN
+connector def CalculoTarifaCN {
+    participants:
+        ~tarifaO : CalculoTarifaOPT;
+        ~tarifaI : CalculoTarifaIPT;
+    flows:
+        CalculoTarifa from tarifaO to tarifaI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:EfetuarPagamentoCN
+connector def EfetuarPagamentoCN {
+    participants:
+        ~pagamentoO : EfetuarPagamentoOPT;
+        ~pagamentoI : EfetuarPagamentoIPT;
+    flows:
+        EfetuarPagamento from pagamentoO to pagamentoI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:RegistroPagamentoCN
+connector def RegistroPagamentoCN {
+    participants:
+        ~registroO : RegistroPagamentoOPT;
+        ~registroI : RegistroPagamentoIPT;
+    flows:
+        RegistroPagamento from registroO to registroI;
+}
+
+// sysadl-studio:structural:EstacionamentoConnectors:connector:ComprovanteCN
+connector def ComprovanteCN {
+    participants:
+        ~comprovanteO : ComprovanteOPT;
+        ~comprovanteI : ComprovanteIPT;
+    flows:
+        Comprovante from comprovanteO to comprovanteI;
+}
+
+    // =================== CONECTOR COMPOSTO ===================
+    // Liga quem consulta (O2I) ao banco (I2O): ida = consulta, volta = sessao.
+// sysadl-studio:structural:EstacionamentoConnectors:connector:ConsultaSessaoCN
+connector def ConsultaSessaoCN {
+    participants:
+        ~consultaCliente : ConsultaSessaoO2I;
+        ~consultaServidor : ConsultaSessaoI2O;
+    configuration {
+        connectors:
+        pedidoSessao : ConsultaSessaoReqCN bindings consultaSessaoEnv = consultaSessaoRec;
+        respostaSessao : SessaoEstacionamentoCN bindings sessaoEnv = sessaoRec;
+    }
+}
+}
+
+
+// =====================================================================
+//  COMPONENTES SIMPLES
+// =====================================================================
+package EstacionamentoComponents {
+    import SysADL.types ;
+    import EstacionamentoPorts ;
+
+    // ---------------- Dispositivos fisicos (boundary) ----------------
+    // Apenas captam dados ou executam comandos; nao tomam decisoes.
+
+    // Camera de leitura de placa (usada em cada cancela de entrada e de saida)
+// sysadl-studio:structural:EstacionamentoComponents:component:CameraPlacaCP
+boundary component def CameraPlacaCP {
+    ports:
+        placaLida : PlacaOPT;
+}
+
+    // Sensor junto a cancela: garante um veiculo por vez (entrada e saida)
+// sysadl-studio:structural:EstacionamentoComponents:component:SensorPassagemCP
+boundary component def SensorPassagemCP {
+    ports:
+        passagem : DeteccaoVeiculoOPT;
+}
+
+    // Cancela (usada em cada ponto de entrada e de saida)
+// sysadl-studio:structural:EstacionamentoComponents:component:CancelaCP
+boundary component def CancelaCP {
+    ports:
+        comandoCancela : ComandoCancelaIPT;
+}
+
+// sysadl-studio:structural:EstacionamentoComponents:component:ImpressoraTicketCP
+boundary component def ImpressoraTicketCP {
+    ports:
+        ticketImpressao : TicketIPT;
+}
+
+    // [S3] Tela do totem com leitor de QR Code e leitor de cartao/Pix
+    // integrados: envia a identificacao da sessao (QR Code lido OU placa
+    // digitada), mostra a tarifa, confirma o pagamento e mostra o comprovante
+// sysadl-studio:structural:EstacionamentoComponents:component:InterfaceTotemCP
+boundary component def InterfaceTotemCP {
+    ports:
+        exibirTarifa : CalculoTarifaIPT;
+        exibirComprovante : ComprovanteIPT;
+        identificacaoSessao : ConsultaSessaoOPT;
+        confirmacaoPagamento : EfetuarPagamentoOPT;
+}
+
+    // Um sensor por vaga (100 vagas monitoradas)
+// sysadl-studio:structural:EstacionamentoComponents:component:SensorVagaCP
+boundary component def SensorVagaCP {
+    ports:
+        statusVaga : VagaOPT;
+}
+
+    // Painel de vagas livres (um em cada entrada do shopping)
+// sysadl-studio:structural:EstacionamentoComponents:component:PainelVagasCP
+boundary component def PainelVagasCP {
+    ports:
+        exibirVagas : ControleVagasIPT;
+}
+
+// sysadl-studio:structural:EstacionamentoComponents:component:PainelOperadorCP
+boundary component def PainelOperadorCP {
+    ports:
+        exibirEstatisticas : EstatisticasOperacionaisIPT;
+        configuracaoDefinida : ConfiguracaoEstacionamentoOPT;
+        comandoEmergenciaOp : ComandoEmergenciaOPT;
+}
+
+    // ---------------- Banco de dados (boundary, caixa-preta) ----------------
+    // So a interface e especificada; o funcionamento interno esta fora do escopo.
+    // [E1] Multiplicidade das portas = quantidade de modulos ligados a elas:
+    //      6 entradas, 6 saidas e 4 totens.
+    //  ENTRA (gravacao): Ticket, RegistroPagamento, InformacoesSaida,
+    //                    ConfiguracaoEstacionamento
+    //  ENTRA / VOLTA   : ConsultaSessao -> SessaoEstacionamento
+// sysadl-studio:structural:EstacionamentoComponents:component:BancoDadosCP
+boundary component def BancoDadosCP {
+    ports:
+        novaSessaoDB : TicketIPT [1,6];
+        pagamentoDB : RegistroPagamentoIPT [1,4];
+        saidaDB : InformacoesSaidaIPT [1,6];
+        configuracaoDB : ConfiguracaoEstacionamentoIPT;
+        sessaoTotemDB : ConsultaSessaoI2O [1,4];
+        sessaoSaidaDB : ConsultaSessaoI2O [1,6];
+}
+
+    // ---------------- Controladores ----------------
+
+    // Entrada: libera se houver vaga e um veiculo por vez; gera o ticket
+// sysadl-studio:structural:EstacionamentoComponents:component:ControladorEntradaCP
+component def ControladorEntradaCP {
+    ports:
+        placaEntrada : PlacaIPT;
+        passagemEntrada : DeteccaoVeiculoIPT;
+        vagasDisponiveis : ControleVagasIPT;
+        comandoCancelaEntrada : ComandoCancelaOPT;
+        entradaRegistrada : InformacoesEntradaOPT;
+        ticketEmitido : TicketOPT;
+}
+
+    // Saida: consulta a sessao pela placa, confere a tolerancia,
+    // abre a cancela (ou abre direto em emergencia) e registra a saida
+// sysadl-studio:structural:EstacionamentoComponents:component:ControladorSaidaCP
+component def ControladorSaidaCP {
+    ports:
+        placaSaida : PlacaIPT;
+        passagemSaida : DeteccaoVeiculoIPT;
+        emergencia : ComandoEmergenciaIPT;
+        consultaSessaoSaida : ConsultaSessaoO2I;
+        comandoCancelaSaida : ComandoCancelaOPT;
+        saidaRegistrada : InformacoesSaidaOPT;
+}
+
+    // Pagamento: consulta a sessao (QR Code ou placa), calcula a tarifa,
+    // registra o pagamento e emite o comprovante
+// sysadl-studio:structural:EstacionamentoComponents:component:ControladorPagamentoCP
+component def ControladorPagamentoCP {
+    ports:
+        identificacaoTotem : ConsultaSessaoIPT;
+        configuracaoVigente : ConfiguracaoEstacionamentoIPT;
+        pagamentoRealizado : EfetuarPagamentoIPT;
+        consultaSessaoTotem : ConsultaSessaoO2I;
+        tarifaCalculada : CalculoTarifaOPT;
+        registroPagamentoEmitido : RegistroPagamentoOPT;
+        comprovanteEmitido : ComprovanteOPT;
+}
+
+    // Vagas: calcula vagas livres/ocupadas a partir dos 100 sensores
+// sysadl-studio:structural:EstacionamentoComponents:component:GerenciadorVagasCP
+component def GerenciadorVagasCP {
+    ports:
+        deteccaoVaga : VagaIPT [1,100];
+        ocupacao : ControleVagasOPT;
+}
+
+    // [S2] Administracao (configuracao): valida a configuracao do operador
+// sysadl-studio:structural:EstacionamentoComponents:component:ControladorAdministracaoCP
+component def ControladorAdministracaoCP {
+    ports:
+        configuracaoRecebida : ConfiguracaoEstacionamentoIPT;
+        configuracaoValidada : ConfiguracaoEstacionamentoOPT;
+}
+
+    // [S1][S2] Administracao (monitoramento): conta entradas e saidas do dia
+    // das 6 cancelas de cada tipo e gera as estatisticas do painel do operador
+// sysadl-studio:structural:EstacionamentoComponents:component:MonitorOperacaoCP
+component def MonitorOperacaoCP {
+    ports:
+        ocupacaoMonitorada : ControleVagasIPT;
+        entradaMonitorada : InformacoesEntradaIPT [1,6];
+        saidaMonitorada : InformacoesSaidaIPT [1,6];
+        estatisticasGeradas : EstatisticasOperacionaisOPT;
+}
+}
+
+
+// =====================================================================
+//  MODULOS (componentes compostos) E SISTEMA RAIZ
+//  Cada modulo so se comunica com o exterior pelas suas portas proxy,
+//  ligadas aos componentes internos por delegations.
+// =====================================================================
+package EstacionamentoModulos {
+    import SysADL.types ;
+    import EstacionamentoPorts ;
+    import EstacionamentoConnectors ;
+    import EstacionamentoComponents ;
+
+    // ---------------- MODULO DE ENTRADA (uma cancela de entrada completa) ----------------
+// sysadl-studio:structural:EstacionamentoModulos:component:ModuloEntradaCP
+component def ModuloEntradaCP {
+    ports:
+        vagasEntrada : ControleVagasIPT;
+        infoEntrada : InformacoesEntradaOPT;
+        novaSessao : TicketOPT;
+    configuration {
+        components:
+        cameraEntrada : CameraPlacaCP {
+            using ports: placaLidaEntrada : PlacaOPT;
+        }
+        sensorPassagemEntrada : SensorPassagemCP {
+            using ports: passagemDetectadaEntrada : DeteccaoVeiculoOPT;
+        }
+        cancelaEntrada : CancelaCP {
+            using ports: cmdCancelaEntrada : ComandoCancelaIPT;
+        }
+        impressoraTicket : ImpressoraTicketCP {
+            using ports: ticketImpressao : TicketIPT;
+        }
+        controladorEntrada : ControladorEntradaCP {
+            using ports: placaEntrada : PlacaIPT; passagemEntrada : DeteccaoVeiculoIPT; vagasDisponiveis : ControleVagasIPT; comandoCancelaEntrada : ComandoCancelaOPT; entradaRegistrada : InformacoesEntradaOPT; ticketEmitido : TicketOPT;
+        }
+        connectors:
+        placaParaControleEntrada : PlacaCN bindings placaLidaEntrada = placaEntrada;
+        passagemParaControleEntrada : DeteccaoVeiculoCN bindings passagemDetectadaEntrada = passagemEntrada;
+        abrirCancelaEntrada : ComandoCancelaCN bindings comandoCancelaEntrada = cmdCancelaEntrada;
+        ticketParaImpressora : TicketCN bindings ticketEmitido = ticketImpressao;
+        delegations:
+        vagasDisponiveis to vagasEntrada
+        entradaRegistrada to infoEntrada
+        ticketEmitido to novaSessao
+    }
+}
+
+    // ---------------- MODULO DE SAIDA (uma cancela de saida completa) ----------------
+// sysadl-studio:structural:EstacionamentoModulos:component:ModuloSaidaCP
+component def ModuloSaidaCP {
+    ports:
+        emergenciaSaida : ComandoEmergenciaIPT;
+        sessaoSaida : ConsultaSessaoO2I;
+        infoSaida : InformacoesSaidaOPT;
+    configuration {
+        components:
+        cameraSaida : CameraPlacaCP {
+            using ports: placaLidaSaida : PlacaOPT;
+        }
+        sensorPassagemSaida : SensorPassagemCP {
+            using ports: passagemDetectadaSaida : DeteccaoVeiculoOPT;
+        }
+        cancelaSaida : CancelaCP {
+            using ports: cmdCancelaSaida : ComandoCancelaIPT;
+        }
+        controladorSaida : ControladorSaidaCP {
+            using ports: placaSaida : PlacaIPT; passagemSaida : DeteccaoVeiculoIPT; emergencia : ComandoEmergenciaIPT; consultaSessaoSaida : ConsultaSessaoO2I; comandoCancelaSaida : ComandoCancelaOPT; saidaRegistrada : InformacoesSaidaOPT;
+        }
+        connectors:
+        placaParaControleSaida : PlacaCN bindings placaLidaSaida = placaSaida;
+        passagemParaControleSaida : DeteccaoVeiculoCN bindings passagemDetectadaSaida = passagemSaida;
+        abrirCancelaSaida : ComandoCancelaCN bindings comandoCancelaSaida = cmdCancelaSaida;
+        delegations:
+        consultaSessaoSaida to sessaoSaida
+        emergencia to emergenciaSaida
+        saidaRegistrada to infoSaida
+    }
+}
+
+    // ---------------- MODULO DE PAGAMENTO (um totem) ----------------
+// sysadl-studio:structural:EstacionamentoModulos:component:ModuloPagamentoCP
+component def ModuloPagamentoCP {
+    ports:
+        configuracaoTotem : ConfiguracaoEstacionamentoIPT;
+        sessaoTotem : ConsultaSessaoO2I;
+        registroPagamento : RegistroPagamentoOPT;
+    configuration {
+        components:
+        interfaceTotem : InterfaceTotemCP {
+            using ports: identificacaoSessao : ConsultaSessaoOPT; exibirTarifa : CalculoTarifaIPT; confirmacaoPagamento : EfetuarPagamentoOPT; exibirComprovante : ComprovanteIPT;
+        }
+        controladorPagamento : ControladorPagamentoCP {
+            using ports: identificacaoTotem : ConsultaSessaoIPT; consultaSessaoTotem : ConsultaSessaoO2I; configuracaoVigente : ConfiguracaoEstacionamentoIPT; tarifaCalculada : CalculoTarifaOPT; pagamentoRealizado : EfetuarPagamentoIPT; registroPagamentoEmitido : RegistroPagamentoOPT; comprovanteEmitido : ComprovanteOPT;
+        }
+        connectors:
+        identificacaoParaControle : ConsultaSessaoReqCN bindings identificacaoSessao = identificacaoTotem;
+        tarifaParaTela : CalculoTarifaCN bindings tarifaCalculada = exibirTarifa;
+        confirmarPagamento : EfetuarPagamentoCN bindings confirmacaoPagamento = pagamentoRealizado;
+        comprovanteParaTela : ComprovanteCN bindings comprovanteEmitido = exibirComprovante;
+        delegations:
+        consultaSessaoTotem to sessaoTotem
+        configuracaoVigente to configuracaoTotem
+        registroPagamentoEmitido to registroPagamento
+    }
+}
+
+    // ---------------- MODULO DE VAGAS ----------------
+    // [E1] 100 sensores de vaga; um painel de vagas livres em cada uma das 6 entradas
+    // [S1] A ocupacao depende so dos sensores (sem ciclo com a entrada)
+// sysadl-studio:structural:EstacionamentoModulos:component:ModuloVagasCP
+component def ModuloVagasCP {
+    ports:
+        ocupacaoVagas : ControleVagasOPT;
+    configuration {
+        components:
+        sensorVaga : SensorVagaCP [1,100] {
+            using ports: statusVaga : VagaOPT;
+        }
+        gerenciadorVagas : GerenciadorVagasCP {
+            using ports: deteccaoVaga : VagaIPT; ocupacao : ControleVagasOPT;
+        }
+        painelVagas : PainelVagasCP [1,6] {
+            using ports: exibirVagas : ControleVagasIPT;
+        }
+        connectors:
+        sensorParaGerenciador : VagaCN bindings statusVaga = deteccaoVaga;
+        ocupacaoParaPainel : ControleVagasCN bindings ocupacao = exibirVagas;
+        delegations:
+        ocupacao to ocupacaoVagas
+    }
+}
+
+    // ---------------- MODULO DE ADMINISTRACAO ----------------
+    // [S2] Dois controladores independentes: configuracao e monitoramento
+// sysadl-studio:structural:EstacionamentoModulos:component:ModuloAdministracaoCP
+component def ModuloAdministracaoCP {
+    ports:
+        ocupacaoAdm : ControleVagasIPT;
+        entradasAdm : InformacoesEntradaIPT [1,6];
+        saidasAdm : InformacoesSaidaIPT [1,6];
+        configuracaoAdm : ConfiguracaoEstacionamentoOPT;
+        emergenciaAdm : ComandoEmergenciaOPT;
+    configuration {
+        components:
+        painelOperador : PainelOperadorCP {
+            using ports: exibirEstatisticas : EstatisticasOperacionaisIPT; configuracaoDefinida : ConfiguracaoEstacionamentoOPT; comandoEmergenciaOp : ComandoEmergenciaOPT;
+        }
+        controladorAdministracao : ControladorAdministracaoCP {
+            using ports: configuracaoRecebida : ConfiguracaoEstacionamentoIPT; configuracaoValidada : ConfiguracaoEstacionamentoOPT;
+        }
+        monitorOperacao : MonitorOperacaoCP {
+            using ports: ocupacaoMonitorada : ControleVagasIPT; entradaMonitorada : InformacoesEntradaIPT; saidaMonitorada : InformacoesSaidaIPT; estatisticasGeradas : EstatisticasOperacionaisOPT;
+        }
+        connectors:
+        configParaControle : ConfiguracaoEstacionamentoCN bindings configuracaoDefinida = configuracaoRecebida;
+        estatParaPainel : EstatisticasOperacionaisCN bindings estatisticasGeradas = exibirEstatisticas;
+        delegations:
+        ocupacaoMonitorada to ocupacaoAdm
+        entradaMonitorada to entradasAdm
+        saidaMonitorada to saidasAdm
+        configuracaoValidada to configuracaoAdm
+        comandoEmergenciaOp to emergenciaAdm
+    }
+}
+
+    // ---------------- SISTEMA RAIZ (nivel 0, sem portas) ----------------
+    // [E1] Shopping de grande porte: 6 cancelas de entrada, 6 de saida e 4 totens.
+    //      Cada instancia de modulo e uma cancela/totem completo; os conectores
+    //      abaixo valem para todas as instancias (como RoomAccessCP [1,80] no hotel).
+// sysadl-studio:structural:EstacionamentoModulos:component:SistemaEstacionamentoCP
+component def SistemaEstacionamentoCP {
+    configuration {
+        components:
+        entrada : ModuloEntradaCP [1,6] {
+            using ports: vagasEntrada : ControleVagasIPT; infoEntrada : InformacoesEntradaOPT; novaSessao : TicketOPT;
+        }
+        saida : ModuloSaidaCP [1,6] {
+            using ports: sessaoSaida : ConsultaSessaoO2I; emergenciaSaida : ComandoEmergenciaIPT; infoSaida : InformacoesSaidaOPT;
+        }
+        pagamento : ModuloPagamentoCP [1,4] {
+            using ports: sessaoTotem : ConsultaSessaoO2I; configuracaoTotem : ConfiguracaoEstacionamentoIPT; registroPagamento : RegistroPagamentoOPT;
+        }
+        vagas : ModuloVagasCP {
+            using ports: ocupacaoVagas : ControleVagasOPT;
+        }
+        administracao : ModuloAdministracaoCP {
+            using ports: ocupacaoAdm : ControleVagasIPT; entradasAdm : InformacoesEntradaIPT; saidasAdm : InformacoesSaidaIPT; configuracaoAdm : ConfiguracaoEstacionamentoOPT; emergenciaAdm : ComandoEmergenciaOPT;
+        }
+        bancoDados : BancoDadosCP {
+            using ports: novaSessaoDB : TicketIPT; sessaoTotemDB : ConsultaSessaoI2O; sessaoSaidaDB : ConsultaSessaoI2O; pagamentoDB : RegistroPagamentoIPT; saidaDB : InformacoesSaidaIPT; configuracaoDB : ConfiguracaoEstacionamentoIPT;
+        }
+        connectors:
+        vagasParaEntrada : ControleVagasCN bindings ocupacaoVagas = vagasEntrada;
+        vagasParaAdm : ControleVagasCN bindings ocupacaoVagas = ocupacaoAdm;
+        entradaParaAdm : InformacoesEntradaCN bindings infoEntrada = entradasAdm;
+        saidaParaAdm : InformacoesSaidaCN bindings infoSaida = saidasAdm;
+        emergenciaParaSaida : ComandoEmergenciaCN bindings emergenciaAdm = emergenciaSaida;
+        configuracaoParaPagamento : ConfiguracaoEstacionamentoCN bindings configuracaoAdm = configuracaoTotem;
+        entradaParaBD : TicketCN bindings novaSessao = novaSessaoDB;
+        pagamentoParaBD : RegistroPagamentoCN bindings registroPagamento = pagamentoDB;
+        saidaParaBD : InformacoesSaidaCN bindings infoSaida = saidaDB;
+        configuracaoParaBD : ConfiguracaoEstacionamentoCN bindings configuracaoAdm = configuracaoDB;
+        sessaoSaidaBD : ConsultaSessaoCN bindings sessaoSaida = sessaoSaidaDB;
+        sessaoTotemBD : ConsultaSessaoCN bindings sessaoTotem = sessaoTotemDB;
+    }
+}
+}
+
+// =====================================================================
+//  VISAO COMPORTAMENTAL
+//
+//  Uma atividade por controlador (componentes boundary e compostos nao
+//  tem atividade, conforme o manual, secao 3.5). Os parametros da
+//  atividade tem o mesmo nome das portas do controlador alocado.
+//
+//  Semantica de execucao (manual 3.6 e SysADL Studio): a atividade de um
+//  componente executa quando todas as suas portas de entrada ja tem
+//  valor, e executa de novo a cada valor novo; uma acao executa quando
+//  todos os seus pinos tem dado. Por isso cada controlador recebe so os
+//  dados de que realmente precisa ([S1], [S2], [S3]).
+// =====================================================================
+package EstacionamentoComportamento {
+    import SysADL.types ;
+
+    // ---------------------------------------------------------------
+    //  Entrada (ControladorEntradaCP)
+    // ---------------------------------------------------------------
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:activity:EntradaAC
+activity def EntradaAC ( placaEntrada : Placa ) ( passagemEntrada : DeteccaoVeiculo ) ( vagasDisponiveis : ControleVagas ) : ( comandoCancelaEntrada : ComandoCancela, entradaRegistrada : InformacoesEntrada, ticketEmitido : Ticket ) {
+    body {
+            actions :
+                vle : VerificarLiberacaoEntradaAN {
+                    using pins : passagemVLE : DeteccaoVeiculo ; vagasVLE : ControleVagas ;
+                }
+                re : RegistrarEntradaAN {
+                    using pins : placaRE : Placa ; comandoRE : ComandoCancela ; cancelaRE : String ;
+                }
+                gt : GerarTicketAN {
+                    using pins : entradaGT : InformacoesEntrada ;
+                }
+            delegate passagemEntrada to passagemVLE
+            delegate vagasDisponiveis to vagasVLE
+            delegate placaEntrada to placaRE
+            delegate comandoCancelaEntrada to vle
+            delegate entradaRegistrada to re
+            delegate ticketEmitido to gt
+            flow from idCancelaEntrada to cancelaRE
+            flow from vle to comandoRE
+            flow from re to entradaGT
+            // id fixo desta cancela de entrada (1 a 6), configurado na instalacao
+            datastore idCancelaEntrada : String
+        }
+}
+
+    // Req 1.2.5 (um veiculo por vez) e 1.4.3 (bloquear quando lotado)
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:VerificarLiberacaoEntradaAN
+action def VerificarLiberacaoEntradaAN ( passagem : DeteccaoVeiculo, ocupacaoVg : ControleVagas ) : ComandoCancela {
+    constraint : post-condition VerificarLiberacaoEntradaEQ
+    delegate VerificarLiberacaoEntradaAN to cmd
+    delegate passagem to passagem
+    delegate ocupacaoVg to ocupacaoVg
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:RegistrarEntradaAN
+action def RegistrarEntradaAN ( placa : Placa, cmd : ComandoCancela, idCancela : String ) : InformacoesEntrada {
+    constraint : post-condition RegistrarEntradaEQ pre-condition CancelaAbertaEQ
+    delegate RegistrarEntradaAN to entradaReg
+    delegate placa to placa
+    delegate cmd to cmd
+    delegate idCancela to idCancela
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:GerarTicketAN
+action def GerarTicketAN ( entradaReg : InformacoesEntrada ) : Ticket {
+    constraint : post-condition GerarTicketEQ
+    delegate GerarTicketAN to ticket
+    delegate entradaReg to entradaReg
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:VerificarLiberacaoEntradaEQ
+constraint VerificarLiberacaoEntradaEQ ( passagem : DeteccaoVeiculo, ocupacaoVg : ControleVagas ) : ( cmd : ComandoCancela ) {
+    equation = cmd == ( ( passagem == DeteccaoVeiculo::Presenca && ocupacaoVg->lotado == false ) ? ComandoCancela::Abrir : ComandoCancela::Fechar )
+}
+
+    // Pre-condicao compartilhada: so registra com a cancela aberta (entrada e saida)
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:CancelaAbertaEQ
+constraint CancelaAbertaEQ ( cmd : ComandoCancela ) {
+    equation = cmd == ComandoCancela::Abrir
+}
+
+    // Req 1.2.1: registra placa e por qual cancela o veiculo entrou
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:RegistrarEntradaEQ
+constraint RegistrarEntradaEQ ( placa : Placa, idCancela : String ) : ( entradaReg : InformacoesEntrada ) {
+    equation = entradaReg->placa == placa && entradaReg->cancelaId == idCancela
+}
+
+    // Req 1.2.2: o ticket representa a sessao criada na entrada
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:GerarTicketEQ
+constraint GerarTicketEQ ( entradaReg : InformacoesEntrada ) : ( ticket : Ticket ) {
+    equation = ticket->placa == entradaReg->placa && ticket->horarioEntrada == entradaReg->horario
+}
+
+    // ---------------------------------------------------------------
+    //  Pagamento (ControladorPagamentoCP)
+    // ---------------------------------------------------------------
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:activity:PagamentoAC
+activity def PagamentoAC ( identificacaoTotem : ConsultaSessao ) ( sessaoRec : SessaoEstacionamento ) ( configuracaoVigente : ConfiguracaoEstacionamento ) ( pagamentoRealizado : EfetuarPagamento ) : ( consultaSessaoEnv : ConsultaSessao, tarifaCalculada : CalculoTarifa, registroPagamentoEmitido : RegistroPagamento, comprovanteEmitido : Comprovante ) {
+    body {
+            actions :
+                ics : IdentificarSessaoAN {
+                    using pins : identificacaoICS : ConsultaSessao ;
+                }
+                ct : CalcularTarifaAN {
+                    using pins : sessaoCT : SessaoEstacionamento ; configCT : ConfiguracaoEstacionamento ;
+                }
+                rp : RegistrarPagamentoAN {
+                    using pins : pagamentoRP : EfetuarPagamento ; configRP : ConfiguracaoEstacionamento ; tarifaRP : CalculoTarifa ;
+                }
+                ec : EmitirComprovanteAN {
+                    using pins : registroEC : RegistroPagamento ; sessaoEC : SessaoEstacionamento ;
+                }
+            delegate identificacaoTotem to identificacaoICS
+            delegate sessaoRec to sessaoCT
+            delegate sessaoRec to sessaoEC
+            delegate configuracaoVigente to configCT
+            delegate configuracaoVigente to configRP
+            delegate pagamentoRealizado to pagamentoRP
+            delegate consultaSessaoEnv to ics
+            delegate tarifaCalculada to ct
+            delegate registroPagamentoEmitido to rp
+            delegate comprovanteEmitido to ec
+            flow from ct to tarifaRP
+            flow from rp to registroEC
+        }
+}
+
+    // Req 1.3.2 e 1.3.3: a sessao e procurada pelo QR Code lido OU pela placa digitada
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:IdentificarSessaoAN
+action def IdentificarSessaoAN ( identificacao : ConsultaSessao ) : ConsultaSessao {
+    constraint : post-condition IdentificarSessaoEQ
+    delegate IdentificarSessaoAN to consultaTotem
+    delegate identificacao to identificacao
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:CalcularTarifaAN
+action def CalcularTarifaAN ( sessao : SessaoEstacionamento, config : ConfiguracaoEstacionamento ) : CalculoTarifa {
+    constraint : post-condition CalcularTarifaEQ pre-condition SessaoEncontradaEQ
+    delegate CalcularTarifaAN to tarifa
+    delegate sessao to sessao
+    delegate sessao to sessaoSE
+    delegate config to config
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:RegistrarPagamentoAN
+action def RegistrarPagamentoAN ( pagamentoEf : EfetuarPagamento, config : ConfiguracaoEstacionamento, tarifa : CalculoTarifa ) : RegistroPagamento {
+    constraint : post-condition RegistrarPagamentoEQ pre-condition PagamentoSuficienteEQ
+    delegate RegistrarPagamentoAN to registro
+    delegate pagamentoEf to pagamentoEf
+    delegate pagamentoEf to pagamentoPS
+    delegate config to config
+    delegate tarifa to tarifaPS
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:EmitirComprovanteAN
+action def EmitirComprovanteAN ( registro : RegistroPagamento, sessao : SessaoEstacionamento ) : Comprovante {
+    constraint : post-condition EmitirComprovanteEQ
+    delegate EmitirComprovanteAN to comprovante
+    delegate registro to registro
+    delegate sessao to sessao
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:IdentificarSessaoEQ
+constraint IdentificarSessaoEQ ( identificacao : ConsultaSessao ) : ( consultaTotem : ConsultaSessao ) {
+    equation = consultaTotem == identificacao
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:SessaoEncontradaEQ
+constraint SessaoEncontradaEQ ( sessaoSE : SessaoEstacionamento ) {
+    equation = sessaoSE->encontrada == true
+}
+
+    // Req 1.3.1 e 1.3.7: valorPago = 0 se NaoPago; com tolerancia expirada cobra so o excedente
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:CalcularTarifaEQ
+constraint CalcularTarifaEQ ( sessao : SessaoEstacionamento, config : ConfiguracaoEstacionamento ) : ( tarifa : CalculoTarifa ) {
+    equation = tarifa->ticketId == sessao->ticket->id && tarifa->tempoPermanencia == sessao->tempoPermanencia && tarifa->valorDevido == sessao->tempoPermanencia * config->tarifaPorHora - sessao->valorPago
+}
+
+    // Req 1.3.4: o pagamento confirmado na tela corresponde ao ticket e cobre o valor exibido
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:PagamentoSuficienteEQ
+constraint PagamentoSuficienteEQ ( pagamentoPS : EfetuarPagamento, tarifaPS : CalculoTarifa ) {
+    equation = pagamentoPS->ticketId == tarifaPS->ticketId && pagamentoPS->valor >= tarifaPS->valorDevido
+}
+
+    // Req 1.3.6: o pagamento fica dentro da tolerancia configurada
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:RegistrarPagamentoEQ
+constraint RegistrarPagamentoEQ ( pagamentoEf : EfetuarPagamento, config : ConfiguracaoEstacionamento ) : ( registro : RegistroPagamento ) {
+    equation = registro->ticketId == pagamentoEf->ticketId && registro->valorPago == pagamentoEf->valor && registro->tolerancia == config->toleranciaPagamento && registro->status == StatusPagamento::PagoDentroTolerancia
+}
+
+    // Req 1.3.5: comprovante com dados do pagamento e da sessao
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:EmitirComprovanteEQ
+constraint EmitirComprovanteEQ ( registro : RegistroPagamento, sessao : SessaoEstacionamento ) : ( comprovante : Comprovante ) {
+    equation = comprovante->ticketId == registro->ticketId && comprovante->valorPago == registro->valorPago && comprovante->placa == sessao->ticket->placa && comprovante->horarioEntrada == sessao->ticket->horarioEntrada
+}
+
+    // ---------------------------------------------------------------
+    //  Saida (ControladorSaidaCP) - inclui a emergencia
+    // ---------------------------------------------------------------
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:activity:SaidaAC
+activity def SaidaAC ( placaSaida : Placa ) ( passagemSaida : DeteccaoVeiculo ) ( emergencia : ComandoEmergencia ) ( sessaoRec : SessaoEstacionamento ) : ( consultaSessaoEnv : ConsultaSessao, comandoCancelaSaida : ComandoCancela, saidaRegistrada : InformacoesSaida ) {
+    body {
+            actions :
+                cs : ConsultarSessaoPorPlacaAN {
+                    using pins : placaCS : Placa ;
+                }
+                vls : VerificarLiberacaoSaidaAN {
+                    using pins : sessaoVLS : SessaoEstacionamento ; passagemVLS : DeteccaoVeiculo ; emergenciaVLS : ComandoEmergencia ;
+                }
+                rs : RegistrarSaidaAN {
+                    using pins : placaRS : Placa ; comandoRS : ComandoCancela ; sessaoRSU : SessaoEstacionamento ; cancelaRS : String ;
+                }
+            delegate placaSaida to placaCS
+            delegate placaSaida to placaRS
+            delegate sessaoRec to sessaoVLS
+            delegate sessaoRec to sessaoRSU
+            delegate passagemSaida to passagemVLS
+            delegate emergencia to emergenciaVLS
+            delegate consultaSessaoEnv to cs
+            delegate comandoCancelaSaida to vls
+            delegate saidaRegistrada to rs
+            flow from idCancelaSaida to cancelaRS
+            flow from vls to comandoRS
+            // id fixo desta cancela de saida (1 a 6), configurado na instalacao
+            datastore idCancelaSaida : String
+        }
+}
+
+    // Req 1.2.3: na saida a sessao e identificada pela placa lida na camera
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:ConsultarSessaoPorPlacaAN
+action def ConsultarSessaoPorPlacaAN ( placa : Placa ) : ConsultaSessao {
+    constraint : post-condition ConsultarSessaoPorPlacaEQ
+    delegate ConsultarSessaoPorPlacaAN to consulta
+    delegate placa to placa
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:VerificarLiberacaoSaidaAN
+action def VerificarLiberacaoSaidaAN ( sessao : SessaoEstacionamento, passagem : DeteccaoVeiculo, emergencia : ComandoEmergencia ) : ComandoCancela {
+    constraint : post-condition VerificarLiberacaoSaidaEQ
+    delegate VerificarLiberacaoSaidaAN to cmd
+    delegate sessao to sessao
+    delegate passagem to passagem
+    delegate emergencia to emergencia
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:RegistrarSaidaAN
+action def RegistrarSaidaAN ( placa : Placa, cmd : ComandoCancela, sessao : SessaoEstacionamento, idCancela : String ) : InformacoesSaida {
+    constraint : post-condition RegistrarSaidaEQ pre-condition CancelaAbertaEQ
+    delegate RegistrarSaidaAN to saidaReg
+    delegate placa to placa
+    delegate cmd to cmd
+    delegate sessao to sessaoRS
+    delegate idCancela to idCancelaRS
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:ConsultarSessaoPorPlacaEQ
+constraint ConsultarSessaoPorPlacaEQ ( placa : Placa ) : ( consulta : ConsultaSessao ) {
+    equation = consulta->placa == placa
+}
+
+    // Revalidacao na saida (req 1.2.4 e 2.3); a emergencia ignora o pagamento (req 1.2.6 e 2.7)
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:VerificarLiberacaoSaidaEQ
+constraint VerificarLiberacaoSaidaEQ ( sessao : SessaoEstacionamento, passagem : DeteccaoVeiculo, emergencia : ComandoEmergencia ) : ( cmd : ComandoCancela ) {
+    equation = cmd == ( ( emergencia == ComandoEmergencia::Ativar || ( passagem == DeteccaoVeiculo::Presenca && sessao->encontrada == true && sessao->statusPagamento == StatusPagamento::PagoDentroTolerancia ) ) ? ComandoCancela::Abrir : ComandoCancela::Fechar )
+}
+
+    // Req 1.2.3: a saida registrada indica a placa, a cancela usada e, se a
+    // sessao foi encontrada, o ticket dela (em emergencia pode nao haver sessao)
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:RegistrarSaidaEQ
+constraint RegistrarSaidaEQ ( placa : Placa, sessaoRS : SessaoEstacionamento, idCancelaRS : String ) : ( saidaReg : InformacoesSaida ) {
+    equation = saidaReg->placa == placa && saidaReg->cancelaId == idCancelaRS && ( sessaoRS->encontrada == false || saidaReg->ticketId == sessaoRS->ticket->id )
+}
+
+    // ---------------------------------------------------------------
+    //  Vagas (GerenciadorVagasCP)
+    //  [C1] A ocupacao e calculada a partir do estado atual dos 100
+    //  sensores (a porta deteccaoVaga [1,100] entrega um valor por sensor)
+    // ---------------------------------------------------------------
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:activity:VagasAC
+activity def VagasAC ( deteccaoVaga : Vaga ) : ( ocupacao : ControleVagas ) {
+    body {
+            actions :
+                ao : AtualizarOcupacaoAN {
+                    using pins : vagasAO : Vaga ;
+                }
+            delegate deteccaoVaga to vagasAO
+            delegate ocupacao to ao
+        }
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:AtualizarOcupacaoAN
+action def AtualizarOcupacaoAN ( vagas : Vaga ) : ControleVagas {
+    constraint : post-condition AtualizarOcupacaoEQ
+    delegate AtualizarOcupacaoAN to controle
+    delegate vagas to vagas
+}
+
+    // Req 1.4.1 e 1.4.3: cada sensor e uma vaga; livres + ocupadas = total de sensores
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:AtualizarOcupacaoEQ
+constraint AtualizarOcupacaoEQ ( vagas : Vaga ) : ( controle : ControleVagas ) {
+    equation = controle->vagasOcupadas + controle->vagasLivres == size(vagas) && controle->vagasLivres >= 0 && controle->lotado == ( controle->vagasLivres == 0 )
+}
+
+    // ---------------------------------------------------------------
+    //  Administracao - configuracao (ControladorAdministracaoCP)
+    // ---------------------------------------------------------------
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:activity:AdministracaoAC
+activity def AdministracaoAC ( configuracaoRecebida : ConfiguracaoEstacionamento ) : ( configuracaoValidada : ConfiguracaoEstacionamento ) {
+    body {
+            actions :
+                vc : ValidarConfiguracaoAN {
+                    using pins : configVC : ConfiguracaoEstacionamento ;
+                }
+            delegate configuracaoRecebida to configVC
+            delegate configuracaoValidada to vc
+        }
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:ValidarConfiguracaoAN
+action def ValidarConfiguracaoAN ( config : ConfiguracaoEstacionamento ) : ConfiguracaoEstacionamento {
+    constraint : post-condition ValidarConfiguracaoEQ pre-condition ConfiguracaoValidaEQ
+    delegate ValidarConfiguracaoAN to validada
+    delegate config to config
+    delegate config to configCV
+}
+
+    // Req 1.1
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:ConfiguracaoValidaEQ
+constraint ConfiguracaoValidaEQ ( configCV : ConfiguracaoEstacionamento ) {
+    equation = configCV->capacidade > 0 && configCV->tarifaPorHora >= 0
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:ValidarConfiguracaoEQ
+constraint ValidarConfiguracaoEQ ( config : ConfiguracaoEstacionamento ) : ( validada : ConfiguracaoEstacionamento ) {
+    equation = validada == config
+}
+
+    // ---------------------------------------------------------------
+    //  Administracao - monitoramento (MonitorOperacaoCP)
+    //  Conta entradas e saidas do dia (de todas as cancelas) e gera as
+    //  estatisticas com a ocupacao atual
+    // ---------------------------------------------------------------
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:activity:MonitorOperacaoAC
+activity def MonitorOperacaoAC ( ocupacaoMonitorada : ControleVagas ) ( entradaMonitorada : InformacoesEntrada ) ( saidaMonitorada : InformacoesSaida ) : ( estatisticasGeradas : EstatisticasOperacionais ) {
+    body {
+            actions :
+                cte : ContabilizarEntradaAN {
+                    using pins : entradaCTE : InformacoesEntrada ; anteriorCTE : FluxoVeiculos ;
+                }
+                cts : ContabilizarSaidaAN {
+                    using pins : saidaCTS : InformacoesSaida ; anteriorCTS : FluxoVeiculos ;
+                }
+                ge : GerarEstatisticasAN {
+                    using pins : ocupacaoGE : ControleVagas ; fluxoGE : FluxoVeiculos ;
+                }
+            delegate entradaMonitorada to entradaCTE
+            delegate saidaMonitorada to saidaCTS
+            delegate ocupacaoMonitorada to ocupacaoGE
+            delegate estatisticasGeradas to ge
+            flow from fluxoAtual to anteriorCTE
+            flow from cte to anteriorCTS
+            flow from cts to fluxoAtual
+            flow from cts to fluxoGE
+            // fluxo do dia acumulado entre as execucoes
+            datastore fluxoAtual : FluxoVeiculos
+        }
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:ContabilizarEntradaAN
+action def ContabilizarEntradaAN ( entradaReg : InformacoesEntrada, anteriorCE : FluxoVeiculos ) : FluxoVeiculos {
+    constraint : post-condition ContabilizarEntradaEQ
+    delegate ContabilizarEntradaAN to fluxoCE
+    delegate entradaReg to entradaReg
+    delegate anteriorCE to anteriorCE
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:ContabilizarSaidaAN
+action def ContabilizarSaidaAN ( saidaReg : InformacoesSaida, anteriorCS : FluxoVeiculos ) : FluxoVeiculos {
+    constraint : post-condition ContabilizarSaidaEQ
+    delegate ContabilizarSaidaAN to fluxoCS
+    delegate saidaReg to saidaReg
+    delegate anteriorCS to anteriorCS
+}
+
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:action:GerarEstatisticasAN
+action def GerarEstatisticasAN ( ocupacaoEst : ControleVagas, fluxoEst : FluxoVeiculos ) : EstatisticasOperacionais {
+    constraint : post-condition GerarEstatisticasEQ
+    delegate GerarEstatisticasAN to estatisticas
+    delegate ocupacaoEst to ocupacaoEst
+    delegate fluxoEst to fluxoEst
+}
+
+    // Req 1.5: depois de uma entrada registrada, o dia tem ao menos uma entrada
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:ContabilizarEntradaEQ
+constraint ContabilizarEntradaEQ ( entradaReg : InformacoesEntrada, anteriorCE : FluxoVeiculos ) : ( fluxoCE : FluxoVeiculos ) {
+    equation = fluxoCE->entradasDia >= 1 && fluxoCE->saidasDia >= 0
+}
+
+    // Req 1.5: depois de uma saida registrada, o dia tem ao menos uma saida
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:ContabilizarSaidaEQ
+constraint ContabilizarSaidaEQ ( saidaReg : InformacoesSaida, anteriorCS : FluxoVeiculos ) : ( fluxoCS : FluxoVeiculos ) {
+    equation = fluxoCS->saidasDia >= 1 && fluxoCS->entradasDia == anteriorCS->entradasDia
+}
+
+    // Req 1.5
+// sysadl-studio:behavioral:EstacionamentoComportamento_Behavior:constraint:GerarEstatisticasEQ
+constraint GerarEstatisticasEQ ( ocupacaoEst : ControleVagas, fluxoEst : FluxoVeiculos ) : ( estatisticas : EstatisticasOperacionais ) {
+    equation = estatisticas->vagasLivres == ocupacaoEst->vagasLivres && estatisticas->entradasDia == fluxoEst->entradasDia && estatisticas->saidasDia == fluxoEst->saidasDia && estatisticas->taxaOcupacao == ocupacaoEst->vagasOcupadas / ( ocupacaoEst->vagasOcupadas + ocupacaoEst->vagasLivres )
+}
+
+    // =================================================================
+    //  VISAO DE EXECUCAO (manual, secao 3.8)
+    //  Um executable por acao (sufixo AN -> EX), com os mesmos parametros.
+    //  O corpo transforma a equacao da constraint em comandos ALF.
+    //  Horarios e id/QR Code do ticket sao carimbados pela plataforma.
+    //  As pre-condicoes (pre-condition) sao verificadas no inicio do
+    //  executable: se nao valem, a acao nao produz saida ("return ;").
+    // =================================================================
+
+    executable def VerificarLiberacaoEntradaEX ( in passagem : DeteccaoVeiculo , in ocupacaoVg : ControleVagas ) : out ComandoCancela {
+        if ( passagem == DeteccaoVeiculo::Presenca && ocupacaoVg->lotado == false ) {
+            return ComandoCancela::Abrir ;
+        } else {
+            return ComandoCancela::Fechar ;
+        }
+    }
+
+    executable def RegistrarEntradaEX ( in placa : Placa , in cmd : ComandoCancela , in idCancela : String ) : out InformacoesEntrada {
+        if ( cmd != ComandoCancela::Abrir ) { return ; }
+        let entradaReg : InformacoesEntrada ;
+        entradaReg->placa = placa ;
+        entradaReg->cancelaId = idCancela ;
+        return entradaReg ;
+    }
+
+    executable def GerarTicketEX ( in entradaReg : InformacoesEntrada ) : out Ticket {
+        let ticket : Ticket ;
+        ticket->placa = entradaReg->placa ;
+        ticket->horarioEntrada = entradaReg->horario ;
+        return ticket ;
+    }
+
+    executable def IdentificarSessaoEX ( in identificacao : ConsultaSessao ) : out ConsultaSessao {
+        return identificacao ;
+    }
+
+    executable def CalcularTarifaEX ( in sessao : SessaoEstacionamento , in config : ConfiguracaoEstacionamento ) : out CalculoTarifa {
+        if ( sessao->encontrada != true ) { return ; }
+        let tarifa : CalculoTarifa ;
+        tarifa->ticketId = sessao->ticket->id ;
+        tarifa->tempoPermanencia = sessao->tempoPermanencia ;
+        tarifa->valorDevido = sessao->tempoPermanencia * config->tarifaPorHora - sessao->valorPago ;
+        return tarifa ;
+    }
+
+    executable def RegistrarPagamentoEX ( in pagamentoEf : EfetuarPagamento , in config : ConfiguracaoEstacionamento , in tarifa : CalculoTarifa ) : out RegistroPagamento {
+        if ( pagamentoEf->ticketId != tarifa->ticketId || pagamentoEf->valor < tarifa->valorDevido ) { return ; }
+        let registro : RegistroPagamento ;
+        registro->ticketId = pagamentoEf->ticketId ;
+        registro->valorPago = pagamentoEf->valor ;
+        registro->tolerancia = config->toleranciaPagamento ;
+        registro->status = StatusPagamento::PagoDentroTolerancia ;
+        return registro ;
+    }
+
+    executable def EmitirComprovanteEX ( in registro : RegistroPagamento , in sessao : SessaoEstacionamento ) : out Comprovante {
+        let comprovante : Comprovante ;
+        comprovante->ticketId = registro->ticketId ;
+        comprovante->valorPago = registro->valorPago ;
+        comprovante->horarioPagamento = registro->horarioPagamento ;
+        comprovante->limiteSaida = registro->limiteSaida ;
+        comprovante->placa = sessao->ticket->placa ;
+        comprovante->horarioEntrada = sessao->ticket->horarioEntrada ;
+        return comprovante ;
+    }
+
+    executable def ConsultarSessaoPorPlacaEX ( in placa : Placa ) : out ConsultaSessao {
+        let consulta : ConsultaSessao ;
+        consulta->placa = placa ;
+        return consulta ;
+    }
+
+    executable def VerificarLiberacaoSaidaEX ( in sessao : SessaoEstacionamento , in passagem : DeteccaoVeiculo , in emergencia : ComandoEmergencia ) : out ComandoCancela {
+        if ( emergencia == ComandoEmergencia::Ativar ) {
+            return ComandoCancela::Abrir ;
+        }
+        if ( passagem == DeteccaoVeiculo::Presenca && sessao->encontrada == true && sessao->statusPagamento == StatusPagamento::PagoDentroTolerancia ) {
+            return ComandoCancela::Abrir ;
+        } else {
+            return ComandoCancela::Fechar ;
+        }
+    }
+
+    executable def RegistrarSaidaEX ( in placa : Placa , in cmd : ComandoCancela , in sessao : SessaoEstacionamento , in idCancela : String ) : out InformacoesSaida {
+        if ( cmd != ComandoCancela::Abrir ) { return ; }
+        let saidaReg : InformacoesSaida ;
+        saidaReg->placa = placa ;
+        saidaReg->cancelaId = idCancela ;
+        if ( sessao->encontrada == true ) {
+            saidaReg->ticketId = sessao->ticket->id ;
+        }
+        return saidaReg ;
+    }
+
+    executable def AtualizarOcupacaoEX ( in vagas : Vaga ) : out ControleVagas {
+        let controle : ControleVagas ;
+        let total : Int = 0 ;
+        let ocupadas : Int = 0 ;
+        if ( vagas->status != null ) {
+            total = 1 ;
+            if ( vagas->status == DeteccaoVeiculo::Presenca ) {
+                ocupadas = 1 ;
+            }
+        } else {
+            let i : Int = 0 ;
+            while ( vagas[i] != null ) {
+                let v : Vaga = vagas[i] ;
+                if ( v->status == DeteccaoVeiculo::Presenca ) {
+                    ocupadas = ocupadas + 1 ;
+                }
+                total = total + 1 ;
+                i = i + 1 ;
+            }
+        }
+        controle->vagasOcupadas = ocupadas ;
+        controle->vagasLivres = total - ocupadas ;
+        controle->lotado = controle->vagasLivres == 0 ;
+        return controle ;
+    }
+
+    executable def ValidarConfiguracaoEX ( in config : ConfiguracaoEstacionamento ) : out ConfiguracaoEstacionamento {
+        if ( config->capacidade <= 0 || config->tarifaPorHora < 0 ) { return ; }
+        return config ;
+    }
+
+    executable def ContabilizarEntradaEX ( in entradaReg : InformacoesEntrada , in anteriorCE : FluxoVeiculos ) : out FluxoVeiculos {
+        let fluxoCE : FluxoVeiculos ;
+        fluxoCE->entradasDia = 0 ;
+        fluxoCE->saidasDia = 0 ;
+        fluxoCE->ultimaEntrada = "" ;
+        fluxoCE->ultimaSaida = "" ;
+        if ( anteriorCE != null ) {
+            fluxoCE->entradasDia = anteriorCE->entradasDia ;
+            fluxoCE->saidasDia = anteriorCE->saidasDia ;
+            fluxoCE->ultimaEntrada = anteriorCE->ultimaEntrada ;
+            fluxoCE->ultimaSaida = anteriorCE->ultimaSaida ;
+        }
+        let e : InformacoesEntrada = entradaReg ;
+        if ( entradaReg->placa == null ) {
+            e = entradaReg[0] ;
+        }
+        if ( e->placa->valor != fluxoCE->ultimaEntrada ) {
+            fluxoCE->entradasDia = fluxoCE->entradasDia + 1 ;
+            fluxoCE->ultimaEntrada = e->placa->valor ;
+        }
+        return fluxoCE ;
+    }
+
+    executable def ContabilizarSaidaEX ( in saidaReg : InformacoesSaida , in anteriorCS : FluxoVeiculos ) : out FluxoVeiculos {
+        let fluxoCS : FluxoVeiculos ;
+        fluxoCS->entradasDia = anteriorCS->entradasDia ;
+        fluxoCS->saidasDia = anteriorCS->saidasDia ;
+        fluxoCS->ultimaEntrada = anteriorCS->ultimaEntrada ;
+        fluxoCS->ultimaSaida = anteriorCS->ultimaSaida ;
+        let s : InformacoesSaida = saidaReg ;
+        if ( saidaReg->placa == null ) {
+            s = saidaReg[0] ;
+        }
+        if ( s->placa->valor != fluxoCS->ultimaSaida ) {
+            fluxoCS->saidasDia = fluxoCS->saidasDia + 1 ;
+            fluxoCS->ultimaSaida = s->placa->valor ;
+        }
+        return fluxoCS ;
+    }
+
+    executable def GerarEstatisticasEX ( in ocupacaoEst : ControleVagas , in fluxoEst : FluxoVeiculos ) : out EstatisticasOperacionais {
+        let estatisticas : EstatisticasOperacionais ;
+        estatisticas->vagasLivres = ocupacaoEst->vagasLivres ;
+        estatisticas->entradasDia = fluxoEst->entradasDia ;
+        estatisticas->saidasDia = fluxoEst->saidasDia ;
+        estatisticas->taxaOcupacao = ocupacaoEst->vagasOcupadas / ( ocupacaoEst->vagasOcupadas + ocupacaoEst->vagasLivres ) ;
+        return estatisticas ;
+    }
+}
+
+
+// =====================================================================
+//  REQUISITOS (com rastreabilidade "satisfied by")
+// =====================================================================
+Requirement SistemaGestaoControleEstacionamento ( 1.0 ) {
+	text = "O sistema deve oferecer uma solução eficiente e segura para o gerenciamento do estacionamento de um shopping de grande porte, controlando o fluxo de veículos em várias entradas e saídas, calculando tarifas, registrando entradas e saídas e mantendo a ocupação das vagas em tempo real"
+	satisfied by EstacionamentoModulos.SistemaEstacionamentoCP ;
+
+	Requirement ConfigurarEstacionamentoFR ( 1.1 ) {
+		text = "O sistema deve permitir a configuração do estacionamento: capacidade total de vagas, tipo de operação (público ou privado), tarifa por hora e tempo de tolerância após o pagamento"
+		satisfied by EstacionamentoComponents.ControladorAdministracaoCP , EstacionamentoComportamento.ConfiguracaoValidaEQ ;
+	}
+
+	Requirement ControlarEntradaSaidaFR ( 1.2 ) {
+		text = "O sistema deve garantir os requisitos funcionais relacionados ao controle de entrada e saída de veículos em todas as cancelas do estacionamento"
+		satisfied by EstacionamentoModulos.ModuloEntradaCP , EstacionamentoModulos.ModuloSaidaCP ;
+
+		Requirement RegistrarEntradaFR ( 1.2.1 ) {
+			text = "O sistema deve registrar a entrada do veículo, capturando placa, horário e a cancela de entrada utilizada"
+			satisfied by EstacionamentoComponents.ControladorEntradaCP , EstacionamentoComportamento.RegistrarEntradaEQ ;
+		}
+
+		Requirement GerarTicketQRCodeFR ( 1.2.2 ) {
+			text = "O sistema deve gerar, na entrada, um ticket com QR Code único que representa a sessão de estacionamento do veículo"
+			satisfied by EstacionamentoComponents.ControladorEntradaCP , EstacionamentoComportamento.GerarTicketEQ ;
+		}
+
+		Requirement RegistrarSaidaFR ( 1.2.3 ) {
+			text = "O sistema deve registrar a saída do veículo, identificando a sessão pela placa lida na cancela de saída e a cancela utilizada"
+			satisfied by EstacionamentoComponents.ControladorSaidaCP , EstacionamentoComportamento.RegistrarSaidaEQ ;
+		}
+
+		Requirement LiberarSaidaFR ( 1.2.4 ) {
+			text = "O sistema deve liberar a cancela de saída somente se o pagamento estiver dentro do período de tolerância, salvo em caso de emergência"
+			satisfied by EstacionamentoComponents.ControladorSaidaCP , EstacionamentoComportamento.VerificarLiberacaoSaidaEQ ;
+		}
+
+		Requirement ControleFluxoCancelaFR ( 1.2.5 ) {
+			text = "O sistema deve garantir que apenas um veículo passe por cada cancela por vez, tanto na entrada quanto na saída"
+			satisfied by EstacionamentoComponents.SensorPassagemCP , EstacionamentoComportamento.VerificarLiberacaoEntradaEQ ;
+		}
+
+		Requirement AcionarEmergenciaFR ( 1.2.6 ) {
+			text = "O operador deve poder acionar o modo de emergência, que libera as cancelas de saída independentemente do pagamento"
+			satisfied by EstacionamentoComponents.PainelOperadorCP , EstacionamentoComportamento.VerificarLiberacaoSaidaEQ ;
+		}
+	}
+
+	Requirement ControlarPagamentoFR ( 1.3 ) {
+		text = "O sistema deve permitir o pagamento nos totens de autoatendimento por QR Code ou placa"
+		satisfied by EstacionamentoModulos.ModuloPagamentoCP ;
+
+		Requirement CalculoTarifaFR ( 1.3.1 ) {
+			text = "O sistema deve calcular a tarifa com base no tempo de permanência e na tarifa por hora configurada"
+			satisfied by EstacionamentoComponents.ControladorPagamentoCP , EstacionamentoComportamento.CalcularTarifaEQ ;
+		}
+
+		Requirement PagamentoQRCodeTotemFR ( 1.3.2 ) {
+			text = "O sistema deve permitir o pagamento por meio da leitura do QR Code do ticket no totem"
+			satisfied by EstacionamentoComponents.InterfaceTotemCP , EstacionamentoComportamento.IdentificarSessaoEQ ;
+		}
+
+		Requirement PagamentoPlacaTotemFR ( 1.3.3 ) {
+			text = "O sistema deve permitir o pagamento por meio da digitação da placa do veículo no totem"
+			satisfied by EstacionamentoComponents.InterfaceTotemCP , EstacionamentoComportamento.IdentificarSessaoEQ ;
+		}
+
+		Requirement VisualizarPrecificacaoFR ( 1.3.4 ) {
+			text = "O sistema deve exibir ao usuário o valor a ser pago antes da confirmação do pagamento"
+			satisfied by EstacionamentoComponents.InterfaceTotemCP , EstacionamentoComportamento.PagamentoSuficienteEQ ;
+		}
+
+		Requirement EmitirComprovanteFR ( 1.3.5 ) {
+			text = "Após o pagamento, o sistema deve emitir um comprovante com as informações da utilização do estacionamento"
+			satisfied by EstacionamentoComponents.ControladorPagamentoCP , EstacionamentoComportamento.EmitirComprovanteEQ ;
+		}
+
+		Requirement StatusPagamentoFR ( 1.3.6 ) {
+			text = "O sistema deve saber o status do pagamento do ticket: não pago, pago dentro da tolerância ou pago com tolerância expirada"
+			satisfied by EstacionamentoComponents.ControladorPagamentoCP , EstacionamentoComportamento.RegistrarPagamentoEQ ;
+		}
+
+		Requirement CobrarExcedenteToleranciaFR ( 1.3.7 ) {
+			text = "Se a tolerância expirar antes da saída, o sistema deve bloquear a cancela e cobrar no totem apenas o valor excedente"
+			satisfied by EstacionamentoComponents.ControladorPagamentoCP , EstacionamentoComportamento.CalcularTarifaEQ ;
+			derive ControlarEntradaSaidaFR.LiberarSaidaFR ;
+		}
+	}
+
+	Requirement ControlarVagasFR ( 1.4 ) {
+		text = "O sistema deve manter o controle de vagas em tempo real"
+		satisfied by EstacionamentoModulos.ModuloVagasCP ;
+
+		Requirement AtualizarVagasFR ( 1.4.1 ) {
+			text = "O sistema deve atualizar automaticamente vagas livres e ocupadas a cada mudança de estado de um sensor de vaga"
+			satisfied by EstacionamentoComponents.GerenciadorVagasCP , EstacionamentoComportamento.AtualizarOcupacaoEQ ;
+		}
+
+		Requirement ExibirVagasFR ( 1.4.2 ) {
+			text = "O sistema deve exibir, em um painel em cada entrada, o número de vagas disponíveis"
+			satisfied by EstacionamentoComponents.PainelVagasCP ;
+			derive AtualizarVagasFR ;
+		}
+
+		Requirement BloquearEntradaFR ( 1.4.3 ) {
+			text = "O sistema deve bloquear a entrada de veículos em todas as cancelas quando não houver vagas disponíveis"
+			satisfied by EstacionamentoComponents.ControladorEntradaCP , EstacionamentoComportamento.VerificarLiberacaoEntradaEQ ;
+		}
+	}
+
+	Requirement MonitorarOperacaoFR ( 1.5 ) {
+		text = "O sistema deve exibir ao operador a taxa de ocupação, as vagas livres e o número de entradas e saídas do dia"
+		satisfied by EstacionamentoComponents.MonitorOperacaoCP , EstacionamentoComportamento.GerarEstatisticasEQ ;
+	}
+
+	Requirement PersistirDadosFR ( 1.6 ) {
+		text = "O sistema deve registrar sessões, pagamentos, saídas e configuração em um banco de dados, que devolve a sessão correspondente a um QR Code ou placa, com o tempo de permanência e o status do pagamento. O funcionamento interno do banco está fora do escopo"
+		satisfied by EstacionamentoComponents.BancoDadosCP ;
+	}
+}
+
+Requirement QualidadeNFR ( 2.0 ) {
+	text = "O sistema deve atender aos requisitos de qualidade essenciais para sua operação contínua e confiável"
+
+	Requirement DisponibilidadeNFR ( 2.1 ) {
+		text = "O sistema deve operar continuamente, 24 horas por dia, 7 dias por semana"
+		satisfied by EstacionamentoModulos.SistemaEstacionamentoCP ;
+	}
+
+	Requirement DesempenhoNFR ( 2.2 ) {
+		text = "Leitura de placa ou QR Code, consulta da sessão e registro de entrada/saída devem ser processados em até 2 segundos, mesmo com todas as cancelas e totens operando ao mesmo tempo"
+		satisfied by EstacionamentoComponents.ControladorEntradaCP , EstacionamentoComponents.ControladorSaidaCP , EstacionamentoComponents.BancoDadosCP ;
+	}
+
+	Requirement SegurancaNFR ( 2.3 ) {
+		text = "O sistema deve usar QR Code único por sessão e revalidar o pagamento na saída, evitando reutilização de ticket e saída após a tolerância"
+		satisfied by EstacionamentoComponents.ControladorSaidaCP , EstacionamentoComportamento.VerificarLiberacaoSaidaEQ ;
+	}
+
+	Requirement UsabilidadeNFR ( 2.4 ) {
+		text = "A interface do totem deve ser simples e intuitiva para o usuário final"
+		satisfied by EstacionamentoComponents.InterfaceTotemCP ;
+	}
+
+	Requirement ModularidadeNFR ( 2.5 ) {
+		text = "A arquitetura deve ser organizada em módulos com interfaces explícitas, de forma que um módulo ou o banco de dados possam ser substituídos sem alterar os demais"
+		satisfied by EstacionamentoModulos.SistemaEstacionamentoCP ;
+	}
+
+	Requirement EscalabilidadeNFR ( 2.6 ) {
+		text = "O sistema deve suportar um shopping de grande porte, com pelo menos 6 cancelas de entrada, 6 cancelas de saída, 4 totens de pagamento e 100 vagas monitoradas; novas cancelas ou totens são adicionados aumentando a cardinalidade dos módulos, sem alterar a arquitetura"
+		satisfied by EstacionamentoModulos.SistemaEstacionamentoCP , EstacionamentoModulos.ModuloVagasCP ;
+	}
+
+	Requirement ToleranciaFalhasNFR ( 2.7 ) {
+		text = "Se a liberação automática da saída falhar, o operador deve poder abrir as cancelas pelo comando de emergência; se a leitura do QR Code falhar no totem, a sessão deve poder ser identificada pela placa"
+		satisfied by EstacionamentoComponents.ControladorSaidaCP , EstacionamentoComportamento.VerificarLiberacaoSaidaEQ , EstacionamentoComportamento.IdentificarSessaoEQ ;
+	}
+}
+// =====================================================================
+//  ALOCACOES
+//   activity   -> componente controlador (visao estrutural x comportamental)
+//   executable -> acao                   (visao comportamental x execucao)
+// =====================================================================
+allocations {
+    activity EntradaAC to ControladorEntradaCP
+    activity PagamentoAC to ControladorPagamentoCP
+    activity SaidaAC to ControladorSaidaCP
+    activity VagasAC to GerenciadorVagasCP
+    activity AdministracaoAC to ControladorAdministracaoCP
+    activity MonitorOperacaoAC to MonitorOperacaoCP
+
+    executable VerificarLiberacaoEntradaEX to VerificarLiberacaoEntradaAN
+    executable RegistrarEntradaEX to RegistrarEntradaAN
+    executable GerarTicketEX to GerarTicketAN
+    executable IdentificarSessaoEX to IdentificarSessaoAN
+    executable CalcularTarifaEX to CalcularTarifaAN
+    executable RegistrarPagamentoEX to RegistrarPagamentoAN
+    executable EmitirComprovanteEX to EmitirComprovanteAN
+    executable ConsultarSessaoPorPlacaEX to ConsultarSessaoPorPlacaAN
+    executable VerificarLiberacaoSaidaEX to VerificarLiberacaoSaidaAN
+    executable RegistrarSaidaEX to RegistrarSaidaAN
+    executable AtualizarOcupacaoEX to AtualizarOcupacaoAN
+    executable ValidarConfiguracaoEX to ValidarConfiguracaoAN
+    executable ContabilizarEntradaEX to ContabilizarEntradaAN
+    executable ContabilizarSaidaEX to ContabilizarSaidaAN
+    executable GerarEstatisticasEX to GerarEstatisticasAN
+}

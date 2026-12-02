@@ -36,18 +36,18 @@ Entrada de emergência & Atendido & \idb{ComandoEmergencia}, requisito \rqb{1.2.
 Sensores de vaga com multiplicidade & Atendido & \idb{sensorVaga} [1..*] em \idb{ModuloVagasCP}. \\ \hline
 \grp{3}{Seção 3: requisitos} \\ \hline
 Adicionar \textit{satisfy} de requisito para componente & Atendido & Entrega 1: 0 requisitos com \textit{satisfied by}; Entrega 2: 23 de 29. Faltavam \rqb{1.2}, \rqb{2.0} e \rqb{2.1} a \rqb{2.4} (resolvido na versão final). \\ \hline
-Preencher tabela de alocação & Não determinável & O item é ambíguo. Se for a alocação atividade-componente: a Entrega 2 não tem \textit{allocations} e a versão final tem 5. Se for a tabela requisito $\times$ componente: existe na Entrega 2 (Tabela 1 do relatório), incompleta. \\ \hline
+Preencher tabela de alocação & Não determinável & O item é ambíguo. Se for a alocação atividade-componente: a Entrega 2 não tem \textit{allocations} e a versão final tem 6 (mais 15 de executável para ação). Se for a tabela requisito $\times$ componente: existe na Entrega 2 (Tabela 1 do relatório), incompleta. \\ \hline
 Numeração: falta \rqb{1.3.4} & Atendido & \idb{VisualizarPrecificacaoFR} é o requisito \rqb{1.3.4}. \\ \hline
 Revisar direção do \textit{derive} (\idb{ExibirVagasFR} e \idb{AtualizarVagasFR}) & Não determinável & O \textit{derive} é igual na Entrega 1 e na Entrega 2; não há como saber se foi revisado e mantido. \\ \hline
 NFRs mensuráveis (\rqa{2.1}, \rqa{2.3}, \rqa{2.4}) & Atendido em parte & \rqb{2.1} (24 h por dia, 7 dias por semana) e \rqb{2.2} (2 segundos) já tinham valores na Entrega 1 e os mantêm. \rqb{2.3} passou a dizer o que verificar (QR Code único por sessão, revalidar o pagamento na saída) e \rqb{2.4} ficou restrito ao totem; os dois seguem qualitativos. \\ \hline
 Requisito do tipo de operação (\rqa{1.1.2}) refletido em tipo & Atendido & \idb{TipoOperacao} e atributo \idb{tipoOperacao} (ausentes na Entrega 1). \\ \hline
 Avaliar perda de ticket, falha de leitura, mensalistas e evasão & Não determinável & Marcado como feito, mas nenhuma versão tem requisito sobre esses temas. \\ \hline
 Definir como o mensalista é identificado na saída & Não determinável & Mensalista não aparece nos modelos; a saída identifica a sessão pela placa (\rqb{1.2.3}). \\ \hline
-Trocar QR Code por código de barras & Não atendido & Marcado como feito, mas as três versões usam \idb{QRCode}, \idb{QRCodeIPT} e \idb{LeitorQRCodeCP}. A troca só existe na versão intermediária (não entregue). \\ \hline
-Novos dispositivos \texttt{BotaoTicketCP}, \texttt{LeitorCartaoCP}, \texttt{LeitorCodigoBarrasCP}, \texttt{InterfoneCP} & Não atendido & Nenhum existe na Entrega 2 nem na versão final, coerente com a manutenção do QR Code. \\ \hline
+Trocar QR Code por código de barras & Não atendido & Marcado como feito, mas as três versões usam QR Code (datatype \idb{QRCode} e ticket com QR Code); na Entrega 2 havia ainda \idb{QRCodeIPT} e \idb{LeitorQRCodeCP}, que a versão final removeu (seção \ref{sec:exec}), mantendo o QR Code lido na tela do totem. A troca por código de barras só existe na versão intermediária (não entregue). \\ \hline
+Novos dispositivos \texttt{BotaoTicketCP}, \texttt{LeitorCartaoCP}, \texttt{LeitorCodigoBarrasCP}, \texttt{InterfoneCP} & Não atendido & Nenhum existe na Entrega 2 nem na versão final (conferido nos dois modelos), coerente com a manutenção do QR Code. \\ \hline
 \grp{3}{Seção 4: relatório} \\ \hline
 Citar o Midway como estudo de caso e tabela Midway $\times$ decisão $\times$ justificativa & Não atendido & ``Midway'' não aparece nos três relatórios nem nos modelos. \\ \hline
-Seção de decisões arquiteturais (contexto, decisão, alternativa) & Não atendido & Entrega 2: o sumário listava a seção 8, ausente no corpo. Resolvido na versão final (seção 9). \\ \hline
+Seção de decisões arquiteturais (contexto, decisão, alternativa) & Não atendido & Entrega 2: o sumário listava a seção 8, ausente no corpo. Resolvido na versão final (seção 10 do relatório final). \\ \hline
 Matriz de rastreabilidade requisito $\times$ componente & Atendido & Tabela 1 do relatório da Entrega 2 (incompleta: ver seção \ref{sec:rastr}). \\ \hline
 Um IBD por subsistema e visão geral & Atendido & Seção 5 do relatório da Entrega 2: IBD do sistema e cinco IBDs de módulo. \\ \hline
 Unificar texto repetido na seção 3.1 & Atendido & Na Entrega 1, a 3.1 descreve o diagrama de tipos em dois parágrafos; na Entrega 2 vira uma lista de tipos. \\ \hline

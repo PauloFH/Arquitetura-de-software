@@ -7,6 +7,26 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<!--
+  Deck da ENTREGA FINAL (modelo EstacionamentoSystemRevisado.sysadl, em ../entrega-final/).
+  Passos (cliques) por slide, depois do estado inicial; data-steps de cada <section>:
+   1 Capa                              0
+   2 O sistema                         3
+   3 Requisitos e rastreabilidade      4
+   4 Evolucao                          3
+   5 Pacotes                           0
+   6 Hierarquia estrutural             1
+   7 IBD do sistema                    3
+   8 Visao comportamental              1
+   9 Entrada                           5
+  10 Pagamento                         5
+  11 Saida e emergencia                6
+  12 Tolerancia                        3
+  13 Execucao e validacao no Studio    7
+  14 Decisoes de projeto               5
+  15 Fechamento                        4
+  Numeros, nomes e equacoes vem de equacoes.js (gerado de ../entrega-final/ por gerar-equacoes.py).
+-->
 
 <!-- Marcador de seta compartilhado pelos overlays SVG -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -61,15 +81,14 @@
 <section class="slide" id="s2" data-steps="3">
   <h2>O sistema</h2>
   <div class="two">
-    <ul class="b col-l">
-      <li class="rise"><b>Entrada automática.</b> A câmera lê a placa e o sistema emite um ticket com QR Code.</li>
-      <li class="rise"><b>Pagamento no totem.</b> Por QR Code ou placa, com cartão ou Pix.</li>
-      <li class="rise"><b>Saída revalidada.</b> O pagamento é conferido, com tolerância.</li>
-      <li class="rise"><b>Vagas em tempo real.</b> Painel na entrada; lotado bloqueia.</li>
-      <li class="rise"><b>Administração e emergência.</b> Configuração, estatísticas e liberação manual.</li>
-    </ul>
+    <div class="col-l facts">
+      <p class="fact rise"><b data-n="cEntrada"></b><span>cancelas de entrada</span></p>
+      <p class="fact rise"><b data-n="cSaida"></b><span>cancelas de saída</span></p>
+      <p class="fact rise"><b data-n="cPagamento"></b><span>totens de pagamento</span></p>
+      <p class="fact rise"><b data-n="cSensorVaga"></b><span>vagas monitoradas</span></p>
+    </div>
     <div class="col-r">
-      <p class="lead rise">O ticket é a sessão do veículo</p>
+      <p class="lead rise">Estacionamento de shopping.<br>O ticket é a sessão do veículo</p>
       <ol class="stops">
         <li data-step="1"><span class="n">1</span><div><b>Entrada</b><span>cria a sessão</span></div></li>
         <li data-step="2"><span class="n">2</span><div><b>Pagamento</b><span>consulta a sessão</span></div></li>
@@ -80,17 +99,18 @@
 </section>
 
 <!-- 3. REQUISITOS -->
-<section class="slide" id="s3" data-steps="3">
+<section class="slide" id="s3" data-steps="4">
   <h2>Requisitos e rastreabilidade</h2>
   <div class="two">
     <div class="col-l facts">
       <p class="fact rise"><b data-n="reqTotal"></b><span>requisitos no modelo:<br><b data-n="reqFR"></b> funcionais (1.0 a 1.6) e <b data-n="reqNFR"></b> não funcionais (2.0 a 2.7)</span></p>
       <p class="fact" data-step="1"><b data-n="reqSatisfied"></b><span>com <code>satisfied by</code>: todos, exceto o 2.0, que só agrupa os não funcionais</span></p>
-      <p class="fact small" data-step="2"><span>Derivações:<br><code>ExibirVagasFR</code><br>deriva de <code>AtualizarVagasFR</code><br><code>CobrarExcedenteToleranciaFR</code><br>deriva de <code>LiberarSaidaFR</code></span></p>
-      <p class="fact small" data-step="3"><span>A segurança (2.3) também chega a uma restrição: <code>VerificarLiberacaoSaidaEQ</code></span></p>
+      <p class="fact" data-step="2"><b data-n="reqComRestricao"></b><span>chegam a uma restrição (<code>EQ</code>) da visão comportamental</span></p>
+      <p class="fact small" data-step="3"><span>Derivações:<br><code>ExibirVagasFR</code> deriva de <code>AtualizarVagasFR</code><br><code>CobrarExcedenteToleranciaFR</code> deriva de <code>LiberarSaidaFR</code></span></p>
+      <p class="fact small" data-step="4"><span>Segurança (2.3) e tolerância a falhas (2.7) chegam a <code>VerificarLiberacaoSaidaEQ</code>; escalabilidade (2.6), às cardinalidades</span></p>
     </div>
-    <figure class="dia zoomable pop" data-zoom="img/requisitos.svg" style="width:990px;aspect-ratio:6186/4099">
-      <img src="img/requisitos.svg" alt="Diagrama de requisitos">
+    <figure class="dia zoomable pop" data-zoom="img/fig01_requisitos.png" style="height:820px;aspect-ratio:4890/4898">
+      <img src="img/fig01_requisitos.png" alt="Diagrama de requisitos">
       <figcaption>clique para ampliar</figcaption>
     </figure>
   </div>
@@ -139,10 +159,9 @@
       <h3>Entrega final</h3>
       <ul>
         <li>Visão comportamental</li>
+        <li>Visão de execução, com executáveis</li>
+        <li>Validação no SysADL Studio Web</li>
         <li>Atributos de qualidade</li>
-        <li>Rastreabilidade completa</li>
-        <li>Legibilidade</li>
-        <li>Relatório em LaTeX</li>
       </ul>
       <svg class="sch" viewBox="0 0 480 160" aria-hidden="true">
         <g fill="none" stroke="#0D1824" stroke-width="3">
@@ -161,8 +180,8 @@
 <section class="slide" id="s5" data-steps="0">
   <h2><span data-n="pacotes"></span> pacotes</h2>
   <div class="two">
-    <figure class="dia zoomable pop" data-zoom="img/pacotes.svg" style="width:1030px;aspect-ratio:1043/553">
-      <img src="img/pacotes.svg" alt="Diagrama de pacotes">
+    <figure class="dia zoomable pop" data-zoom="img/fig02_pacotes.png" style="width:1060px;aspect-ratio:1800/941">
+      <img src="img/fig02_pacotes.png" alt="Diagrama de pacotes">
       <figcaption>clique para ampliar</figcaption>
     </figure>
     <ul class="pk">
@@ -171,7 +190,7 @@
       <li class="rise"><code>EstacionamentoConnectors</code><span>conectores simples e o composto</span></li>
       <li class="rise"><code>EstacionamentoComponents</code><span>dispositivos, banco e controladores</span></li>
       <li class="rise"><code>EstacionamentoModulos</code><span>cinco módulos e o sistema raiz</span></li>
-      <li class="rise"><code>EstacionamentoComportamento</code><span>atividades, ações e restrições</span></li>
+      <li class="rise"><code>EstacionamentoComportamento</code><span>atividades, ações, restrições e executáveis</span></li>
     </ul>
   </div>
 </section>
@@ -179,47 +198,49 @@
 <!-- 6. HIERARQUIA -->
 <section class="slide" id="s6" data-steps="1">
   <h2>Hierarquia estrutural</h2>
-  <div class="swap" style="height:560px">
-    <figure class="dia zoomable pop layer" data-hide-at="1" data-zoom="img/bdd-modulos.svg" style="height:100%;aspect-ratio:1933/663;left:50%;margin-left:calc(-1 * (560px * 1933 / 663) / 2)">
-      <img src="img/bdd-modulos.svg" alt="BDD de módulos">
+  <div class="swap" style="height:575px">
+    <figure class="dia zoomable pop layer" data-hide-at="1" data-zoom="img/fig06_modulos.png" style="width:1728px;aspect-ratio:7655/1181;left:0;top:150px">
+      <img src="img/fig06_modulos.png" alt="BDD de módulos">
       <figcaption>cinco módulos compõem o sistema raiz &middot; clique para ampliar</figcaption>
     </figure>
-    <figure class="dia zoomable layer" data-step="1" data-zoom="img/bdd-componentes.svg" style="height:100%;aspect-ratio:1438/797;left:50%;margin-left:calc(-1 * (560px * 1438 / 797) / 2)">
-      <img src="img/bdd-componentes.svg" alt="BDD de componentes">
+    <figure class="dia zoomable layer" data-step="1" data-zoom="img/fig06a_componentes_grade.png" style="height:100%;aspect-ratio:3994/1365;left:50%;margin-left:calc(-1 * (575px * 3994 / 1365) / 2)">
+      <img src="img/fig06a_componentes_grade.png" alt="BDD de componentes simples">
       <figcaption>componentes simples &middot; clique para ampliar</figcaption>
     </figure>
   </div>
   <div class="rules">
     <p class="rise"><b>Dispositivos boundary</b> só captam ou atuam</p>
-    <p class="rise"><b>Um controlador por módulo</b> decide</p>
+    <p class="rise"><b>Controladores</b> decidem</p>
     <p class="rise"><b>O banco</b> é caixa-preta</p>
   </div>
-  <p class="foot rise"><span data-n="modulos"></span> módulos, <span data-n="controladores"></span> controladores, <span data-n="boundary"></span> componentes boundary (dispositivos e banco)</p>
+  <p class="foot rise"><span data-n="modulos"></span> módulos, <span data-n="controladores"></span> controladores, <span data-n="boundary"></span> boundary &middot; entrada [1,<span data-n="cEntrada"></span>], saída [1,<span data-n="cSaida"></span>], pagamento [1,<span data-n="cPagamento"></span>], sensorVaga [1,<span data-n="cSensorVaga"></span>]</p>
 </section>
 
 <!-- 7. IBD -->
 <section class="slide" id="s7" data-steps="3">
   <h2>IBD do sistema</h2>
-  <div class="two ibd">
-    <figure class="dia zoomable pop" data-zoom="img/ibd-sistema.svg" style="height:830px;aspect-ratio:1528/1043">
-      <img src="img/ibd-sistema.svg" alt="IBD do sistema">
-      <svg class="ov" viewBox="0 0 1528 1043">
-        <line class="hlline" data-step="3" x1="131" y1="228" x2="548" y2="42"/>
-        <line class="hlline" data-step="3" x1="1375" y1="668" x2="1108" y2="180"/>
-        <circle class="hl" data-step="2" cx="131" cy="228" r="30"/>
-        <circle class="hl" data-step="2" cx="548" cy="42" r="30"/>
-        <circle class="hl" data-step="2" cx="1108" cy="180" r="30"/>
-        <circle class="hl" data-step="2" cx="1375" cy="668" r="30"/>
-      </svg>
-      <figcaption>clique para ampliar</figcaption>
-    </figure>
-    <ul class="side">
-      <li class="rise">Nível 0: cinco módulos e o banco. O interior de cada um fica oculto.</li>
-      <li data-step="1"><b>Proxy e delegação.</b> A porta do módulo delega ao componente interno.</li>
-      <li data-step="2"><b>Porta composta</b> <code>ConsultaSessaoO2I</code> e <code>ConsultaSessaoI2O</code>.</li>
-      <li data-step="3"><b>Conector</b> <code>ConsultaSessaoCN</code>: pergunta e resposta em um único par.</li>
-    </ul>
-  </div>
+  <figure class="dia zoomable pop" data-zoom="img/fig07_ibd_sistema.png" style="width:1728px;aspect-ratio:2446/716">
+    <img src="img/fig07_ibd_sistema.png" alt="IBD do sistema">
+    <svg class="ov" viewBox="0 0 1728 506">
+        <circle class="hl" data-step="1" cx="251" cy="90" r="22"/>
+        <circle class="hl" data-step="1" cx="546" cy="67" r="22"/>
+        <circle class="hl" data-step="1" cx="546" cy="112" r="22"/>
+        <circle class="hl" data-step="2" cx="702" cy="67" r="22"/>
+        <circle class="hl" data-step="2" cx="1154" cy="67" r="22"/>
+        <rect class="hl" data-step="2" x="1130" y="372" width="48" height="45" rx="8"/>
+        <rect class="hl" data-step="3" x="937" y="215" width="301" height="25" rx="8"/>
+        <g class="bd" data-step="1"><circle cx="235" cy="74" r="16"/><text x="235" y="81">1</text></g>
+        <g class="bd" data-step="2"><circle cx="686" cy="52" r="16"/><text x="686" y="59">2</text></g>
+        <g class="bd" data-step="3"><circle cx="937" cy="215" r="16"/><text x="937" y="222">3</text></g>
+    </svg>
+    <figcaption>clique para ampliar</figcaption>
+  </figure>
+  <ul class="side row">
+    <li class="rise">Nível 0: cinco módulos e o banco. O interior de cada um fica oculto.</li>
+    <li data-step="1"><b>Proxy e delegação.</b> A porta do módulo delega ao componente interno.</li>
+    <li data-step="2"><b>Porta composta</b> <code>ConsultaSessaoO2I</code> e <code>ConsultaSessaoI2O</code>.</li>
+    <li data-step="3"><b>Conector</b> <code>ConsultaSessaoCN</code>: pergunta e resposta em um único par.</li>
+  </ul>
 </section>
 
 <!-- 8. COMPORTAMENTAL -->
@@ -230,21 +251,15 @@
       <li class="rise"><b>Uma atividade por controlador.</b></li>
       <li class="rise"><b>Pinos</b> da atividade são as <b>portas</b> do controlador.</li>
       <li class="rise">Dentro dela, <b>ações</b> ligadas por fluxos.</li>
-      <li class="rise">Cada ação tem <b>restrições</b>: pré e pós-condição.</li>
+      <li class="rise">Cada ação tem <b>restrição</b> (pré e pós) e um <b>executável</b>.</li>
     </ul>
     <div class="col-r">
       <p class="lead rise">Alocação</p>
       <table class="alloc">
         <thead class="rise"><tr><th>Atividade</th><th></th><th>Controlador</th><th></th><th>Módulo</th></tr></thead>
-        <tbody>
-          <tr data-step="1"><td><code>EntradaAC</code></td><td>&rarr;</td><td><code>ControladorEntradaCP</code></td><td>em</td><td><code>ModuloEntradaCP</code></td></tr>
-          <tr data-step="1"><td><code>PagamentoAC</code></td><td>&rarr;</td><td><code>ControladorPagamentoCP</code></td><td>em</td><td><code>ModuloPagamentoCP</code></td></tr>
-          <tr data-step="1"><td><code>SaidaAC</code></td><td>&rarr;</td><td><code>ControladorSaidaCP</code></td><td>em</td><td><code>ModuloSaidaCP</code></td></tr>
-          <tr data-step="1"><td><code>VagasAC</code></td><td>&rarr;</td><td><code>GerenciadorVagasCP</code></td><td>em</td><td><code>ModuloVagasCP</code></td></tr>
-          <tr data-step="1"><td><code>AdministracaoAC</code></td><td>&rarr;</td><td><code>ControladorAdministracaoCP</code></td><td>em</td><td><code>ModuloAdministracaoCP</code></td></tr>
-        </tbody>
+        <tbody id="aloc"></tbody>
       </table>
-      <p class="foot rise"><span data-n="atividades"></span> atividades, <span data-n="acoes"></span> ações, <span data-n="restricoes"></span> restrições</p>
+      <p class="foot rise"><span data-n="atividades"></span> atividades, <span data-n="acoes"></span> ações, <span data-n="restricoes"></span> restrições, <span data-n="executaveis"></span> executáveis</p>
     </div>
   </div>
 </section>
@@ -252,40 +267,39 @@
 <!-- 9. ENTRADA -->
 <section class="slide" id="s9" data-steps="5">
   <h2>Entrada</h2>
-  <div class="two act">
-    <figure class="dia zoomable pop" data-zoom="img/ad-entrada.svg" style="height:830px;aspect-ratio:620/708">
-      <img src="img/ad-entrada.svg" alt="Diagrama de atividade EntradaAC">
-      <svg class="ov" viewBox="0 0 620 708">
-        <path class="arr" data-step="2" d="M440 48 V90" marker-end="url(#seta)"/>
-        <path class="arr" data-step="3" d="M440 192 V290" marker-end="url(#seta)"/>
-        <path class="arr" data-step="4" d="M440 392 V490" marker-end="url(#seta)"/>
-        <path class="arr" data-step="5" d="M440 592 V660" marker-end="url(#seta)"/>
-        <rect class="hl" data-step="1" x="218" y="6" width="366" height="40" rx="6"/>
-        <rect class="hl" data-step="2" x="191" y="94" width="266" height="96" rx="8"/>
-        <rect class="hl" data-step="3" x="191" y="294" width="266" height="96" rx="8"/>
-        <rect class="hl" data-step="4" x="191" y="494" width="266" height="96" rx="8"/>
-        <rect class="hl" data-step="5" x="178" y="664" width="406" height="38" rx="6"/>
-        <g class="bd" data-step="1"><circle cx="218" cy="6" r="16"/><text x="218" y="13">1</text></g>
-        <g class="bd" data-step="2"><circle cx="191" cy="94" r="16"/><text x="191" y="101">2</text></g>
-        <g class="bd" data-step="3"><circle cx="191" cy="294" r="16"/><text x="191" y="301">3</text></g>
-        <g class="bd" data-step="4"><circle cx="191" cy="494" r="16"/><text x="191" y="501">4</text></g>
-        <g class="bd" data-step="5"><circle cx="178" cy="664" r="16"/><text x="178" y="671">5</text></g>
-      </svg>
-      <figcaption>clique para ampliar</figcaption>
-    </figure>
-    <div class="col-r">
-      <ol class="legend">
-        <li data-step="1"><span class="n">1</span><span>Placa, passagem e vagas chegam</span></li>
-        <li data-step="2"><span class="n">2</span><span>Verifica se pode abrir a cancela</span></li>
-        <li data-step="3"><span class="n">3</span><span>Registra placa e horário</span></li>
-        <li data-step="4"><span class="n">4</span><span>Gera o ticket com QR Code</span></li>
-        <li data-step="5"><span class="n">5</span><span>Comando, entrada e ticket saem</span></li>
-      </ol>
-      <div class="rule" data-step="2">
-        <p class="rule-t"><code>VerificarLiberacaoEntradaEQ</code></p>
-        <p class="rule-w">presença e não lotado: <b>Abrir</b></p>
-        <pre class="eq"><code data-eq="VerificarLiberacaoEntradaEQ"></code></pre>
-      </div>
+  <figure class="dia zoomable pop" data-zoom="img/fig14_ac_entrada.png" style="width:1600px;aspect-ratio:3068/920">
+    <img src="img/fig14_ac_entrada.png" alt="Diagrama de atividade EntradaAC">
+    <svg class="ov" viewBox="0 0 1600 480">
+        <rect class="hl" data-step="1" x="8" y="108" width="235" height="40" rx="8"/>
+        <rect class="hl" data-step="1" x="8" y="218" width="235" height="40" rx="8"/>
+        <rect class="hl" data-step="1" x="8" y="332" width="235" height="40" rx="8"/>
+        <rect class="hl" data-step="2" x="266" y="91" width="314" height="148" rx="8"/>
+        <rect class="hl" data-step="3" x="642" y="91" width="314" height="173" rx="8"/>
+        <rect class="hl" data-step="3" x="265" y="322" width="225" height="78" rx="8"/>
+        <rect class="hl" data-step="4" x="1017" y="91" width="314" height="123" rx="8"/>
+        <rect class="hl" data-step="5" x="1328" y="108" width="269" height="40" rx="8"/>
+        <rect class="hl" data-step="5" x="1328" y="218" width="269" height="40" rx="8"/>
+        <rect class="hl" data-step="5" x="1328" y="332" width="269" height="40" rx="8"/>
+        <g class="bd" data-step="1"><circle cx="8" cy="108" r="16"/><text x="8" y="115">1</text></g>
+        <g class="bd" data-step="2"><circle cx="266" cy="91" r="16"/><text x="266" y="98">2</text></g>
+        <g class="bd" data-step="3"><circle cx="642" cy="91" r="16"/><text x="642" y="98">3</text></g>
+        <g class="bd" data-step="4"><circle cx="1017" cy="91" r="16"/><text x="1017" y="98">4</text></g>
+        <g class="bd" data-step="5"><circle cx="1328" cy="108" r="16"/><text x="1328" y="115">5</text></g>
+    </svg>
+    <figcaption>clique para ampliar</figcaption>
+  </figure>
+  <div class="below">
+    <ol class="legend">
+      <li data-step="1"><span class="n">1</span><span>Placa, passagem e vagas chegam</span></li>
+      <li data-step="2"><span class="n">2</span><span>Verifica se pode abrir a cancela</span></li>
+      <li data-step="3"><span class="n">3</span><span>Registra a entrada, só com a cancela aberta</span></li>
+      <li data-step="4"><span class="n">4</span><span>Gera o ticket com QR Code</span></li>
+      <li data-step="5"><span class="n">5</span><span>Comando, entrada e ticket saem</span></li>
+    </ol>
+    <div class="rule" data-step="2">
+      <p class="rule-t"><code>VerificarLiberacaoEntradaEQ</code></p>
+      <p class="rule-w">presença e não lotado: <b>Abrir</b></p>
+      <pre class="eq"><code data-eq="VerificarLiberacaoEntradaEQ"></code></pre>
     </div>
   </div>
 </section>
@@ -293,46 +307,42 @@
 <!-- 10. PAGAMENTO -->
 <section class="slide" id="s10" data-steps="5">
   <h2>Pagamento</h2>
-  <div class="swap" style="height:650px">
-    <figure class="dia zoomable pop layer" data-hide-at="5" data-zoom="img/ad-pagamento.svg" style="width:1728px;aspect-ratio:1360/508;height:auto;left:0">
-      <img src="img/ad-pagamento.svg" alt="Diagrama de atividade PagamentoAC">
-      <svg class="ov" viewBox="0 0 1360 508">
-        <rect class="hl" data-step="1" x="182" y="6" width="238" height="38" rx="6"/>
-        <rect class="hl" data-step="1" x="104" y="94" width="266" height="96" rx="8"/>
-        <rect class="hl" data-step="2" x="508" y="6" width="382" height="38" rx="6"/>
-        <rect class="hl" data-step="2" x="551" y="94" width="266" height="96" rx="8"/>
-        <rect class="hl" data-step="2" x="436" y="464" width="170" height="38" rx="6"/>
-        <rect class="hl" data-step="3" x="1076" y="6" width="144" height="38" rx="6"/>
-        <rect class="hl" data-step="3" x="998" y="94" width="266" height="96" rx="8"/>
-        <rect class="hl" data-step="3" x="1001" y="464" width="154" height="38" rx="6"/>
-        <rect class="hl" data-step="4" x="774" y="294" width="266" height="96" rx="8"/>
-        <rect class="hl" data-step="4" x="716" y="464" width="124" height="38" rx="6"/>
-        <g class="bd" data-step="1"><circle cx="104" cy="94" r="16"/><text x="104" y="101">1</text></g>
-        <g class="bd" data-step="2"><circle cx="551" cy="94" r="16"/><text x="551" y="101">2</text></g>
-        <g class="bd" data-step="3"><circle cx="998" cy="94" r="16"/><text x="998" y="101">3</text></g>
-        <g class="bd" data-step="4"><circle cx="774" cy="294" r="16"/><text x="774" y="301">4</text></g>
+  <div class="swap" style="height:540px">
+    <figure class="dia zoomable pop layer" data-hide-at="5" data-zoom="img/fig15_ac_pagamento.png" style="width:1728px;aspect-ratio:3068/924;height:auto;left:0;top:0">
+      <img src="img/fig15_ac_pagamento.png" alt="Diagrama de atividade PagamentoAC">
+      <svg class="ov" viewBox="0 0 1728 520">
+        <rect class="hl" data-step="1" x="288" y="99" width="338" height="131" rx="8"/>
+        <rect class="hl" data-step="1" x="10" y="90" width="242" height="42" rx="8"/>
+        <rect class="hl" data-step="2" x="288" y="272" width="338" height="158" rx="8"/>
+        <rect class="hl" data-step="2" x="1503" y="190" width="221" height="42" rx="8"/>
+        <rect class="hl" data-step="3" x="694" y="99" width="338" height="185" rx="8"/>
+        <rect class="hl" data-step="3" x="10" y="383" width="270" height="42" rx="8"/>
+        <rect class="hl" data-step="3" x="1412" y="288" width="313" height="42" rx="8"/>
+        <rect class="hl" data-step="4" x="1099" y="99" width="338" height="158" rx="8"/>
+        <rect class="hl" data-step="4" x="1477" y="383" width="247" height="42" rx="8"/>
+        <g class="bd" data-step="1"><circle cx="288" cy="99" r="16"/><text x="288" y="106">1</text></g>
+        <g class="bd" data-step="2"><circle cx="288" cy="272" r="16"/><text x="288" y="279">2</text></g>
+        <g class="bd" data-step="3"><circle cx="694" cy="99" r="16"/><text x="694" y="106">3</text></g>
+        <g class="bd" data-step="4"><circle cx="1099" cy="99" r="16"/><text x="1099" y="106">4</text></g>
       </svg>
       <figcaption>clique para ampliar</figcaption>
     </figure>
     <div class="layer formula" data-step="5" style="left:0;width:100%">
       <div class="frow">
-        <figure class="dia zoomable" data-zoom="img/pd-tarifa.svg" style="width:900px;aspect-ratio:952/380">
-          <img src="img/pd-tarifa.svg" alt="Diagrama de parâmetros CalcularTarifaAN">
-          <figcaption>clique para ampliar</figcaption>
-        </figure>
         <div class="stmt">
           <p class="big">Cobra só o excedente</p>
           <p>tempo de permanência &times; tarifa por hora, menos o valor já pago</p>
+          <p class="ex">Exemplo (C4): 4 h &times; R$&nbsp;5,00 &minus; R$&nbsp;15,00 já pagos = R$&nbsp;5,00</p>
         </div>
       </div>
       <div class="rule">
         <p class="rule-t"><code>CalcularTarifaEQ</code></p>
-        <pre class="eq big"><code data-eq="CalcularTarifaEQ" data-split="==,-"></code></pre>
+        <pre class="eq big"><code data-eq="CalcularTarifaEQ" data-clause="valorDevido" data-split="==,-"></code></pre>
       </div>
     </div>
   </div>
   <ol class="pills">
-    <li data-step="1"><span class="n">1</span><span>Lê QR Code ou placa</span></li>
+    <li data-step="1"><span class="n">1</span><span>Identificação única: QR Code ou placa</span></li>
     <li data-step="2"><span class="n">2</span><span>Calcula a tarifa</span></li>
     <li data-step="3"><span class="n">3</span><span>Registra o pagamento</span></li>
     <li data-step="4"><span class="n">4</span><span>Emite o comprovante</span></li>
@@ -344,34 +354,33 @@
 <section class="slide" id="s11" data-steps="6">
   <h2>Saída e emergência</h2>
   <div class="two act sai">
-    <div class="swap" style="width:1100px;height:830px">
-      <figure class="dia zoomable pop layer" data-hide-at="6" data-zoom="img/ad-saida.svg" style="width:1100px;aspect-ratio:860/508;left:0;top:90px">
-        <img src="img/ad-saida.svg" alt="Diagrama de atividade SaidaAC">
-        <svg class="ov" viewBox="0 0 860 508">
-          <rect class="hl" data-step="1" x="281" y="6" width="88" height="38" rx="6"/>
-          <rect class="hl" data-step="2" x="41" y="94" width="366" height="96" rx="8"/>
-          <rect class="hl" data-step="2" x="156" y="464" width="128" height="38" rx="6"/>
-          <rect class="hl" data-step="3" x="562" y="6" width="260" height="38" rx="6"/>
-          <rect class="hl" data-step="3" x="461" y="94" width="366" height="96" rx="8"/>
-          <rect class="hl" data-step="4" x="418" y="6" width="128" height="38" rx="6"/>
-          <rect class="hl" data-step="4" x="571" y="464" width="138" height="38" rx="6"/>
-          <rect class="hl" data-step="5" x="251" y="294" width="366" height="96" rx="8"/>
-          <rect class="hl" data-step="5" x="371" y="464" width="118" height="38" rx="6"/>
-          <g class="bd" data-step="1"><circle cx="281" cy="6" r="16"/><text x="281" y="13">1</text></g>
-          <g class="bd" data-step="2"><circle cx="41" cy="94" r="16"/><text x="41" y="101">2</text></g>
-          <g class="bd" data-step="3"><circle cx="461" cy="94" r="16"/><text x="461" y="101">3</text></g>
-          <g class="bd" data-step="4"><circle cx="418" cy="6" r="16"/><text x="418" y="13">4</text></g>
-          <g class="bd" data-step="5"><circle cx="251" cy="294" r="16"/><text x="251" y="301">5</text></g>
+    <div class="swap" style="width:1120px;height:640px;flex:0 0 1120px">
+      <figure class="dia zoomable pop layer" data-hide-at="6" data-zoom="img/fig16_ac_saida.png" style="width:1120px;aspect-ratio:2348/1228;left:0;top:30px">
+        <img src="img/fig16_ac_saida.png" alt="Diagrama de atividade SaidaAC">
+        <svg class="ov" viewBox="0 0 1120 586">
+        <rect class="hl" data-step="1" x="7" y="101" width="123" height="49" rx="8"/>
+        <rect class="hl" data-step="2" x="243" y="83" width="289" height="113" rx="8"/>
+        <rect class="hl" data-step="2" x="905" y="128" width="211" height="49" rx="8"/>
+        <rect class="hl" data-step="3" x="243" y="232" width="289" height="157" rx="8"/>
+        <rect class="hl" data-step="3" x="7" y="212" width="194" height="49" rx="8"/>
+        <rect class="hl" data-step="3" x="7" y="435" width="200" height="49" rx="8"/>
+        <rect class="hl" data-step="3" x="881" y="267" width="234" height="49" rx="8"/>
+        <rect class="hl" data-step="4" x="7" y="323" width="195" height="49" rx="8"/>
+        <rect class="hl" data-step="5" x="586" y="83" width="289" height="182" rx="8"/>
+        <rect class="hl" data-step="5" x="913" y="407" width="203" height="49" rx="8"/>
+        <rect class="hl" data-step="5" x="239" y="443" width="213" height="68" rx="8"/>
+        <g class="bd" data-step="1"><circle cx="7" cy="101" r="16"/><text x="7" y="108">1</text></g>
+        <g class="bd" data-step="2"><circle cx="243" cy="83" r="16"/><text x="243" y="90">2</text></g>
+        <g class="bd" data-step="3"><circle cx="243" cy="232" r="16"/><text x="243" y="239">3</text></g>
+        <g class="bd" data-step="4"><circle cx="7" cy="323" r="16"/><text x="7" y="330">4</text></g>
+        <g class="bd" data-step="5"><circle cx="586" cy="83" r="16"/><text x="586" y="90">5</text></g>
         </svg>
         <figcaption>clique para ampliar</figcaption>
       </figure>
-      <div class="layer formula v" data-step="6" style="left:0;width:100%;top:0">
-        <figure class="dia zoomable" data-zoom="img/pd-liberacao-saida.svg" style="width:1100px;aspect-ratio:842/290">
-          <img src="img/pd-liberacao-saida.svg" alt="Diagrama de parâmetros VerificarLiberacaoSaidaAN">
-          <figcaption>clique para ampliar</figcaption>
-        </figure>
+      <div class="layer formula v" data-step="6" style="left:0;width:100%;top:30px">
         <p class="rule-t"><code>VerificarLiberacaoSaidaEQ</code></p>
         <pre class="eq"><code data-eq="VerificarLiberacaoSaidaEQ"></code></pre>
+        <p class="rule-w">Abre com emergência, ou com presença, sessão encontrada e pagamento dentro da tolerância.</p>
       </div>
     </div>
     <div class="col-r">
@@ -380,7 +389,7 @@
         <li data-step="2"><span class="n">2</span><span>Consulta a sessão no banco</span></li>
         <li data-step="3"><span class="n">3</span><span>Presença, sessão e pagamento dentro da tolerância</span></li>
         <li data-step="4"><span class="n">4</span><span>Emergência abre a cancela sem pagamento</span></li>
-        <li data-step="5"><span class="n">5</span><span>Registra a saída</span></li>
+        <li data-step="5"><span class="n">5</span><span>Registra a saída, só com a cancela aberta</span></li>
         <li data-step="6"><span class="n">6</span><span>A regra formal da liberação</span></li>
       </ol>
     </div>
@@ -412,48 +421,86 @@
     <div class="tol-eqs">
       <div class="rule" data-step="1">
         <p class="rule-t"><code>RegistrarPagamentoEQ</code></p>
-        <pre class="eq big"><code data-eq="RegistrarPagamentoEQ" data-clause="limiteSaida" data-split="==,+"></code></pre>
-        <p class="rule-w">Gravado no pagamento: horário do pagamento mais a tolerância.</p>
+        <pre class="eq"><code data-eq="RegistrarPagamentoEQ" data-split="&amp;&amp;"></code></pre>
+        <p class="rule-w">O pagamento leva a tolerância; o banco grava o <code>limiteSaida</code> (horário do pagamento mais a tolerância).</p>
       </div>
       <div class="rule" data-step="3">
-        <p class="rule-t"><code>RegistrarSaidaEQ</code></p>
-        <pre class="eq"><code data-eq="RegistrarSaidaEQ" data-split="&amp;&amp;,||"></code></pre>
-        <p class="rule-w">Saída registrada só com horário <b>&le; limiteSaida</b> (ou emergência).</p>
+        <p class="rule-t"><code>CalcularTarifaEQ</code></p>
+        <pre class="eq big"><code data-eq="CalcularTarifaEQ" data-clause="tarifa-&gt;tempoPermanencia"></code></pre>
+        <p class="rule-w">Sem relógio na execução: o banco devolve o <code>tempoPermanencia</code> e o status já avaliado.</p>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 13. DECISOES -->
-<section class="slide" id="s13" data-steps="5">
-  <h2>Decisões de projeto</h2>
-  <div class="dec">
-    <article data-step="1"><span class="n">1</span>
-      <p class="ctx">Identificar o veículo na entrada, no pagamento e na saída.</p>
-      <p class="dcs">O ticket é a sessão do veículo: criado, consultado e revalidado.</p></article>
-    <article data-step="2"><span class="n">2</span>
-      <p class="ctx">Separar a decisão do funcionamento físico.</p>
-      <p class="dcs">Um controlador por módulo decide; os dispositivos só captam ou atuam.</p></article>
-    <article data-step="3"><span class="n">3</span>
-      <p class="ctx">A persistência não interessa à arquitetura.</p>
-      <p class="dcs"><code>BancoDadosCP</code> é caixa-preta, modelado só pela interface.</p></article>
-    <article data-step="4"><span class="n">4</span>
-      <p class="ctx">A consulta ao banco é uma pergunta com resposta.</p>
-      <p class="dcs">Porta e conector compostos: pergunta e resposta em um único par.</p></article>
-    <article data-step="5"><span class="n">5</span>
-      <p class="ctx">A saída depende do prazo após o pagamento.</p>
-      <p class="dcs">O <code>limiteSaida</code> é calculado e gravado no pagamento.</p></article>
+<!-- 13. EXECUCAO E VALIDACAO -->
+<section class="slide" id="s13" data-steps="7">
+  <h2>Execução e validação no SysADL Studio</h2>
+  <div class="two val">
+    <div class="swap" style="flex:1 1 auto;min-width:0;height:760px">
+      <div class="layer" data-hide-at="7" style="left:0;width:100%">
+        <table class="cen">
+          <thead class="rise"><tr><th>Cenário e situação</th><th>Entrada / saída</th><th></th></tr></thead>
+          <tbody>
+            <tr data-cen="C1" data-step="1"><td><b>C1</b> Jornada completa QR pago<small>3 h, QR Code pago (R$&nbsp;15,00), saída dentro da tolerância</small></td><td class="esp"></td><td class="ok">Aprovado</td></tr>
+            <tr data-cen="C2" data-step="2"><td><b>C2</b> Estacionamento lotado<small>sensor de vaga indica ocupação total</small></td><td class="esp"></td><td class="ok">Aprovado</td></tr>
+            <tr data-cen="C3" data-step="3"><td><b>C3</b> Pagamento pela placa<small>identificação pela placa digitada, sem QR Code</small></td><td class="esp"></td><td class="ok">Aprovado</td></tr>
+            <tr data-cen="C4" data-step="4"><td><b>C4</b> Tolerância expirada<small>4 h, R$&nbsp;15,00 já pagos: cobra o excedente de R$&nbsp;5,00</small></td><td class="esp"></td><td class="ok">Aprovado</td></tr>
+            <tr data-cen="C5" data-step="5"><td><b>C5</b> Emergência<small>emergência ativada, sessão não encontrada</small></td><td class="esp"></td><td class="ok">Aprovado</td></tr>
+            <tr data-cen="C6" data-step="6"><td><b>C6</b> Saída sem pagamento<small>sessão encontrada com status NaoPago</small></td><td class="esp"></td><td class="ok">Aprovado</td></tr>
+          </tbody>
+        </table>
+        <p class="total" data-step="6"><b data-n="cenarios"></b> aprovados, <b>0</b> reprovados</p>
+      </div>
+      <div class="layer fix" data-step="7" style="left:0;width:100%">
+        <p class="lead">O que a execução revelou</p>
+        <ul>
+          <li><b>Ciclo Entrada e Vagas</b><span>a ocupação passou a depender só dos sensores</span></li>
+          <li><b>Administração em 2 controladores</b><span>a configuração chega aos totens sem esperar o fluxo</span></li>
+          <li><b>Identificação única no totem</b><span>QR Code ou placa, em uma só porta</span></li>
+          <li><b>Pré-condições nos executáveis</b><span>o Studio só verifica as pós-condições</span></li>
+          <li><b>Ocupação sem acumular</b><span>calculada do estado dos sensores</span></li>
+          <li><b>Horários</b><span>o banco devolve <code>tempoPermanencia</code> e grava o <code>limiteSaida</code></span></li>
+        </ul>
+      </div>
+    </div>
+    <figure class="dia zoomable pop" data-zoom="img/fig18_validacao.png" style="height:760px;aspect-ratio:1040/1064">
+      <img src="img/fig18_validacao.png" alt="Validação dos cenários no SysADL Studio">
+      <figcaption>clique para ampliar</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- 14. FECHAMENTO -->
-<section class="slide dark" id="s14" data-steps="4">
+<!-- 14. DECISOES -->
+<section class="slide" id="s14" data-steps="5">
+  <h2>Decisões de projeto</h2>
+  <div class="dec">
+    <article data-step="1"><span class="n">1</span>
+      <p class="ctx">O IBD da primeira versão não definia módulos nem hierarquia.</p>
+      <p class="dcs">Dois níveis: a raiz tem módulos e banco; cada módulo, seu IBD, com portas proxy e delegações.</p></article>
+    <article data-step="2"><span class="n">2</span>
+      <p class="ctx">Câmeras, sensores, cancelas e telas não devem decidir.</p>
+      <p class="dcs">Dispositivos são boundary: só captam dados ou executam comandos.</p></article>
+    <article data-step="3"><span class="n">3</span>
+      <p class="ctx">Um gerenciador central tomava todas as decisões.</p>
+      <p class="dcs">Controladores por módulo decidem sobre os dispositivos do seu módulo.</p></article>
+    <article data-step="4"><span class="n">4</span>
+      <p class="ctx">A saída dependia do totem.</p>
+      <p class="dcs">O ticket é impresso e gravado como sessão na entrada; a saída identifica o veículo pela câmera.</p></article>
+    <article data-step="5"><span class="n">5</span>
+      <p class="ctx">Escala de shopping, sem mudar a arquitetura.</p>
+      <p class="dcs">Cardinalidade nos módulos e portas: entrada [1,<span data-n="cEntrada"></span>], saída [1,<span data-n="cSaida"></span>], pagamento [1,<span data-n="cPagamento"></span>], sensorVaga [1,<span data-n="cSensorVaga"></span>].</p></article>
+  </div>
+</section>
+
+<!-- 15. FECHAMENTO -->
+<section class="slide dark" id="s15" data-steps="4">
   <h2>O que mudou com o feedback</h2>
   <ul class="fb">
-    <li data-step="1"><b>Legibilidade</b><span>um IBD por módulo; diagramas largos em página própria</span></li>
-    <li data-step="2"><b>Rastreabilidade e nomes</b><span>todo requisito com <code>satisfied by</code>; nomes únicos nos conectores</span></li>
-    <li data-step="3"><b>Visão comportamental</b><span>atividade por controlador, restrições pré e pós, alocação</span></li>
-    <li data-step="4"><b>Atributos de qualidade</b><span>escalabilidade (multiplicidade) e tolerância a falhas (emergência, placa)</span></li>
+    <li data-step="1"><b>Legibilidade</b><span>um IBD por módulo; BDDs separados por pacote</span></li>
+    <li data-step="2"><b>Rastreabilidade e nomes</b><span>todo requisito com <code>satisfied by</code>, agora também às restrições; nomes únicos</span></li>
+    <li data-step="3"><b>Visão comportamental e execução</b><span><span data-n="atividades"></span> atividades, <span data-n="restricoes"></span> restrições, <span data-n="executaveis"></span> executáveis; <span data-n="cenarios"></span> cenários aprovados</span></li>
+    <li data-step="4"><b>Atributos de qualidade</b><span>escalabilidade (cardinalidades) e tolerância a falhas (emergência, placa)</span></li>
   </ul>
   <p class="perguntas rise">Perguntas?</p>
 </section>

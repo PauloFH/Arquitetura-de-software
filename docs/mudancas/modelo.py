@@ -9,7 +9,7 @@ AQUI = Path(__file__).resolve().parent
 VERSOES = {
     "e1": AQUI / "versoes" / "entrega1.sysadl",
     "e2": AQUI / "versoes" / "entrega2.sysadl",
-    "fin": AQUI.parent.parent / "EstacionamentoSystem.sysadl",
+    "fin": AQUI / "versoes" / "final.sysadl",   # EstacionamentoSystemRevisado.sysadl (entrega-final/)
 }
 
 _COMENT = re.compile(r'"(?:[^"\\]|\\.)*"|//[^\n]*|/\*.*?\*/', re.S)
@@ -131,8 +131,9 @@ def analisar(bruto):
                 p2 = fecha(corpo, corpo.index("{", s.end())) + 1
             sat = re.search(r"satisfied by\s+(.*?);", direto, re.S)
             der = re.search(r"derive\s+(.*?);", direto, re.S)
+            tx = re.search(r'text\s*=\s*"((?:[^"\\]|\\.)*)"', direto)
             M["reqs"].append({
-                "id": m.group(2), "nome": m.group(1), "pai": pai,
+                "id": m.group(2), "nome": m.group(1), "pai": pai, "texto": tx.group(1) if tx else "",
                 "sat": [x.strip() for x in sat.group(1).split(",")] if sat else [],
                 "der": [x.strip() for x in der.group(1).split(",")] if der else [],
             })
@@ -143,8 +144,10 @@ def analisar(bruto):
 
     # comportamento
     M["atividades"] = {}
+    M["datastores"] = {}   # atividade -> [(nome, tipo)]
     for m, c in blocos(t, r"\bactivity def\s+(\w+)\s*\("):
         M["atividades"][m.group(1)] = re.findall(r"(\w+)\s*:\s*(\w+AN)\s*\{", c)
+        M["datastores"][m.group(1)] = re.findall(r"\bdatastore\s+(\w+)\s*:\s*(\w+)", c)
     M["acoes"] = {}
     for m, c in blocos(t, r"\baction def\s+(\w+)\s*\("):
         post = re.search(r"post-condition\s+(\w+)", c)
@@ -154,8 +157,15 @@ def analisar(bruto):
     M["restricoes"] = {}
     for m, c in blocos(t, r"(?m)^\s*constraint\s+(\w+)\s*\("):
         M["restricoes"][m.group(1)] = " ".join(c.split()).replace("equation = ", "")
-    M["alocacoes"] = []
+    M["executaveis"] = {}  # nome -> {"params": [...], "saida": tipo, "corpo": texto}
+    for m, c in blocos(t, r"\bexecutable def\s+(\w+)\s*\("):
+        cab = t[m.end():t.index("{", m.end())]
+        M["executaveis"][m.group(1)] = {
+            "params": re.findall(r"\bin\s+(\w+)\s*:\s*(\w+)", cab),
+            "saida": re.search(r"\bout\s+(\w+)", cab).group(1), "corpo": c}
+    M["alocacoes"], M["alocExec"] = [], []
     am = re.search(r"\ballocations\s*\{(.*?)\}", t, re.S)
     if am:
         M["alocacoes"] = re.findall(r"activity\s+(\w+)\s+to\s+(\w+)", am.group(1))
+        M["alocExec"] = re.findall(r"executable\s+(\w+)\s+to\s+(\w+)", am.group(1))
     return M

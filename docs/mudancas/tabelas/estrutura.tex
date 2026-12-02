@@ -1,0 +1,30 @@
+% GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a mao.
+\begin{tabelaabnt}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.25\textwidth}|>{\raggedright\arraybackslash}p{0.25\textwidth}|>{\raggedright\arraybackslash}p{0.3\textwidth}|>{\raggedright\arraybackslash}p{0.1\textwidth}|}
+\caption{Diferenças estruturais da Entrega 2 para a versão final (extraídas dos modelos)}\label{tab:estrutura}\\
+\hline
+\cabtab \cab{Elemento} & \cab{Removidos (Entrega 2)} & \cab{Adicionados (Final)} & \cab{$-$ / +} \\ \hline
+\endfirsthead
+\hline
+\cabtab \cab{Elemento} & \cab{Removidos (Entrega 2)} & \cab{Adicionados (Final)} & \cab{$-$ / +} \\ \hline
+\endhead
+\hline
+\endfoot
+\grp{4}{Definições} \\ \hline
+Pacotes & --- & \idf{EstacionamentoComportamento} & 0 / 1 \\ \hline
+Componentes (\textit{component def}) & \idb{LeitorQRCodeCP} & \idf{MonitorOperacaoCP} & 1 / 1 \\ \hline
+Definições de porta & \idb{QRCodeIPT}, \idb{QRCodeOPT} & --- & 2 / 0 \\ \hline
+Definições de conector & \idb{QRCodeCN} & --- & 1 / 0 \\ \hline
+Datatypes & --- & \idf{FluxoVeiculos} & 0 / 1 \\ \hline
+Enumerações & --- & --- & 0 / 0 \\ \hline
+\grp{4}{Datatypes alterados (atributos)} \\ \hline
+\idf{InformacoesEntrada} & --- & \idf{cancelaId} & 0 / 1 \\ \hline
+\idf{InformacoesSaida} & --- & \idf{cancelaId} & 0 / 1 \\ \hline
+\idf{ControleVagas} & \idb{entradasDia}, \idb{saidasDia} & --- & 2 / 0 \\ \hline
+\idf{SessaoEstacionamento} & --- & \idf{tempoPermanencia} & 0 / 1 \\ \hline
+\idf{RegistroPagamento} & --- & \idf{tolerancia} & 0 / 1 \\ \hline
+\grp{4}{Requisitos} \\ \hline
+Requisitos novos & --- & \rqf{2.6} \idf{EscalabilidadeNFR}, \rqf{2.7} \idf{ToleranciaFalhasNFR} & 0 / 2 \\ \hline
+\end{longtable}
+\end{tabelaabnt}
+\fonte{Elaborado pelos autores (2026).}

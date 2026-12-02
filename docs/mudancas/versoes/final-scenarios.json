@@ -1,0 +1,649 @@
+{
+  "version": 1,
+  "models": {
+    "EstacionamentoSystemRevisado.sysadl": {
+      "scenarios": [
+        {
+          "id": "sc-mx5hv7vc-q58a",
+          "name": "C1 Jornada completa QR pago",
+          "inputs": {
+            "SistemaEstacionamentoCP.entrada.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.entrada.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.saida.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.identificacaoSessao": {
+              "qrCode": {
+                "codigo": "QR-0001"
+              },
+              "placa": {
+                "valor": ""
+              }
+            },
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.confirmacaoPagamento": {
+              "ticketId": "T-0001",
+              "valor": 15
+            },
+            "SistemaEstacionamentoCP.vagas.sensorVaga.statusVaga": {
+              "id": "V001",
+              "status": "Ausente"
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.configuracaoDefinida": {
+              "capacidade": 100,
+              "tipoOperacao": "Publico",
+              "tarifaPorHora": 5,
+              "toleranciaPagamento": 15
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.comandoEmergenciaOp": "Desativar",
+            "SistemaEstacionamentoCP.bancoDados.sessaoTotemDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "NaoPago",
+              "valorPago": 0,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 3
+            },
+            "SistemaEstacionamentoCP.bancoDados.sessaoSaidaDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "PagoDentroTolerancia",
+              "valorPago": 15,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 3
+            }
+          },
+          "updatedAt": "2026-12-02T02:16:08.088Z",
+          "expected": {
+            "SistemaEstacionamentoCP.entrada.cancelaEntrada.cmdCancelaEntrada": "Abrir",
+            "SistemaEstacionamentoCP.saida.cancelaSaida.cmdCancelaSaida": "Abrir"
+          }
+        },
+        {
+          "id": "sc-mx5hyqql-7xge",
+          "name": "C2 Estacionamento lotado bloqueia entrada",
+          "inputs": {
+            "SistemaEstacionamentoCP.entrada.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.entrada.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.saida.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.identificacaoSessao": {
+              "qrCode": {
+                "codigo": "QR-0001"
+              },
+              "placa": {
+                "valor": ""
+              }
+            },
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.confirmacaoPagamento": {
+              "ticketId": "T-0001",
+              "valor": 15
+            },
+            "SistemaEstacionamentoCP.vagas.sensorVaga.statusVaga": {
+              "id": "V001",
+              "status": "Presenca"
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.configuracaoDefinida": {
+              "capacidade": 100,
+              "tipoOperacao": "Publico",
+              "tarifaPorHora": 5,
+              "toleranciaPagamento": 15
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.comandoEmergenciaOp": "Desativar",
+            "SistemaEstacionamentoCP.bancoDados.sessaoTotemDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "NaoPago",
+              "valorPago": 0,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 3
+            },
+            "SistemaEstacionamentoCP.bancoDados.sessaoSaidaDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "PagoDentroTolerancia",
+              "valorPago": 15,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 3
+            }
+          },
+          "updatedAt": "2026-12-02T02:18:52.509Z",
+          "expected": {
+            "SistemaEstacionamentoCP.entrada.cancelaEntrada.cmdCancelaEntrada": "Fechar",
+            "SistemaEstacionamentoCP.saida.cancelaSaida.cmdCancelaSaida": "Abrir"
+          }
+        },
+        {
+          "id": "sc-mx5hz74o-i5iu",
+          "name": "C3 Pagamento pela placa no totem",
+          "inputs": {
+            "SistemaEstacionamentoCP.entrada.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.entrada.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.saida.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.identificacaoSessao": {
+              "qrCode": {
+                "codigo": ""
+              },
+              "placa": {
+                "valor": "ABC1D23"
+              }
+            },
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.confirmacaoPagamento": {
+              "ticketId": "T-0001",
+              "valor": 15
+            },
+            "SistemaEstacionamentoCP.vagas.sensorVaga.statusVaga": {
+              "id": "V001",
+              "status": "Ausente"
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.configuracaoDefinida": {
+              "capacidade": 100,
+              "tipoOperacao": "Publico",
+              "tarifaPorHora": 5,
+              "toleranciaPagamento": 15
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.comandoEmergenciaOp": "Desativar",
+            "SistemaEstacionamentoCP.bancoDados.sessaoTotemDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "NaoPago",
+              "valorPago": 0,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 3
+            },
+            "SistemaEstacionamentoCP.bancoDados.sessaoSaidaDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "PagoDentroTolerancia",
+              "valorPago": 15,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 3
+            }
+          },
+          "updatedAt": "2026-12-02T02:19:13.752Z",
+          "expected": {
+            "SistemaEstacionamentoCP.entrada.cancelaEntrada.cmdCancelaEntrada": "Abrir",
+            "SistemaEstacionamentoCP.saida.cancelaSaida.cmdCancelaSaida": "Abrir"
+          }
+        },
+        {
+          "id": "sc-mx5hzzj4-1qat",
+          "name": "C4 Tolerancia expirada bloqueia saida e cobra excedente",
+          "inputs": {
+            "SistemaEstacionamentoCP.entrada.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.entrada.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.saida.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.identificacaoSessao": {
+              "qrCode": {
+                "codigo": ""
+              },
+              "placa": {
+                "valor": "ABC1D23"
+              }
+            },
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.confirmacaoPagamento": {
+              "ticketId": "T-0001",
+              "valor": 5
+            },
+            "SistemaEstacionamentoCP.vagas.sensorVaga.statusVaga": {
+              "id": "V001",
+              "status": "Ausente"
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.configuracaoDefinida": {
+              "capacidade": 100,
+              "tipoOperacao": "Publico",
+              "tarifaPorHora": 5,
+              "toleranciaPagamento": 15
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.comandoEmergenciaOp": "Desativar",
+            "SistemaEstacionamentoCP.bancoDados.sessaoTotemDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "PagoToleranciaExpirada",
+              "valorPago": 15,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 4
+            },
+            "SistemaEstacionamentoCP.bancoDados.sessaoSaidaDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "PagoToleranciaExpirada",
+              "valorPago": 15,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 4
+            }
+          },
+          "updatedAt": "2026-12-02T02:19:50.560Z",
+          "expected": {
+            "SistemaEstacionamentoCP.entrada.cancelaEntrada.cmdCancelaEntrada": "Abrir",
+            "SistemaEstacionamentoCP.saida.cancelaSaida.cmdCancelaSaida": "Fechar"
+          }
+        },
+        {
+          "id": "sc-mx5i0bas-qx5q",
+          "name": "C5 Emergencia libera saida sem pagamento",
+          "inputs": {
+            "SistemaEstacionamentoCP.entrada.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.entrada.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.saida.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.identificacaoSessao": {
+              "qrCode": {
+                "codigo": ""
+              },
+              "placa": {
+                "valor": "ABC1D23"
+              }
+            },
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.confirmacaoPagamento": {
+              "ticketId": "T-0001",
+              "valor": 5
+            },
+            "SistemaEstacionamentoCP.vagas.sensorVaga.statusVaga": {
+              "id": "V001",
+              "status": "Ausente"
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.configuracaoDefinida": {
+              "capacidade": 100,
+              "tipoOperacao": "Publico",
+              "tarifaPorHora": 5,
+              "toleranciaPagamento": 15
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.comandoEmergenciaOp": "Ativar",
+            "SistemaEstacionamentoCP.bancoDados.sessaoTotemDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "PagoToleranciaExpirada",
+              "valorPago": 15,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 4
+            },
+            "SistemaEstacionamentoCP.bancoDados.sessaoSaidaDB.sessaoEnv": {
+              "encontrada": false,
+              "ticket": {
+                "id": "",
+                "qrCode": {
+                  "codigo": ""
+                },
+                "placa": {
+                  "valor": ""
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "NaoPago",
+              "valorPago": 0,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 0
+            }
+          },
+          "updatedAt": "2026-12-02T02:20:05.812Z",
+          "expected": {
+            "SistemaEstacionamentoCP.entrada.cancelaEntrada.cmdCancelaEntrada": "Abrir",
+            "SistemaEstacionamentoCP.saida.cancelaSaida.cmdCancelaSaida": "Abrir"
+          }
+        },
+        {
+          "id": "sc-mx5i0fan-dyym",
+          "name": "C6 Saida sem pagamento bloqueada",
+          "inputs": {
+            "SistemaEstacionamentoCP.entrada.cameraEntrada.placaLidaEntrada": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.entrada.sensorPassagemEntrada.passagemDetectadaEntrada": "Presenca",
+            "SistemaEstacionamentoCP.saida.cameraSaida.placaLidaSaida": {
+              "valor": "ABC1D23"
+            },
+            "SistemaEstacionamentoCP.saida.sensorPassagemSaida.passagemDetectadaSaida": "Presenca",
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.identificacaoSessao": {
+              "qrCode": {
+                "codigo": ""
+              },
+              "placa": {
+                "valor": "ABC1D23"
+              }
+            },
+            "SistemaEstacionamentoCP.pagamento.interfaceTotem.confirmacaoPagamento": {
+              "ticketId": "T-0001",
+              "valor": 5
+            },
+            "SistemaEstacionamentoCP.vagas.sensorVaga.statusVaga": {
+              "id": "V001",
+              "status": "Ausente"
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.configuracaoDefinida": {
+              "capacidade": 100,
+              "tipoOperacao": "Publico",
+              "tarifaPorHora": 5,
+              "toleranciaPagamento": 15
+            },
+            "SistemaEstacionamentoCP.administracao.painelOperador.comandoEmergenciaOp": "Desativar",
+            "SistemaEstacionamentoCP.bancoDados.sessaoTotemDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "PagoToleranciaExpirada",
+              "valorPago": 15,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 4
+            },
+            "SistemaEstacionamentoCP.bancoDados.sessaoSaidaDB.sessaoEnv": {
+              "encontrada": true,
+              "ticket": {
+                "id": "T-0001",
+                "qrCode": {
+                  "codigo": "QR-0001"
+                },
+                "placa": {
+                  "valor": "ABC1D23"
+                },
+                "horarioEntrada": {
+                  "data": 0,
+                  "hora": 0
+                }
+              },
+              "statusPagamento": "NaoPago",
+              "valorPago": 0,
+              "limiteSaida": {
+                "data": 0,
+                "hora": 0
+              },
+              "tempoPermanencia": 3
+            }
+          },
+          "updatedAt": "2026-12-02T02:20:10.991Z",
+          "expected": {
+            "SistemaEstacionamentoCP.entrada.cancelaEntrada.cmdCancelaEntrada": "Abrir",
+            "SistemaEstacionamentoCP.saida.cancelaSaida.cmdCancelaSaida": "Fechar"
+          }
+        }
+      ],
+      "watched": [],
+      "decimals": 2,
+      "layout": {
+        "SistemaEstacionamentoCP": {
+          "x": -1535,
+          "y": 347,
+          "w": 4926,
+          "h": 1056
+        },
+        "SistemaEstacionamentoCP.entrada": {
+          "x": 1258,
+          "y": 62,
+          "w": 1170,
+          "h": 318
+        },
+        "SistemaEstacionamentoCP.entrada.cameraEntrada": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada.sensorPassagemEntrada": {
+          "x": 170,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.entrada.cancelaEntrada": {
+          "x": 770,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.entrada.impressoraTicket": {
+          "x": 770,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.entrada.controladorEntrada": {
+          "x": 470,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida": {
+          "x": 3738,
+          "y": 62,
+          "w": 1170,
+          "h": 340
+        },
+        "SistemaEstacionamentoCP.saida.cameraSaida": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida.sensorPassagemSaida": {
+          "x": 170,
+          "y": 212
+        },
+        "SistemaEstacionamentoCP.saida.cancelaSaida": {
+          "x": 770,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.saida.controladorSaida": {
+          "x": 470,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.pagamento": {
+          "x": 3888,
+          "y": 424,
+          "w": 870,
+          "h": 362
+        },
+        "SistemaEstacionamentoCP.pagamento.interfaceTotem": {
+          "x": 170,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.pagamento.controladorPagamento": {
+          "x": 470,
+          "y": 114
+        },
+        "SistemaEstacionamentoCP.vagas": {
+          "x": 18,
+          "y": 62,
+          "w": 1170,
+          "h": 208
+        },
+        "SistemaEstacionamentoCP.vagas.sensorVaga": {
+          "x": 170,
+          "y": 92
+        },
+        "SistemaEstacionamentoCP.vagas.gerenciadorVagas": {
+          "x": 470,
+          "y": 92
+        },
+        "SistemaEstacionamentoCP.vagas.painelVagas": {
+          "x": 770,
+          "y": 92
+        },
+        "SistemaEstacionamentoCP.administracao": {
+          "x": 2498,
+          "y": 62,
+          "w": 1170,
+          "h": 296
+        },
+        "SistemaEstacionamentoCP.administracao.painelOperador": {
+          "x": 470,
+          "y": 136
+        },
+        "SistemaEstacionamentoCP.administracao.controladorAdministracao": {
+          "x": 770,
+          "y": 136
+        },
+        "SistemaEstacionamentoCP.administracao.monitorOperacao": {
+          "x": 170,
+          "y": 136
+        },
+        "SistemaEstacionamentoCP.bancoDados": {
+          "x": 4208,
+          "y": 808
+        }
+      }
+    }
+  }
+}

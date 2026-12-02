@@ -1,6 +1,6 @@
 % GERADO por gerar-tabelas.py a partir dos modelos SysADL. Nao editar a mao.
 \begin{tabelaabnt}
-\begin{longtable}{|>{\raggedright\arraybackslash}p{0.34\textwidth}|>{\raggedright\arraybackslash}p{0.21\textwidth}|>{\raggedright\arraybackslash}p{0.32\textwidth}|}
+\begin{longtable}{|>{\raggedright\arraybackslash}p{0.3\textwidth}|>{\raggedright\arraybackslash}p{0.3\textwidth}|>{\raggedright\arraybackslash}p{0.34\textwidth}|}
 \caption{Requisitos cujo \textit{satisfied by} mudou ou que são novos na versão final}\label{tab:rastr}\\
 \hline
 \cabtab \cab{Requisito} & \cab{Entrega 2} & \cab{Final} \\ \hline
@@ -10,13 +10,30 @@
 \endhead
 \hline
 \endfoot
+\rqf{1.1} \idf{ConfigurarEstacionamentoFR} & \idb{ControladorAdministracaoCP} & \idf{ControladorAdministracaoCP}, \idf{ConfiguracaoValidaEQ} \\ \hline
 \rqf{1.2} \idf{ControlarEntradaSaidaFR} & --- & \idf{ModuloEntradaCP}, \idf{ModuloSaidaCP} \\ \hline
+\rqf{1.2.1} \idf{RegistrarEntradaFR} & \idb{ControladorEntradaCP} & \idf{ControladorEntradaCP}, \idf{RegistrarEntradaEQ} \\ \hline
+\rqf{1.2.2} \idf{GerarTicketQRCodeFR} & \idb{ControladorEntradaCP} & \idf{ControladorEntradaCP}, \idf{GerarTicketEQ} \\ \hline
+\rqf{1.2.3} \idf{RegistrarSaidaFR} & \idb{ControladorSaidaCP} & \idf{ControladorSaidaCP}, \idf{RegistrarSaidaEQ} \\ \hline
+\rqf{1.2.4} \idf{LiberarSaidaFR} & \idb{ControladorSaidaCP} & \idf{ControladorSaidaCP}, \idf{VerificarLiberacaoSaidaEQ} \\ \hline
+\rqf{1.2.5} \idf{ControleFluxoCancelaFR} & \idb{SensorPassagemCP} & \idf{SensorPassagemCP}, \idf{VerificarLiberacaoEntradaEQ} \\ \hline
+\rqf{1.2.6} \idf{AcionarEmergenciaFR} & \idb{PainelOperadorCP} & \idf{PainelOperadorCP}, \idf{VerificarLiberacaoSaidaEQ} \\ \hline
+\rqf{1.3.1} \idf{CalculoTarifaFR} & \idb{ControladorPagamentoCP} & \idf{ControladorPagamentoCP}, \idf{CalcularTarifaEQ} \\ \hline
+\rqf{1.3.2} \idf{PagamentoQRCodeTotemFR} & \idb{LeitorQRCodeCP} & \idf{InterfaceTotemCP}, \idf{IdentificarSessaoEQ} \\ \hline
+\rqf{1.3.3} \idf{PagamentoPlacaTotemFR} & \idb{InterfaceTotemCP} & \idf{InterfaceTotemCP}, \idf{IdentificarSessaoEQ} \\ \hline
+\rqf{1.3.4} \idf{VisualizarPrecificacaoFR} & \idb{InterfaceTotemCP} & \idf{InterfaceTotemCP}, \idf{PagamentoSuficienteEQ} \\ \hline
+\rqf{1.3.5} \idf{EmitirComprovanteFR} & \idb{ControladorPagamentoCP} & \idf{ControladorPagamentoCP}, \idf{EmitirComprovanteEQ} \\ \hline
+\rqf{1.3.6} \idf{StatusPagamentoFR} & \idb{ControladorPagamentoCP} & \idf{ControladorPagamentoCP}, \idf{RegistrarPagamentoEQ} \\ \hline
+\rqf{1.3.7} \idf{CobrarExcedenteToleranciaFR} & \idb{ControladorPagamentoCP} & \idf{ControladorPagamentoCP}, \idf{CalcularTarifaEQ} \\ \hline
+\rqf{1.4.1} \idf{AtualizarVagasFR} & \idb{GerenciadorVagasCP} & \idf{GerenciadorVagasCP}, \idf{AtualizarOcupacaoEQ} \\ \hline
+\rqf{1.4.3} \idf{BloquearEntradaFR} & \idb{ControladorEntradaCP} & \idf{ControladorEntradaCP}, \idf{VerificarLiberacaoEntradaEQ} \\ \hline
+\rqf{1.5} \idf{MonitorarOperacaoFR} & \idb{ControladorAdministracaoCP} & \idf{MonitorOperacaoCP}, \idf{GerarEstatisticasEQ} \\ \hline
 \rqf{2.1} \idf{DisponibilidadeNFR} & --- & \idf{SistemaEstacionamentoCP} \\ \hline
 \rqf{2.2} \idf{DesempenhoNFR} & --- & \idf{ControladorEntradaCP}, \idf{ControladorSaidaCP}, \idf{BancoDadosCP} \\ \hline
 \rqf{2.3} \idf{SegurancaNFR} & --- & \idf{ControladorSaidaCP}, \idf{VerificarLiberacaoSaidaEQ} \\ \hline
 \rqf{2.4} \idf{UsabilidadeNFR} & --- & \idf{InterfaceTotemCP} \\ \hline
 \rqf{2.6} \idf{EscalabilidadeNFR} & (requisito novo) & \idf{SistemaEstacionamentoCP}, \idf{ModuloVagasCP} \\ \hline
-\rqf{2.7} \idf{ToleranciaFalhasNFR} & (requisito novo) & \idf{ControladorSaidaCP}, \idf{VerificarLiberacaoSaidaEQ}, \idf{MontarConsultaSessaoEQ} \\ \hline
+\rqf{2.7} \idf{ToleranciaFalhasNFR} & (requisito novo) & \idf{ControladorSaidaCP}, \idf{VerificarLiberacaoSaidaEQ}, \idf{IdentificarSessaoEQ} \\ \hline
 \end{longtable}
 \end{tabelaabnt}
 \fonte{Elaborado pelos autores (2026).}
